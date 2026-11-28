@@ -179,6 +179,28 @@
       "icona_sha": "653047d14b65a8a5"
     },
     {
+      "id": "energy",
+      "versione": "0.1.5",
+      "file": "apk/energy/MG4Energia-0.1.5.apk",
+      "dimensione": 238894,
+      "sha256": "f5a1f091cddf0341a3e3e9f0027678508aef2de5ad67a1d8c0db0a5e4e9a31cf",
+      "note": "Impostazioni come il launcher MG4; prova dei comandi automatica dopo ogni aggiornamento (ad auto ferma in P e senza cavo, annullabile).",
+      "pacchetto": "com.mg4.energia",
+      "codice_versione": 6,
+      "nome": "MG4 Energy",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "repo": "",
+      "beta": true,
+      "icona": "icone/energy.png",
+      "icona_da": "apk:f5a1f091cddf0341a3e3e9f0027678508aef2de5ad67a1d8c0db0a5e4e9a31cf",
+      "icona_sha": "e843dfe57e7da2b7"
+    },
+    {
       "id": "store",
       "versione": "0.3.2",
       "file": "apk/store/MG4Store-0.3.2.apk",
