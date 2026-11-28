@@ -121,6 +121,21 @@
       "note": "PROVA v1.6, solo SWI68 R69/R73: AF in FM. Dopo l'installazione riavvia l'unita' (Home premuto per circa 20 s)."
     },
     {
+      "id": "energy",
+      "beta": true,
+      "nome": "MG4 Energy",
+      "repo": "",
+      "tipo": "locale",
+      "versione": "0.1.5",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "note": "Impostazioni come il launcher MG4; prova dei comandi automatica dopo ogni aggiornamento (ad auto ferma in P e senza cavo, annullabile)."
+    },
+    {
       "id": "store",
       "nome": "Store",
       "repo": "ernestomicco2026-cell/Store",
