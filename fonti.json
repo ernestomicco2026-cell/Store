@@ -80,14 +80,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.5.1",
+      "versione": "0.5.9",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "App e giochi in 8 lingue (si usa la lingua dell'auto). Invio dei log più sicuro tramite server ponte. Icona con i colori MG4."
+      "note": "Pad Bluetooth funzionanti col fix sperimentale (solo SWI68 R69), pad Xbox, selezione visibile nei menu col pad e col volante."
     },
     {
       "id": "browser",
