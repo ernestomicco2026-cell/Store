@@ -136,13 +136,13 @@
     },
     {
       "id": "games",
-      "versione": "0.5.1",
-      "file": "apk/games/MG4Games-0.5.1.apk",
-      "dimensione": 3279179,
-      "sha256": "363706d9c471462ede5f8d47d45e40c1625129f93ef9a99e409868b24c0f92ac",
-      "note": "App e giochi in 8 lingue (si usa la lingua dell'auto). Invio dei log più sicuro tramite server ponte. Icona con i colori MG4.",
+      "versione": "0.5.9",
+      "file": "apk/games/MG4Games-0.5.9.apk",
+      "dimensione": 4575946,
+      "sha256": "1c25e76b959e7e8a06fc28932a9e8bf5701f50edc52b46de32b46a1b5b9499db",
+      "note": "Pad Bluetooth funzionanti col fix sperimentale (solo SWI68 R69), pad Xbox, selezione visibile nei menu col pad e col volante.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 23,
+      "codice_versione": 31,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -153,7 +153,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:363706d9c471462ede5f8d47d45e40c1625129f93ef9a99e409868b24c0f92ac",
+      "icona_da": "apk:1c25e76b959e7e8a06fc28932a9e8bf5701f50edc52b46de32b46a1b5b9499db",
       "icona_sha": "e44b8a0b2edd823e"
     },
     {
