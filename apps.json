@@ -3,20 +3,20 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.0.7",
-      "file": "apk/launcher-swi68/MG4Launcher-1.0.7.apk",
-      "dimensione": 1272295,
-      "sha256": "237e2754d8e6383bf38b26b3c2cb2814cfacf9c1685ed8243530eed4f19d748b",
-      "note": "Invio dei log più sicuro (tramite server ponte); diagnostica completa in Impostazioni → Sistema, che parte anche da sola una volta per ogni versione (a scelta, solo letture); controllo funzioni più preciso dopo l'accensione: aspetta rete e servizi invece di segnare errori; barre di sistema a posto durante le chiamate (grazie a lukeet332); copertina con CarPlay, quando il telefono la manda; consumo istantaneo accanto alla batteria (a scelta); animazione di ricarica senza riquadro attorno all'auto; Android Auto e radio più affidabili all'accensione.",
+      "versione": "1.0.8",
+      "file": "apk/launcher-swi68/MG4Launcher-1.0.8.apk",
+      "dimensione": 1337904,
+      "sha256": "81b7e71ee938e3ec8f6a7be8ca90530829f5bfcba162b7ff1888cf020a8642c8",
+      "note": "Impostazioni riordinate in 8 sezioni (prove, diagnostica e log in Sistema → Prove e diagnostica); gesti dal bordo, Indietro galleggiante, menu rapido e tendina dall'alto (tutti facoltativi, in Impostazioni → Gesti); LKA e One Pedal anche in marcia; riscaldamento intelligente della batteria in Impostazioni → Ricarica; niente più domanda \"Sempre / Solo questa volta\"; tema del sistema che non torna in notte da solo; radio che non parte sotto Android Auto all'accensione; animazione di ricarica con il flusso solo quando passa corrente e ora della ricarica programmata; riquadro media più pulito, bar",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 45,
+      "codice_versione": 46,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:237e2754d8e6383bf38b26b3c2cb2814cfacf9c1685ed8243530eed4f19d748b",
+      "icona_da": "apk:81b7e71ee938e3ec8f6a7be8ca90530829f5bfcba162b7ff1888cf020a8642c8",
       "icona_sha": "9e16040f53729158"
     },
     {
@@ -57,20 +57,20 @@
     },
     {
       "id": "launcher-swi133",
-      "versione": "0.3.7",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.3.7.apk",
-      "dimensione": 1284583,
-      "sha256": "0637adf9a4baca7bede3b263a87a59e531fd460db155a398b09a10afbe43ff7c",
-      "note": "Invio dei log più sicuro (tramite server ponte); diagnostica completa, anche automatica una volta per versione; Controllo funzioni più preciso dopo l'accensione; barre di sistema a posto durante le chiamate; copertina con CarPlay; consumo istantaneo accanto alla batteria (a scelta); Android Auto e radio più affidabili all'accensione.",
+      "versione": "0.3.8",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.3.8.apk",
+      "dimensione": 1350192,
+      "sha256": "bc6b6ab6379b9400af75aeb4a6418ca0d47c23e45357df02fedc386add2c0c51",
+      "note": "Tema giorno/notte deciso dal launcher e scritto nel sistema (niente più ritorno alla notte da solo); impostazioni riordinate in 8 sezioni con Prove e diagnostica; gesti dai bordi, tendina dall'alto e menu rapido; radio più affidabile all'accensione; pannello media e frecce della temperatura colorate; coda dei log che non si blocca più; niente più errore con le chiavette USB.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 40,
+      "codice_versione": 41,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:0637adf9a4baca7bede3b263a87a59e531fd460db155a398b09a10afbe43ff7c",
+      "icona_da": "apk:bc6b6ab6379b9400af75aeb4a6418ca0d47c23e45357df02fedc386add2c0c51",
       "icona_sha": "9e16040f53729158"
     },
     {
