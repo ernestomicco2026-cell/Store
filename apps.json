@@ -136,13 +136,13 @@
     },
     {
       "id": "games",
-      "versione": "0.6.0",
-      "file": "apk/games/MG4Games-0.6.0.apk",
-      "dimensione": 6115243,
-      "sha256": "6183b31adce8a6a6a0e438cd59c55d47fd29503c4177d27aaafbdc48b553fa03",
-      "note": "Nuova home a carosello in stile arcade, impostazioni come nel launcher, sezione Emulatori con Game Boy e Game Boy Color inclusi e Master System / Game Gear scaricabili a parte, icone nuove per tutti i giochi.",
+      "versione": "0.6.1",
+      "file": "apk/games/MG4Games-0.6.1.apk",
+      "dimensione": 6120029,
+      "sha256": "b259cc4f4a8614ce13c83c0165cab9c5ca5dd06160f39e1412d25f791ca1000f",
+      "note": "La home e le impostazioni ora rispondono anche al tocco: scorri il carosello col dito per cambiare gioco, tocca una copertina per sceglierla e toccala di nuovo per giocare.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 32,
+      "codice_versione": 33,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -153,7 +153,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:6183b31adce8a6a6a0e438cd59c55d47fd29503c4177d27aaafbdc48b553fa03",
+      "icona_da": "apk:b259cc4f4a8614ce13c83c0165cab9c5ca5dd06160f39e1412d25f791ca1000f",
       "icona_sha": "e44b8a0b2edd823e"
     },
     {
