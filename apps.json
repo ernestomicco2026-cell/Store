@@ -136,13 +136,13 @@
     },
     {
       "id": "games",
-      "versione": "0.5.9",
-      "file": "apk/games/MG4Games-0.5.9.apk",
-      "dimensione": 4575946,
-      "sha256": "1c25e76b959e7e8a06fc28932a9e8bf5701f50edc52b46de32b46a1b5b9499db",
-      "note": "Pad Bluetooth funzionanti col fix sperimentale (solo SWI68 R69), pad Xbox, selezione visibile nei menu col pad e col volante.",
+      "versione": "0.6.0",
+      "file": "apk/games/MG4Games-0.6.0.apk",
+      "dimensione": 6115243,
+      "sha256": "6183b31adce8a6a6a0e438cd59c55d47fd29503c4177d27aaafbdc48b553fa03",
+      "note": "Nuova home a carosello in stile arcade, impostazioni come nel launcher, sezione Emulatori con Game Boy e Game Boy Color inclusi e Master System / Game Gear scaricabili a parte, icone nuove per tutti i giochi.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 31,
+      "codice_versione": 32,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -153,7 +153,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:1c25e76b959e7e8a06fc28932a9e8bf5701f50edc52b46de32b46a1b5b9499db",
+      "icona_da": "apk:6183b31adce8a6a6a0e438cd59c55d47fd29503c4177d27aaafbdc48b553fa03",
       "icona_sha": "e44b8a0b2edd823e"
     },
     {
