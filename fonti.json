@@ -1,5 +1,5 @@
 {
-  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione.",
+  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione.",
   "app": [
     {
       "id": "launcher-swi68",
@@ -91,18 +91,16 @@
     },
     {
       "id": "browser",
-      "beta": true,
       "nome": "MG4 Browser",
-      "repo": "",
-      "tipo": "locale",
-      "versione": "0.3.0",
+      "repo": "ernestomicco2026-cell/MG4-Browser",
+      "tipo": "json",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Novità: impostazioni nuove come nelle altre app MG4, pagina iniziale modificabile (riquadro Aggiungi; con una pressione lunga rinomini, sposti o togli un sito), pagine scure vere di notte e accesso a Google più semplice con il motore web aggiornato. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment."
+      "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment."
     },
     {
       "id": "radiofix",
@@ -122,18 +120,15 @@
     },
     {
       "id": "energy",
-      "beta": true,
       "nome": "MG4 Energy",
-      "repo": "",
-      "tipo": "locale",
-      "versione": "0.1.5",
+      "repo": "ernestomicco2026-cell/MG4-Energy",
+      "tipo": "json",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
-      ],
-      "note": "Impostazioni come il launcher MG4; prova dei comandi automatica dopo ogni aggiornamento (ad auto ferma in P e senza cavo, annullabile)."
+      ]
     },
     {
       "id": "store",

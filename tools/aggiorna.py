@@ -100,8 +100,11 @@ def da_json(a):
     if a.get("chiave"):
         d = d[a["chiave"]]
     apk = d["apk"]
+    note = note_brevi(d.get("notes"))
+    if a.get("avviso"):   # avviso fisso dello Store, aggiunto alle note di ogni versione
+        note = (note + " " + a["avviso"]).strip()
     return {"versione": str(d["version"]), "nome_file": apk.split("/")[-1],
-            "note": note_brevi(d.get("notes")),
+            "note": note,
             "scarica": lambda: contenuto(a["repo"], apk)}
 
 
