@@ -39,20 +39,20 @@
     },
     {
       "id": "launcher-swi132",
-      "versione": "0.3.6",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.3.6.apk",
-      "dimensione": 1304638,
-      "sha256": "07f17531222c4ff391fb0933aac978884a7767353ceafaabb2adde7ddedecd5a",
-      "note": "Invio dei log più sicuro (tramite server ponte); Diagnostica completa in Impostazioni → Sistema, anche automatica dopo ogni aggiornamento; Controllo funzioni che aspetta rete e servizi dopo l'accensione; barre di sistema ferme durante le chiamate (grazie a lukeet332); copertina con CarPlay cercata anche nelle altre sessioni; consumo istantaneo accanto alla batteria (a scelta).",
+      "versione": "0.3.7",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.3.7.apk",
+      "dimensione": 1374343,
+      "sha256": "24885b5ab05b77080a315b88b6cc2a894ca949c31ff52cdf7632a88792f96ed6",
+      "note": "Impostazioni in 8 sezioni con Prove e diagnostica a parte; gesti dal bordo, tendina con la luminosità e menu rapido (spenti di serie); LKA e One Pedal anche in marcia; riscaldamento intelligente della batteria dalle impostazioni (ad auto ferma); tema del launcher anche nel sistema; niente più domanda \"Sempre / Solo questa volta\"; all'accensione con AA/CarPlay si aspetta il telefono; nuova sorgente App in riproduzione; frecce della temperatura colorate; la telecamera 360 originale torna sempre disponibile se un'altra app l'aveva spenta.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 38,
+      "codice_versione": 39,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:07f17531222c4ff391fb0933aac978884a7767353ceafaabb2adde7ddedecd5a",
+      "icona_da": "apk:24885b5ab05b77080a315b88b6cc2a894ca949c31ff52cdf7632a88792f96ed6",
       "icona_sha": "9e16040f53729158"
     },
     {
@@ -172,21 +172,20 @@
         "SWI132",
         "SWI133"
       ],
-      "repo": "",
-      "beta": true,
+      "repo": "ernestomicco2026-cell/MG4-Browser",
       "icona": "icone/browser.png",
       "icona_da": "apk:6b491423550016b1407b1ffdc2047042005078ece626a4c3312b04fdc291cd57",
       "icona_sha": "653047d14b65a8a5"
     },
     {
       "id": "energy",
-      "versione": "0.1.5",
-      "file": "apk/energy/MG4Energia-0.1.5.apk",
-      "dimensione": 238894,
-      "sha256": "f5a1f091cddf0341a3e3e9f0027678508aef2de5ad67a1d8c0db0a5e4e9a31cf",
-      "note": "Impostazioni come il launcher MG4; prova dei comandi automatica dopo ogni aggiornamento (ad auto ferma in P e senza cavo, annullabile).",
+      "versione": "0.1.6",
+      "file": "apk/energy/MG4Energia-0.1.6.apk",
+      "dimensione": 247086,
+      "sha256": "5bdd241065b4f2e63704fa9e7973c4b49c287a8514c7a19d9d89c680d8deffa4",
+      "note": "Correzioni: accensione sulle SWI69, prova dei comandi più paziente (un comando si spegne solo dopo due prove fallite), log sempre in italiano, errori degli aggiornamenti una volta al giorno.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 6,
+      "codice_versione": 7,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -194,10 +193,9 @@
         "SWI132",
         "SWI133"
       ],
-      "repo": "",
-      "beta": true,
+      "repo": "ernestomicco2026-cell/MG4-Energy",
       "icona": "icone/energy.png",
-      "icona_da": "apk:f5a1f091cddf0341a3e3e9f0027678508aef2de5ad67a1d8c0db0a5e4e9a31cf",
+      "icona_da": "apk:5bdd241065b4f2e63704fa9e7973c4b49c287a8514c7a19d9d89c680d8deffa4",
       "icona_sha": "e843dfe57e7da2b7"
     },
     {
