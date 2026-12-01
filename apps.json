@@ -3,38 +3,38 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.0.8",
-      "file": "apk/launcher-swi68/MG4Launcher-1.0.8.apk",
-      "dimensione": 1337904,
-      "sha256": "81b7e71ee938e3ec8f6a7be8ca90530829f5bfcba162b7ff1888cf020a8642c8",
-      "note": "Impostazioni riordinate in 8 sezioni (prove, diagnostica e log in Sistema → Prove e diagnostica); gesti dal bordo, Indietro galleggiante, menu rapido e tendina dall'alto (tutti facoltativi, in Impostazioni → Gesti); LKA e One Pedal anche in marcia; riscaldamento intelligente della batteria in Impostazioni → Ricarica; niente più domanda \"Sempre / Solo questa volta\"; tema del sistema che non torna in notte da solo; radio che non parte sotto Android Auto all'accensione; animazione di ricarica con il flusso solo quando passa corrente e ora della ricarica programmata; riquadro media più pulito, bar",
+      "versione": "1.0.9",
+      "file": "apk/launcher-swi68/MG4Launcher-1.0.9.apk",
+      "dimensione": 1346096,
+      "sha256": "1796b945311ffad5b26686e09930a170213ead8a65592e966cd1b08794f171da",
+      "note": "La telecamera 360 originale torna sempre disponibile se un'altra app l'aveva spenta.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 46,
+      "codice_versione": 47,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:81b7e71ee938e3ec8f6a7be8ca90530829f5bfcba162b7ff1888cf020a8642c8",
+      "icona_da": "apk:1796b945311ffad5b26686e09930a170213ead8a65592e966cd1b08794f171da",
       "icona_sha": "9e16040f53729158"
     },
     {
       "id": "launcher-swi69",
-      "versione": "0.4.7",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.4.7.apk",
-      "dimensione": 1271798,
-      "sha256": "10a4b7efe912b97c3472a943354d8a7514a58c63faf0985c2229032c05aab5d0",
-      "note": "Invio dei log più sicuro (tramite server ponte); Diagnostica completa, anche automatica dopo ogni aggiornamento; controllo funzioni con \"in attesa\" dopo l'accensione; barre di sistema a posto durante le chiamate (grazie a lukeet332); copertina con CarPlay più affidabile; consumo istantaneo accanto alla batteria (a scelta); riavvio del dongle più prudente.",
+      "versione": "0.4.8",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.4.8.apk",
+      "dimensione": 1345599,
+      "sha256": "697549e7df26edec6b803b511b1423d668e32a03368cb035738047b3d0c455c6",
+      "note": "Impostazioni in 8 sezioni con Prove e diagnostica; gesti dal bordo, menu rapido e tendina dall'alto; LKA e One Pedal anche in marcia; riscaldamento intelligente della batteria; niente più \"Sempre / Solo questa volta\"; tema deciso dal launcher e seguito dal sistema; radio che non parte sotto Android Auto all'accensione; animazione di ricarica più fedele; sorgente \"App in riproduzione\"; frecce della temperatura colorate; telecamera originale sempre disponibile.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 39,
+      "codice_versione": 40,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:10a4b7efe912b97c3472a943354d8a7514a58c63faf0985c2229032c05aab5d0",
+      "icona_da": "apk:697549e7df26edec6b803b511b1423d668e32a03368cb035738047b3d0c455c6",
       "icona_sha": "9e16040f53729158"
     },
     {
@@ -57,20 +57,20 @@
     },
     {
       "id": "launcher-swi133",
-      "versione": "0.3.8",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.3.8.apk",
-      "dimensione": 1350192,
-      "sha256": "bc6b6ab6379b9400af75aeb4a6418ca0d47c23e45357df02fedc386add2c0c51",
-      "note": "Tema giorno/notte deciso dal launcher e scritto nel sistema (niente più ritorno alla notte da solo); impostazioni riordinate in 8 sezioni con Prove e diagnostica; gesti dai bordi, tendina dall'alto e menu rapido; radio più affidabile all'accensione; pannello media e frecce della temperatura colorate; coda dei log che non si blocca più; niente più errore con le chiavette USB.",
+      "versione": "0.3.9",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.3.9.apk",
+      "dimensione": 1354288,
+      "sha256": "daad6ca91630acea4cfb626d5b063bd540168b40dd266d510989191bf6714cff",
+      "note": "La telecamera 360 originale torna sempre disponibile se un'altra app l'aveva spenta.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 41,
+      "codice_versione": 42,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:bc6b6ab6379b9400af75aeb4a6418ca0d47c23e45357df02fedc386add2c0c51",
+      "icona_da": "apk:daad6ca91630acea4cfb626d5b063bd540168b40dd266d510989191bf6714cff",
       "icona_sha": "9e16040f53729158"
     },
     {
