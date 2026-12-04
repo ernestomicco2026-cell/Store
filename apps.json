@@ -3,20 +3,20 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.2.1",
-      "file": "apk/launcher-swi68/MG4Launcher-1.2.1.apk",
-      "dimensione": 1464880,
-      "sha256": "27cc1cc38c48e5642d20e6699831c1ad4526860299710beaa815973c26eac3aa",
-      "note": "Gesto dal bordo basso acceso anche per chi aggiorna: scorri in su a sinistra per tornare indietro, a destra per la home (si spegne in Impostazioni → Gesti; con MG4 Swipe attiva resta spento). Popup delle novità giusto; voce del modulo nel quadro nascosta sulle auto senza l'app del quadro; nuova riga nel Controllo funzioni.",
+      "versione": "1.2.2",
+      "file": "apk/launcher-swi68/MG4Launcher-1.2.2.apk",
+      "dimensione": 1481264,
+      "sha256": "cfb9b9ad87d7d01aa71a4181da4dba7e1a4d8d2e204e90daca68bb4b826e0278",
+      "note": "Riscaldamento intelligente della batteria anche in marcia, come nell'app originale: pulsante e spia rossi quando è acceso, nuovo tasto nel menu rapido. Telecamera degli indicatori nel riquadro auto (grazie a lukeet332; spenta di serie, serve l'app 360). Gesto dal bordo basso: chi l'aveva spento a mano lo trova spento.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 50,
+      "codice_versione": 51,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:27cc1cc38c48e5642d20e6699831c1ad4526860299710beaa815973c26eac3aa",
+      "icona_da": "apk:cfb9b9ad87d7d01aa71a4181da4dba7e1a4d8d2e204e90daca68bb4b826e0278",
       "icona_sha": "9e16040f53729158"
     },
     {
@@ -179,13 +179,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.1.7",
-      "file": "apk/energy/MG4Energia-0.1.7.apk",
-      "dimensione": 251249,
-      "sha256": "b0e67746e301b8d7e2bd8c02bdbdbbfcb7e63fd79c2748a22cdcb670a20c5359",
-      "note": "Il limite di ricarica parte appena lo scegli, senza conferma. Nuova X in alto a destra che chiude e torna all'app di prima, come il tasto indietro e lo swipe dal bordo basso.",
+      "versione": "0.1.8",
+      "file": "apk/energy/MG4Energia-0.1.8.apk",
+      "dimensione": 279991,
+      "sha256": "94c94dd6f79912ea56bb03b2eef71baa33a63d10a721e7c83841d3ca656eca20",
+      "note": "Curva della ricarica DC in tempo reale. Statistiche delle ricariche AC e DC per giorno e settimana, con esporta e cancella. Grazie a mailnicolacalabro-ui.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 8,
+      "codice_versione": 9,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -195,7 +195,7 @@
       ],
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "icona": "icone/energy.png",
-      "icona_da": "apk:b0e67746e301b8d7e2bd8c02bdbdbbfcb7e63fd79c2748a22cdcb670a20c5359",
+      "icona_da": "apk:94c94dd6f79912ea56bb03b2eef71baa33a63d10a721e7c83841d3ca656eca20",
       "icona_sha": "e843dfe57e7da2b7"
     },
     {
