@@ -78,6 +78,8 @@ public final class StoreActivity extends Activity {
     /** Una richiesta del catalogo e' gia' in corso (si evitano doppioni, es. Riprova premuto due volte). */
     private boolean loading;
     private FrameLayout refreshBtn;
+    /** 0.3.3: X per chiudere, in alto a destra come in MG4 Clima. */
+    private FrameLayout closeBtn;
     private ScrollView gridScroll;
     private int gridScrollY;
     /** Pulsanti visibili di ogni app: la percentuale si aggiorna li', senza ridisegnare tutta la schermata. */
@@ -94,13 +96,74 @@ public final class StoreActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences("store", MODE_PRIVATE);
+        Diag.init(this);
+        Diag.installCrashHandler(this);
         api = new Api(this);
         L.init(this, prefs.getString("lang", L.AUTO));
+        Ritorno.onOpen(this, "apertura");
+        Diag.line("store.avvio", "versione " + BuildInfo.VERSION + " (" + BuildInfo.CODE + ") · aperto da " + Ritorno.from()
+                + " (" + Ritorno.via() + ")");
         UpdateJob.schedule(this);
         UpdateJob.clear(this);
         build();
         load();
         watchNetwork();
+        if (prefs.getBoolean("crash_pending", false)) {   // l'ultima volta lo Store si e' chiuso per un errore
+            prefs.edit().remove("crash_pending").apply();
+            LogSend.auto(this, LogSend.CRASH);
+        } else {
+            LogSend.flushLater(this);
+        }
+        // controllo automatico delle funzioni: una volta per versione, quando la schermata e' gia' disegnata
+        if (Controlli.due(prefs)) main.postDelayed(() -> runChecks(true), 4000);
+    }
+
+    /** Il controllo automatico non e' partito perche' lo Store non era davanti: si riprova al prossimo onResume. */
+    private boolean autoCheckWaiting;
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        Ritorno.onOpen(this, "riapertura");
+        Diag.line("store.avvio", "di nuovo davanti · aperto da " + Ritorno.from() + " (" + Ritorno.via() + ")");
+    }
+
+    /** true quando la chiusura l'ha fatta lo Store (X o indietro): per non scriverla due volte nel log. */
+    private boolean closing;
+
+    /**
+     * 0.3.3 (issue SWI132 #5): chiusura dalla X o dal tasto indietro. Torna all'app da cui era stato aperto lo Store
+     * (di solito il launcher), mai con l'intent HOME. Riga di log "store.chiusura" con da dove si torna.
+     */
+    private void close(String how) {
+        if (closing) return;
+        closing = true;
+        String opened = Ritorno.from(), via = Ritorno.via();
+        String back = Ritorno.back(this);
+        if (installing) {   // download o installazione in corso: chiudere li interromperebbe, lo Store resta dietro
+            Diag.line("store.chiusura", how + " · aperto da " + opened + " (" + via + ") · tornato a " + back
+                    + " · installazione in corso: lo Store resta aperto dietro");
+            if (back.startsWith("app di prima")) moveTaskToBack(true);
+            return;
+        }
+        Diag.line("store.chiusura", how + " · aperto da " + opened + " (" + via + ") · tornato a " + back);
+        finish();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // lo Store va dietro senza la X: swipe del launcher dal bordo basso, tasto Home o un'altra app davanti
+        if (!closing && !isChangingConfigurations()) {
+            Diag.line("store.chiusura", "in secondo piano senza la X (swipe del launcher, Home o un'altra app)");
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        closing = false;
     }
 
     /** Quando torna la rete, se si stava mostrando un errore o il catalogo salvato, riprova da solo. */
@@ -129,11 +192,14 @@ public final class StoreActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        // se il launcher ha cambiato giorno/notte mentre lo Store era in secondo piano, si ridisegna subito
+        if (t != null && Theme.resolve(this, prefs).day != t.day) build();
         goFullscreen();
         if (state == S_READY && !installing) {
             for (Item it : items) it.refresh(getPackageManager());
             showBody();
         }
+        if (autoCheckWaiting) main.postDelayed(() -> runChecks(true), 3000);
     }
 
     @Override
@@ -157,7 +223,7 @@ public final class StoreActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (overlay.getVisibility() == View.VISIBLE) closeOverlay();
-        else super.onBackPressed();
+        else close("tasto indietro");
     }
 
     @Override
@@ -169,6 +235,7 @@ public final class StoreActivity extends Activity {
             }
         } catch (Throwable ignored) {
         }
+        main.removeCallbacksAndMessages(null);   // niente controllo o ridisegno dopo la chiusura
         net.shutdownNow();
         super.onDestroy();
     }
@@ -233,6 +300,12 @@ public final class StoreActivity extends Activity {
             final String ferr = err;
             final long fc = cached;
             final boolean fnoNet = noNet;
+            int upd = 0;
+            for (Item it : list) if (it.state == Item.UPDATE) upd++;
+            Diag.line("store.catalogo", (st == S_READY ? (cached > 0 ? "salvato (" + err + ")" : "ok") + " · " + list.size()
+                    + " app · " + upd + " da aggiornare" : st == S_NOT_MG4 ? "auto non riconosciuta" : st == S_BLOCKED
+                    ? "auto non abilitata · " + err : st == S_OFFLINE ? "senza rete · " + err : "errore · " + err)
+                    + " · software " + Firmware.logModel(this));
             main.post(() -> {
                 state = fst;
                 items = fl;
@@ -374,6 +447,8 @@ public final class StoreActivity extends Activity {
         if (!ok && it.isSelf()) prefs.edit().remove("relaunch").apply();   // niente riapertura se non si e' aggiornato
         it.busy = null;
         it.refresh(getPackageManager());
+        Diag.line("store.installa", it.id + " " + it.version + " · " + (ok ? "riuscita" : "NON riuscita · " + code));
+        if (!ok) LogSend.auto(this, LogSend.INSTALL);
         if (!ok) toast(L.s(R.string.failed) + (code == null || code.isEmpty() ? "" : " · " + code));
         refreshViews();
         then.run();
@@ -417,9 +492,16 @@ public final class StoreActivity extends Activity {
         root = new FrameLayout(this);
         root.setBackgroundColor(t.bg);
 
+        // 0.3.3: X per chiudere come in MG4 Clima: 72×72 a 60 px dal bordo in alto e da quello a destra (disegno
+        // 1920×720, densita' 1 sull'auto), riquadro CHIP con angoli 22 e icona SUB. L'intestazione si allinea alla X.
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        float s = Math.min(dm.widthPixels / 1920f, dm.heightPixels / 720f);
+        if (s <= 0) s = 1;
+        int xSize = Math.round(72 * s), xEdge = Math.round(60 * s), xGap = Math.round(16 * s);
+
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(22), dp(20), dp(22), 0);
+        col.setPadding(dp(22), Math.max(dp(20), xEdge + xSize / 2 - dp(26)), dp(22), 0);
 
         // intestazione: titolo e sottotitolo al centro, pulsanti a destra
         FrameLayout head = new FrameLayout(this);
@@ -441,8 +523,12 @@ public final class StoreActivity extends Activity {
         hb.addView(refreshBtn);
         View gap = new View(this);
         hb.addView(gap, new LinearLayout.LayoutParams(dp(12), 1));
-        hb.addView(iconButton(R.drawable.ic_gear, v -> showSettings()));
-        head.addView(hb, new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL));
+        View gear = iconButton(R.drawable.ic_gear, v -> showSettings());
+        gear.setContentDescription(L.s(R.string.settings));   // 0.3.3: per l'accessibilita' e per MG4 Collaudo
+        hb.addView(gear);
+        FrameLayout.LayoutParams hbp = new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL);
+        hbp.rightMargin = Math.max(0, xEdge + xSize + xGap - dp(22) - dp(6));   // aggiorna e impostazioni a sinistra della X
+        head.addView(hb, hbp);
         head.setMinimumHeight(dp(52));
         col.addView(head);
 
@@ -451,6 +537,23 @@ public final class StoreActivity extends Activity {
         bp.topMargin = dp(16);
         col.addView(body, bp);
         root.addView(col, new FrameLayout.LayoutParams(-1, -1));
+
+        closeBtn = new FrameLayout(this);
+        GradientDrawable xbg = new GradientDrawable();
+        xbg.setColor(t.chip);
+        xbg.setCornerRadius(22 * s);
+        closeBtn.setBackground(new RippleDrawable(ColorStateList.valueOf(t.day ? 0x22000000 : 0x33FFFFFF), xbg, null));
+        closeBtn.setContentDescription(L.s(R.string.close));
+        closeBtn.setOnClickListener(v -> close("tasto X"));
+        ImageView xi = new ImageView(this);
+        xi.setImageResource(R.drawable.ic_close_x);
+        xi.setColorFilter(t.sub, PorterDuff.Mode.SRC_IN);
+        xi.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        closeBtn.addView(xi, new FrameLayout.LayoutParams(Math.round(54 * s), Math.round(40 * s), Gravity.CENTER));
+        FrameLayout.LayoutParams xp = new FrameLayout.LayoutParams(xSize, xSize, Gravity.TOP | Gravity.END);
+        xp.topMargin = xEdge;
+        xp.rightMargin = xEdge;
+        root.addView(closeBtn, xp);
 
         overlay = new FrameLayout(this);
         overlay.setBackgroundColor(t.shade);
@@ -735,6 +838,7 @@ public final class StoreActivity extends Activity {
         op.done = true;
         it.busy = null;
         it.refresh(getPackageManager());
+        Diag.line("store.disinstalla", it.id + " · " + (ok ? "riuscita" : "NON riuscita · " + code));
         if (!ok) toast(L.s(R.string.uninstall_failed) + " · " + code);
         refreshViews();
         then.run();
@@ -812,7 +916,15 @@ public final class StoreActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.addView(text(L.s(R.string.settings), 21, t.text, true), new LinearLayout.LayoutParams(0, -2, 1));
         top.addView(iconButton(R.drawable.ic_close, v -> closeOverlay()));
-        p.addView(top);
+        LinearLayout sheetRoot = p;
+        sheetRoot.addView(top);
+        // 0.3.3: con la sezione dei log le impostazioni non stanno piu' in 720 px: il contenuto scorre sotto il titolo
+        ScrollView scroll = new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        p = new LinearLayout(this);
+        p.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(p, new FrameLayout.LayoutParams(-1, -2));
+        sheetRoot.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         p.addView(section(L.s(R.string.language)));
         String lang = prefs.getString("lang", L.AUTO);
@@ -833,15 +945,119 @@ public final class StoreActivity extends Activity {
         themes.add(new String[]{Theme.NIGHT, L.s(R.string.theme_night)});
         p.addView(chips(themes, prefs.getString("theme", Theme.AUTO), v -> {
             prefs.edit().putString("theme", v).apply();
+            Diag.line("store.tema", "scelta " + v);
             build();
             showSettings();
         }));
+
+        // 0.3.3: log e controllo funzioni
+        p.addView(section(L.s(R.string.diag_section)));
+        TextView autoLabel = text(L.s(R.string.log_auto), 15, t.text, false);
+        autoLabel.setPadding(dp(4), dp(4), 0, dp(4));
+        p.addView(autoLabel);
+        List<String[]> onOff = new ArrayList<>();
+        onOff.add(new String[]{"1", L.s(R.string.on)});
+        onOff.add(new String[]{"0", L.s(R.string.off)});
+        p.addView(chips(onOff, LogSend.autoEnabled(this) ? "1" : "0", v -> {
+            boolean on = "1".equals(v);
+            prefs.edit().putBoolean("send_logs", on).apply();
+            Diag.line("log.invio", "automatico " + (on ? "acceso" : "spento") + " a mano");
+            if (!on) LogSend.clearQueue(this);
+            showSettings();
+        }));
+        LinearLayout row = new LinearLayout(this);
+        TextView send = text(L.s(R.string.send_log), 15, t.onText, true);
+        send.setGravity(Gravity.CENTER);
+        send.setBackground(pressable(t.text, 12));
+        send.setOnClickListener(v -> sendLog());
+        row.addView(send, new LinearLayout.LayoutParams(0, dp(52), 1));
+        View gap = new View(this);
+        row.addView(gap, new LinearLayout.LayoutParams(dp(12), 1));
+        TextView check = text(L.s(R.string.check_run), 15, t.text, true);
+        check.setGravity(Gravity.CENTER);
+        check.setBackground(pressable(t.chip, 12));
+        check.setOnClickListener(v -> runChecks(false));
+        row.addView(check, new LinearLayout.LayoutParams(0, dp(52), 1));
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
+        rp.setMargins(dp(4), dp(12), dp(4), 0);
+        p.addView(row, rp);
+        checkBox = new LinearLayout(this);
+        checkBox.setOrientation(LinearLayout.VERTICAL);
+        checkBox.setPadding(dp(4), dp(8), dp(4), 0);
+        p.addView(checkBox);
 
         TextView ver = text("Store " + BuildInfo.VERSION, 13, t.sub, false);
         LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(-2, -2);
         vp.topMargin = dp(24);
         p.addView(ver, vp);
-        openOverlay(p, 0.6f, -1);
+        openOverlay(sheetRoot, 0.6f, 0.86f);
+        showChecks();   // dopo openOverlay: il riquadro e' agganciato alla finestra
+    }
+
+    // ---------------------------------------------------------------- 0.3.3: log e controllo funzioni
+
+    /** Riquadro dei risultati del controllo nelle impostazioni (null se le impostazioni sono chiuse). */
+    private LinearLayout checkBox;
+    /** Risultati dell'ultimo controllo (null = mai fatto in questa apertura), e controllo in corso. */
+    private List<Controlli.Esito> checks;
+    private boolean checking;
+
+    private void sendLog() {
+        toast(L.s(R.string.send_log) + "…");
+        LogSend.manual(this, r -> main.post(() -> toast(L.s(r == LogSend.OK ? R.string.log_sent
+                : r == LogSend.QUEUED ? R.string.log_queued : r == LogSend.NOT_CONFIGURED ? R.string.log_not_configured
+                : r == LogSend.BUSY ? R.string.log_busy : R.string.log_failed))));
+    }
+
+    /** Controllo delle funzioni di questa versione: auto = quello che parte da solo una volta per versione. */
+    private void runChecks(final boolean auto) {
+        if (checking || isFinishing()) return;
+        if (auto && !Controlli.due(prefs)) return;
+        if (auto && (!hasWindowFocus() || closeBtn == null || !closeBtn.isLaidOut())) {
+            autoCheckWaiting = true;
+            return;
+        }
+        autoCheckWaiting = false;
+        checking = true;
+        showChecks();
+        Diag.line("controllo", (auto ? "automatico (prima apertura della " + BuildInfo.VERSION + ")" : "a mano") + " · inizio");
+        final List<Controlli.Esito> all = new ArrayList<>(Controlli.onScreen(this, closeBtn, t, prefs));
+        try {
+            net.execute(() -> {
+                all.addAll(Controlli.inBackground(this, api));
+                Controlli.write(all);
+                Diag.line("controllo", "fine · " + Controlli.summary(all));
+                if (auto) {
+                    Controlli.markDone(prefs);
+                    LogSend.auto(this, LogSend.CHECK);
+                }
+                main.post(() -> {
+                    checking = false;
+                    checks = all;
+                    showChecks();
+                });
+            });
+        } catch (java.util.concurrent.RejectedExecutionException e) {   // schermata gia' chiusa
+            checking = false;
+        }
+    }
+
+    private void showChecks() {
+        LinearLayout box = checkBox;
+        if (box == null || !box.isAttachedToWindow()) return;   // impostazioni chiuse: si vedra' alla prossima apertura
+        box.removeAllViews();
+        if (checking) {
+            box.addView(text(L.s(R.string.check_running), 14, t.sub, false));
+            return;
+        }
+        if (checks == null) return;
+        for (Controlli.Esito e : checks) {
+            String line = e.mark() + "  " + L.s(e.label) + (e.state == Controlli.NA ? " · " + L.s(R.string.chk_na) : "");
+            TextView v = text(line, 14, e.state == Controlli.OK ? t.ok : e.state == Controlli.FAIL ? t.text : t.sub,
+                    e.state == Controlli.FAIL);
+            v.setPadding(0, dp(4), 0, dp(4));
+            box.addView(v);
+        }
     }
 
     private interface Pick {

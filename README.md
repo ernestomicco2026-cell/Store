@@ -1,6 +1,6 @@
 # MG4 Store
 
-<p align="center"><img src="screenshots/home.png" alt="Schermata principale di MG4 Store (simulazione) · MG4 Store main screen (mock-up)" width="100%"></p>
+<p align="center"><img src="screenshots/hero.png" alt="MG4 Store di giorno e di notte (simulazione) · MG4 Store in day and night theme (mock-up)" width="100%"></p>
 
 <p align="center">
 <b>Lo store delle app MG4, direttamente sull'infotainment dell'auto</b><br>
@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.3.2.apk"><img alt="Scarica / Download 0.3.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.3.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.3.3.apk"><img alt="Scarica / Download 0.3.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.3.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -33,7 +33,7 @@
 <td width="50%" valign="top"><img src="screenshots/dettaglio.png" alt="Dettaglio di un'app con le novità della versione (simulazione)" width="100%"><br>
 <sub><b>Dettaglio</b>: versione, dimensione, versione installata e novità · <i><b>Details</b>: version, size, installed version and what's new</i></sub></td>
 <td width="50%" valign="top"><img src="screenshots/impostazioni.png" alt="Impostazioni: lingua e tema (simulazione)" width="100%"><br>
-<sub><b>Impostazioni</b>: 8 lingue e tema giorno, notte o automatico · <i><b>Settings</b>: 8 languages and day, night or automatic theme</i></sub></td>
+<sub><b>Impostazioni</b>: 8 lingue, tema, log e controllo funzioni · <i><b>Settings</b>: 8 languages, theme, logs and function check</i></sub></td>
 </tr>
 </table>
 
@@ -98,7 +98,11 @@ computer. Si installa una volta sola, come una normale app; da lì in poi le alt
 - **Notifica degli aggiornamenti**: ogni 6 ore, anche con lo store chiuso, l'auto controlla se ci sono versioni nuove
   delle app installate e lo dice con una notifica (una volta sola per gli stessi aggiornamenti).
 - **8 lingue** (italiano, inglese, spagnolo, tedesco, portoghese, francese, turco, polacco), automatica come l'auto
-  o scelta nelle impostazioni; **tema** giorno, notte o automatico, con i colori del launcher.
+  o scelta nelle impostazioni; **tema** giorno, notte o come il launcher, con i colori del launcher.
+- **X per chiudere** in alto a destra, come in MG4 Clima: chiude lo store e torna all'app da cui eri arrivato
+  (di solito il launcher). Lo swipe del launcher dal bordo basso continua a funzionare.
+- **Log e controllo funzioni**: nelle impostazioni, *Invia log* manda la diagnostica tecnica allo sviluppatore e
+  *Controllo funzioni* verifica da solo le novità della versione (✓ / ✗).
 
 ### Come funziona l'accesso
 
@@ -113,7 +117,7 @@ cartella [`releases/`](releases/). Si installa come una normale app, in due modi
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.3.2.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.3.3.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -126,7 +130,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.3.2.apk
+adb install -r -f MG4Store-0.3.3.apk
 ```
 
 ### Aggiornamenti
@@ -165,6 +169,11 @@ sull'infotainment, che non permette di risalire all'auto o al proprietario), pro
 dell'infotainment, versione di Android e software dell'auto (SWI68, SWI69, SWI132 o SWI133). Nient'altro: niente
 posizione, niente dati del veicolo, niente dati personali.
 
+Dalla 0.3.3 lo store può inviare anche un **log tecnico** (versioni, codici di errore, esito dei controlli, nomi dei
+pacchetti delle app): in automatico al massimo uno ogni 10 minuti (dopo un errore, dopo il controllo funzioni di una
+versione nuova o se un'installazione non riesce) e quando premi *Invia log*. L'invio automatico si spegne in
+*Impostazioni → Log e controlli*. Nel log non ci sono dati personali.
+
 ### Segnalare un problema
 
 Se lo store non carica, sotto il messaggio di errore compare un codice breve (per esempio `RETE-1` o
@@ -184,6 +193,15 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.3.3
+- **X per chiudere** in alto a destra, come in MG4 Clima: chiude lo store e torna all'app da cui eri arrivato,
+  di solito il launcher (segnalazione SWI132 #5). Anche il tasto indietro torna lì.
+- Tema **«Come il launcher»**: lo store cambia giorno/notte insieme al launcher, anche se era aperto dietro.
+- **Log e controllo funzioni** nelle impostazioni: *Invia log*, invio automatico (spegnibile) e *Controllo funzioni*
+  con ✓ / ✗ per ogni novità della versione.
+- **MG4 Browser**: il motore web (WebView 138) è diviso in pezzi da 8 MB, così su una connessione debole il download
+  non riparte più da capo.
 
 #### 0.3.2
 - Le app in prova hanno un'**etichetta BETA** gialla accanto al nome, nella griglia e nella scheda dell'app.
@@ -272,7 +290,11 @@ computer. You install it once, like a normal app; from then on the other apps ar
 - **Update notification**: every 6 hours, even with the store closed, the car checks for new versions of the
   installed apps and shows a notification (only once for the same updates).
 - **8 languages** (Italian, English, Spanish, German, Portuguese, French, Turkish, Polish), following the car or
-  chosen in the settings; **theme** day, night or automatic, with the launcher's colours.
+  chosen in the settings; **theme** day, night or same as the launcher, with the launcher's colours.
+- **X to close** in the top right corner, like in MG4 Clima: it closes the store and takes you back to the app you
+  came from (usually the launcher). The launcher's swipe from the bottom edge keeps working.
+- **Logs and function check**: in the settings, *Send log* sends the technical diagnostics to the developer and
+  *Function check* checks the new features of the version by itself (✓ / ✗).
 
 ### How access works
 
@@ -287,7 +309,7 @@ the APK from the [`releases/`](releases/) folder. It installs like a normal app,
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.3.2.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.3.3.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -300,7 +322,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.3.2.apk
+adb install -r -f MG4Store-0.3.3.apk
 ```
 
 ### Updates
@@ -340,6 +362,11 @@ infotainment, which can't be traced back to the car or its owner), the infotainm
 Android version and the car's software (SWI68, SWI69, SWI132 or SWI133). Nothing else: no location, no vehicle data,
 no personal data.
 
+From 0.3.3 the store can also send a **technical log** (versions, error codes, check results, app package names):
+automatically at most once every 10 minutes (after an error, after the function check of a new version or when an
+installation fails) and when you press *Send log*. Automatic sending can be turned off in *Settings → Logs and
+checks*. The log contains no personal data.
+
 ### Reporting a problem
 
 If the store doesn't load, a short code appears under the error message (for example `RETE-1` or `HTTP 502`): a
@@ -359,6 +386,16 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.3.3
+- **X to close** in the top right corner, like in MG4 Clima: it closes the store and takes you back to the app you
+  came from, usually the launcher (report SWI132 #5). The back key goes there too.
+- **"Same as launcher"** theme: the store switches day/night together with the launcher, even when it was open
+  in the background.
+- **Logs and function check** in the settings: *Send log*, automatic sending (can be turned off) and *Function check*
+  with ✓ / ✗ for each new feature of the version.
+- **MG4 Browser**: the web engine (WebView 138) is split into 8 MB pieces, so on a weak connection the download no
+  longer starts over from scratch.
 
 #### 0.3.2
 - Apps in testing show a yellow **BETA label** next to their name, in the grid and on the app page.

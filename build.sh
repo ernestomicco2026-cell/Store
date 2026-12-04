@@ -30,28 +30,64 @@ echo "==> risorse (aapt2)"
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
   --java "$OUT/gen" -o "$OUT/base.apk" "$OUT/res/compiled.zip"
 
-echo "==> chiave dello store e versione"
-# La chiave condivisa con il Worker sta in tools/app-key.txt (esclusa da git); nell'APK e' offuscata con XOR.
-python3 - "$T/app-key.txt" "$OUT/gen/com/mg4/store" "$VERSION_NAME" <<'PY'
+echo "==> chiavi (Store e ponte dei log) e versione"
+# Nessuna chiave e' nel repository e nessuna viene stampata. Diventano classi generate in build/ (esclusa da git),
+# offuscate con XOR (solo per non lasciarle in chiaro nell'APK) e cancellate subito dopo la compilazione.
+#   tools/app-key.txt                    -> AppKey.get()        chiave del Worker "store" (obbligatoria)
+#   tools/log-token.txt / MG4_LOG_TOKEN  -> LogConfig.token()   chiave del ponte dei log: serve SOLO a consegnare log
+#   tools/log-relay.txt / MG4_LOG_RELAY  -> LogConfig.relay()   indirizzo del ponte (https://...)
+GEN="$OUT/gen/com/mg4/store"
+trap 'rm -f "$GEN/AppKey.java" "$GEN/LogConfig.java"' EXIT
+python3 - "$T" "$GEN" "$VERSION_NAME" "$VERSION_CODE" <<'PY'
 import os, random, re, sys
-src, dst, ver = sys.argv[1], sys.argv[2], sys.argv[3]
-key = re.sub(r"[^A-Za-z0-9]", "", open(src).read()) if os.path.exists(src) else ""
-if not key:
+t, dst, ver, code = sys.argv[1:5]
+
+def read(name, env=None):
+    p = os.path.join(t, name)
+    if os.path.exists(p):
+        return open(p).read().strip(), "tools/" + name
+    return (os.environ.get(env, "").strip(), "variabile " + env) if env else ("", "")
+
+def method(name, s):
+    key = [random.randrange(1, 255) for _ in s] or [0]
+    enc = [ord(ch) ^ key[i] for i, ch in enumerate(s)]
+    n = name.upper()
+    return ("    private static final int[] %s_A = {%s};\n    private static final int[] %s_B = {%s};\n"
+            "    static String %s() {\n        char[] c = new char[%s_A.length];\n"
+            "        for (int i = 0; i < %s_A.length; i++) c[i] = (char) (%s_A[i] ^ %s_B[i]);\n        return new String(c);\n    }\n"
+            % (n, ",".join(map(str, enc)), n, ",".join(map(str, key[:len(enc)])), name, n, n, n, n))
+
+def write(cls, body):
+    os.makedirs(dst, exist_ok=True)
+    open(os.path.join(dst, cls + ".java"), "w").write(
+        "package com.mg4.store;\n\n/** Generato da build.sh: non modificare, non salvare in git. */\n"
+        "final class %s {\n    private %s() {}\n%s}\n" % (cls, cls, body))
+
+store, _ = read("app-key.txt")
+store = re.sub(r"[^A-Za-z0-9]", "", store)
+if not store:
     sys.exit("manca tools/app-key.txt (la chiave APP_KEY del Worker)")
-x = [random.randrange(1, 255) for _ in key]
-enc = [ord(c) ^ x[i] for i, c in enumerate(key)]
-os.makedirs(dst, exist_ok=True)
-open(os.path.join(dst, "AppKey.java"), "w").write(
-    "package com.mg4.store;\n\n/** Generato da build.sh: non modificare, non salvare in git. */\n"
-    "final class AppKey {\n    private AppKey() {}\n"
-    "    private static final int[] A = {%s};\n    private static final int[] B = {%s};\n"
-    "    static String get() {\n        char[] c = new char[A.length];\n"
-    "        for (int i = 0; i < A.length; i++) c[i] = (char) (A[i] ^ B[i]);\n        return new String(c);\n    }\n}\n"
-    % (",".join(map(str, enc)), ",".join(map(str, x))))
-open(os.path.join(dst, "BuildInfo.java"), "w").write(
-    "package com.mg4.store;\n\n/** Generato da build.sh. */\nfinal class BuildInfo {\n    private BuildInfo() {}\n"
-    "    static final String VERSION = \"%s\";\n}\n" % ver)
-print("    chiave: presente")
+write("AppKey", method("get", store))
+
+tok, ftok = read("log-token.txt", "MG4_LOG_TOKEN")
+relay, frelay = read("log-relay.txt", "MG4_LOG_RELAY")
+tok = re.sub(r"[^A-Za-z0-9_\-]", "", tok)
+relay = relay.rstrip("/")
+github_tok = tok.startswith(("ghp_", "github_pat_", "gho_", "ghs_", "ghu_", "ghr_"))
+if github_tok or (tok and tok == store):
+    tok = ""   # mai un token GitHub nell'app, e la chiave dei log non e' quella dello Store
+if not (re.fullmatch(r"https://[A-Za-z0-9.-]+(:[0-9]+)?", relay) and "api.github.com" not in relay):
+    relay = ""
+write("LogConfig", method("token", tok) + method("relay", relay))
+write("BuildInfo", '    static final String VERSION = "%s";\n    static final int CODE = %d;\n' % (ver, int(code)))
+
+print("    chiave Store: presente")
+if github_tok:
+    print("    ATTENZIONE: tools/log-token.txt contiene un token GitHub, non la chiave del ponte: NON lo metto nell'APK.")
+print("    chiave log:   " + ("presente (da %s)" % ftok if tok else "ASSENTE"))
+print("    ponte log:    " + ("presente (da %s)" % frelay if relay else "ASSENTE o non valido"))
+if not tok or not relay:
+    print("    Compilo lo stesso, ma questo APK NON inviera' i log.")
 PY
 
 echo "==> java (javac, bytecode 8)"
@@ -61,6 +97,7 @@ if ! javac -nowarn -encoding UTF-8 --release 8 -classpath "$ANDROID_JAR" \
   grep -v 'Picked up JAVA_TOOL_OPTIONS' "$OUT/javac.log"
   echo "compilazione fallita"; exit 1
 fi
+rm -f "$GEN/AppKey.java" "$GEN/LogConfig.java"   # non lascio in giro i sorgenti con le chiavi
 grep -v -E '^(Picked up JAVA_TOOL_OPTIONS|Note: )' "$OUT/javac.log" || true
 
 echo "==> dex (D8)"

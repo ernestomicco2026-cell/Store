@@ -1,5 +1,7 @@
 {
-  "version": "0.3.2",
-  "apk": "releases/MG4Store-0.3.2.apk",
-  "notes": "Etichetta BETA gialla accanto al nome delle app in prova."
+  "version": "0.3.3",
+  "apk": "releases/MG4Store-0.3.3.apk",
+  "size": 99979,
+  "sha256": "2bc467b339abe9d471b391b18f2035ca5cf7504e8e8d5b4ff7cb37ac55308432",
+  "notes": "X per chiudere che torna all'app di prima, tema come il launcher, log e controllo funzioni nelle impostazioni."
 }

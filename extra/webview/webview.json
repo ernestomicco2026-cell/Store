@@ -1,5 +1,5 @@
 {
-  "_info": "WebView 138 per MG4 Browser: APK diviso in pezzi sotto i 100 MB (limite di GitHub e del Worker). Non va nel catalogo dello Store.",
+  "_info": "WebView 138 per MG4 Browser: APK diviso in pezzi da 8 MB (se la connessione cade si riscarica al massimo un pezzo piccolo). Non va nel catalogo dello Store.",
   "pacchetto": "com.android.webview",
   "versione": "138.0.7204.63",
   "codice_versione": 720406301,
@@ -7,39 +7,160 @@
   "sha256": "33a4fa89e303de59c6f03c9146c52afc2ed38c1994085e42838fe046f21eec7f",
   "parti": [
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part1.apk",
-      "dimensione": 40000000,
-      "sha256": "830e4956b51035d26a27266976feae79ad680cee9d2000c067ffb246f5fb79ba"
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part01.apk",
+      "dimensione": 8000000,
+      "sha256": "ef2c850cdaefd6a3a91cefbac15e86ebf1fd495e69319e27d063e692d6ef14d5"
     },
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part2.apk",
-      "dimensione": 40000000,
-      "sha256": "8400db3edfe15975eb19b45a5cce141c4a27e55140c9f67e793bf228abcd2200"
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part02.apk",
+      "dimensione": 8000000,
+      "sha256": "86eb4b0cdce2f70be1d8ffda06db8e37fd33cede77875043c1ca99698b63164e"
     },
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part3.apk",
-      "dimensione": 40000000,
-      "sha256": "5a055927dc1040736f7f81c8cdaac799790fd7d17068456410c85e37d81ebfde"
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part03.apk",
+      "dimensione": 8000000,
+      "sha256": "62860c8372b6f0e2d310a8021a1d1b2b92683fbe30c196270eb6a785047d4100"
     },
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part4.apk",
-      "dimensione": 40000000,
-      "sha256": "66be8cc6a61f0d9abe33184b3eebb4e7ce98b383017f24dda9764ccf23c6ad32"
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part04.apk",
+      "dimensione": 8000000,
+      "sha256": "75198917195d78e791b36c1a3c2c6acaa1d6710ca19a74c24b5e7e2efa6e42c4"
     },
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part5.apk",
-      "dimensione": 40000000,
-      "sha256": "c6212e5f26eb265f89686f2b518ebfa82c53b112b65510103cc454d892901c86"
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part05.apk",
+      "dimensione": 8000000,
+      "sha256": "a20762257b00245311621b9d9cda645d8736574020d2566f9b4323ad1923c74d"
     },
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part6.apk",
-      "dimensione": 40000000,
-      "sha256": "6735cc262d1bd84ddde04d20784f849a3d466ae35e3caeb4a071835a4a39962c"
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part06.apk",
+      "dimensione": 8000000,
+      "sha256": "e83e2e628c9738ad0fa705688ee126fcb765bc0b2a92227994f56fb1edef1c2b"
     },
     {
-      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.part7.apk",
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part07.apk",
+      "dimensione": 8000000,
+      "sha256": "55b276ca2d85db86fe5d5e9d1374243de9b13bda70624b557ec4bc701ed9917c"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part08.apk",
+      "dimensione": 8000000,
+      "sha256": "6aadd020b252495f5dad55a69929c629196846a04999edd58dfab2fcd867c33d"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part09.apk",
+      "dimensione": 8000000,
+      "sha256": "f9d002c957005373558f56e91c696209bda4ae2f74870d8b5400cb18469cdb2e"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part10.apk",
+      "dimensione": 8000000,
+      "sha256": "baa783af6efeef7ccb70aff4e4616b5ac78d5e4b446564b1143f64a30792dc5d"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part11.apk",
+      "dimensione": 8000000,
+      "sha256": "bdec1346aa76e7b67f8b4ed48aac27895cf9702b0d189c295e08adf8dde2ab59"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part12.apk",
+      "dimensione": 8000000,
+      "sha256": "e3df3e9b38fcbbe7f4e7d4eca6492ce1d495c7bbc6663a535ce4b6de59e22799"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part13.apk",
+      "dimensione": 8000000,
+      "sha256": "5ea1d1588e42a066518f8a3bb2a230987f7ff5c0a89d820205677a901d450987"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part14.apk",
+      "dimensione": 8000000,
+      "sha256": "894a4984bb5b97da55d3b52bc8b1a3e8c53b7a798c27badc6c94f1ce610304db"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part15.apk",
+      "dimensione": 8000000,
+      "sha256": "d1e30eb35cda6023a737c89d64a1056a1d2593f61b2e0f6aefd219ec528a3f69"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part16.apk",
+      "dimensione": 8000000,
+      "sha256": "76fb1c081a918cf3a9832be06a35a5145debf70a7e5845c8824fe6d01a174162"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part17.apk",
+      "dimensione": 8000000,
+      "sha256": "6def536d23d631804e8860b4abc4785bee6c3e957600c02cb77da8f443b5a2d2"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part18.apk",
+      "dimensione": 8000000,
+      "sha256": "197291796b193d87e9f320454f6580630a54d0ba5cf5d51c4d774f68f7c42ddc"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part19.apk",
+      "dimensione": 8000000,
+      "sha256": "f36cb730cf6720a2ff3cb2509f727356acc863a9f8713862b19d70557b80076f"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part20.apk",
+      "dimensione": 8000000,
+      "sha256": "8ae58208a54e5935dc5e2a07ea9554b35a8696983e2dce1861853abfbce0c1ad"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part21.apk",
+      "dimensione": 8000000,
+      "sha256": "446248bfc78746248ab7812a35f6d24061b8d709368d00d31331ad020b0c8bf4"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part22.apk",
+      "dimensione": 8000000,
+      "sha256": "8e448fe274354cd588d6d41431dcb84ff63b519d6b86905ed29be9773f0482b7"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part23.apk",
+      "dimensione": 8000000,
+      "sha256": "9134671490db537fb58c5d581236d0f9449defa8fdf7dec4dc71175911bc8605"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part24.apk",
+      "dimensione": 8000000,
+      "sha256": "0764dabbac5ca5c83f3253d773eda2ec8e4b721d4e73dd845cd343be27a48b08"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part25.apk",
+      "dimensione": 8000000,
+      "sha256": "34f51dbc0bf7c51993c81ae50372099b9027c7a2bb43a420db91b82449b85f60"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part26.apk",
+      "dimensione": 8000000,
+      "sha256": "e2ba1aaf92b38845718ed15b2a93255e01a188aae766cb7bde4646912c789242"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part27.apk",
+      "dimensione": 8000000,
+      "sha256": "255f95733c5db4037ebf3e09a43d38a7ec9452d885d26009e97473fe82ed32c1"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part28.apk",
+      "dimensione": 8000000,
+      "sha256": "70e4862e4ecce016677b5b8f55591920804819cf02a178e733829452bc140042"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part29.apk",
+      "dimensione": 8000000,
+      "sha256": "7caafb65f8342391de001d64688bf3fd272bddc7bc025bb26e64841f34783164"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part30.apk",
+      "dimensione": 8000000,
+      "sha256": "faaab129df5975772dfb340d93bccbf5ca3b0910f28d4aa50121ba8ea54915d7"
+    },
+    {
+      "file": "extra/webview/AndroidSystemWebView-138.0.7204.63.v2.part31.apk",
       "dimensione": 3566892,
       "sha256": "2ab50ce04ea6f54ac386dfdc3f928e463f93fb364a51afaab5848e19d701a022"
     }
-  ]
+  ],
+  "pezzi": "v2-8MB"
 }

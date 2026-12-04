@@ -58,6 +58,12 @@ public final class Firmware {
         return kind;
     }
 
+    /** 0.3.3: modello per la cartella dei log (SWI68/SWI69/SWI132/SWI133, UNK00 se non riconosciuto). */
+    static String logModel(Context c) {
+        String k = kind(c);
+        return k.isEmpty() ? "UNK00" : k;
+    }
+
     private static String fromProp(String v) {
         if (v == null) return null;
         String u = v.trim().toUpperCase(Locale.ROOT);
