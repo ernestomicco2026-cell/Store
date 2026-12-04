@@ -4,7 +4,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 
-/** Colori dello store: gli stessi del launcher (giorno e notte), senza colore d'accento. */
+/**
+ * Colori dello store: gli stessi del launcher (giorno e notte), senza colore d'accento.
+ * In "Come il launcher" (predefinito) segue il giorno/notte del sistema, che il launcher scrive con
+ * UiModeManager.setNightMode: cosi' Store, launcher e Clima cambiano insieme.
+ */
 public final class Theme {
     public static final String AUTO = "auto", DAY = "day", NIGHT = "night";
 

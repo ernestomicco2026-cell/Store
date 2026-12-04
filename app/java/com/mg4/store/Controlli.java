@@ -1,0 +1,174 @@
+package com.mg4.store;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.view.View;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * 0.3.3: controllo automatico delle funzioni di questa versione. Ogni punto ha esito ✓, ✗ oppure "non disponibile su
+ * questa auto" (che non conta come errore) e scrive la sua riga nel log ("controllo.&lt;punto&gt;").
+ * Parte da solo una volta per versione (al primo avvio dopo l'installazione o l'aggiornamento) e a mano da
+ * Impostazioni → Controllo funzioni. Non cambia niente sull'auto: solo letture.
+ */
+final class Controlli {
+    static final int OK = 0, FAIL = 1, NA = 2;
+    /** Dimensione massima dei pezzi della WebView (0.3.3: 8 MB, prima 40 MB). */
+    static final long WEBVIEW_PIECE_MAX = 8_000_000L;
+    /** Spazio minimo libero tra la X e il bordo basso, dove il launcher riconosce lo swipe (px a densita' 1). */
+    static final int BOTTOM_FREE_PX = 200;
+
+    static final class Esito {
+        final String key;
+        final int label, state;
+        final String detail;
+
+        Esito(String key, int label, int state, String detail) {
+            this.key = key;
+            this.label = label;
+            this.state = state;
+            this.detail = detail;
+        }
+
+        String mark() {
+            return state == OK ? "✓" : state == FAIL ? "✗" : "–";
+        }
+    }
+
+    private Controlli() {
+    }
+
+    /** Si fa in automatico solo una volta per versione. */
+    static boolean due(SharedPreferences p) {
+        return p.getInt("check_done_code", 0) != BuildInfo.CODE;
+    }
+
+    static void markDone(SharedPreferences p) {
+        p.edit().putInt("check_done_code", BuildInfo.CODE).apply();
+    }
+
+    /** Parte da fare sul thread principale: la X (misura e posizione reali sullo schermo) e il tema applicato. */
+    static List<Esito> onScreen(Activity a, View x, Theme applied, SharedPreferences p) {
+        List<Esito> out = new ArrayList<>();
+        out.add(close(a, x));
+        out.add(back(a));
+        out.add(theme(a, applied, p));
+        return out;
+    }
+
+    /** Parte da fare in background (rete): pezzi della WebView e invio dei log. */
+    static List<Esito> inBackground(Context c, Api api) {
+        List<Esito> out = new ArrayList<>();
+        out.add(webview(c, api));
+        out.add(log());
+        return out;
+    }
+
+    static void write(List<Esito> list) {
+        for (Esito e : list) {
+            Diag.line("controllo." + e.key, (e.state == OK ? "✓" : e.state == FAIL ? "✗" : "non disponibile su questa auto")
+                    + (e.detail.isEmpty() ? "" : " · " + e.detail));
+        }
+    }
+
+    static String summary(List<Esito> list) {
+        int ok = 0, ko = 0, na = 0;
+        for (Esito e : list) {
+            if (e.state == OK) ok++;
+            else if (e.state == FAIL) ko++;
+            else na++;
+        }
+        return ok + " ✓ · " + ko + " ✗ · " + na + " non disponibili";
+    }
+
+    // ---------------------------------------------------------------- punti
+
+    /** X: c'e', e' visibile, ha la misura di MG4 Clima ed e' lontana dal bordo basso (swipe del launcher libero). */
+    private static Esito close(Activity a, View x) {
+        if (x == null || !x.isShown() || x.getWidth() == 0) {
+            return new Esito("x", R.string.chk_close, FAIL, "tasto X non visibile");
+        }
+        int[] pos = new int[2];
+        x.getLocationOnScreen(pos);
+        View root = a.getWindow().getDecorView();
+        int w = root.getWidth(), h = root.getHeight();
+        int right = w - pos[0] - x.getWidth(), bottomFree = h - pos[1] - x.getHeight();
+        String d = "misura " + x.getWidth() + "×" + x.getHeight() + " px · dal bordo destro " + right + " px · dall'alto "
+                + pos[1] + " px · libero sotto " + bottomFree + " px (schermo " + w + "×" + h + ")";
+        boolean inside = pos[0] >= 0 && pos[1] >= 0 && right >= 0;
+        boolean square = Math.abs(x.getWidth() - x.getHeight()) <= 1;
+        return new Esito("x", R.string.chk_close, inside && square && bottomFree >= BOTTOM_FREE_PX ? OK : FAIL, d);
+    }
+
+    /** Ritorno all'app di prima: si deve poter leggere l'elenco delle app aperte (senza, solo finish()). */
+    private static Esito back(Activity a) {
+        int n = Ritorno.tasksVisible(a);
+        String d = "aperto da " + Ritorno.from() + " (" + Ritorno.via() + ")";
+        if (n < 0) return new Esito("ritorno", R.string.chk_return, FAIL, "elenco delle app aperte non leggibile · " + d);
+        // sull'auto c'e' sempre almeno la home: zero altre app vuol dire che l'elenco non si vede (permesso REAL_GET_TASKS)
+        if (n == 0) return new Esito("ritorno", R.string.chk_return, FAIL, "nessuna altra app visibile · " + d);
+        return new Esito("ritorno", R.string.chk_return, OK, n + " altre app aperte · " + d);
+    }
+
+    /** Tema: quello applicato e' quello giusto per la scelta fatta (Come il launcher = giorno/notte del sistema). */
+    private static Esito theme(Context c, Theme applied, SharedPreferences p) {
+        String mode = p.getString("theme", Theme.AUTO);
+        boolean sysNight = (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        boolean wantDay = Theme.DAY.equals(mode) || (!Theme.NIGHT.equals(mode) && !sysNight);
+        boolean ok = applied != null && applied.day == wantDay;
+        String d = "scelta " + mode + " · sistema " + (sysNight ? "notte" : "giorno") + " · in uso "
+                + (applied == null ? "?" : applied.day ? "giorno" : "notte");
+        return new Esito("tema", R.string.chk_theme, ok ? OK : FAIL, d);
+    }
+
+    /** Elenco della WebView per MG4 Browser: tutti i pezzi da 8 MB al massimo, somme e nomi coerenti. Solo l'elenco (2 KB). */
+    private static Esito webview(Context c, Api api) {
+        if (!Firmware.isMg4()) return new Esito("webview", R.string.chk_webview, NA, "non è un'auto MG4");
+        if (!Api.online(c)) return new Esito("webview", R.string.chk_webview, NA, "auto senza rete");
+        JSONObject m;
+        try {
+            m = api.json("extra/webview/webview.json");
+        } catch (Api.Fail f) {
+            return new Esito("webview", R.string.chk_webview, f.offline() ? NA : FAIL, "elenco non scaricato · " + Api.code(f));
+        } catch (Throwable e) {
+            return new Esito("webview", R.string.chk_webview, FAIL, "elenco non leggibile · " + e.getClass().getSimpleName());
+        }
+        try {
+            long total = m.getLong("dimensione"), sum = 0, biggest = 0;
+            JSONArray parts = m.getJSONArray("parti");
+            Set<String> names = new HashSet<>();
+            boolean shaOk = true;
+            for (int i = 0; i < parts.length(); i++) {
+                JSONObject p = parts.getJSONObject(i);
+                long size = p.getLong("dimensione");
+                sum += size;
+                biggest = Math.max(biggest, size);
+                names.add(p.getString("file"));
+                shaOk &= p.getString("sha256").matches("[0-9a-f]{64}");
+            }
+            boolean ok = parts.length() > 0 && sum == total && names.size() == parts.length() && shaOk
+                    && biggest <= WEBVIEW_PIECE_MAX;
+            String d = parts.length() + " pezzi · il più grande " + biggest + " byte · totale " + sum + "/" + total
+                    + (biggest > WEBVIEW_PIECE_MAX ? " · elenco ancora con pezzi oltre 8 MB" : "");
+            return new Esito("webview", R.string.chk_webview, ok ? OK : FAIL, d);
+        } catch (Throwable e) {
+            return new Esito("webview", R.string.chk_webview, FAIL, "elenco non valido · " + e.getClass().getSimpleName());
+        }
+    }
+
+    /** Invio dei log: chiave e indirizzo del ponte presenti in questo APK. */
+    private static Esito log() {
+        return new Esito("log", R.string.chk_log, LogSend.configured() ? OK : FAIL,
+                LogSend.configured() ? "ponte configurato" : "chiave o indirizzo del ponte mancanti in questo APK");
+    }
+}

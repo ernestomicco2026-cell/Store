@@ -17,6 +17,10 @@
     <!-- HomeRescue: riaccende la home MG originale se il launcher viene tolto (firma platform) -->
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
     <uses-permission android:name="android.permission.SET_PREFERRED_APPLICATIONS" />
+    <!-- 0.3.3: la X riporta davanti l'app da cui si era arrivati (come MG4 Clima): elenco delle app aperte
+         (firma platform) e spostamento del loro task davanti, mai l'intent HOME -->
+    <uses-permission android:name="android.permission.REAL_GET_TASKS" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
 
     <application
         android:label="@string/app_name"

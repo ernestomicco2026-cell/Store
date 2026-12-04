@@ -23,6 +23,7 @@ public final class Api {
 
     /** Errore con il codice HTTP (0 = rete assente) e il messaggio del Worker. */
     public static final class Fail extends Exception {
+        private static final long serialVersionUID = 1L;
         public final int code;
 
         Fail(int code, String msg) {
@@ -106,6 +107,16 @@ public final class Api {
             return request("GET", "/scarica?file=" + URLEncoder.encode(file, "UTF-8"), null, p);
         } catch (Fail f) {
             throw f;
+        } catch (Exception e) {
+            throw new Fail(-1, "DATI-1");
+        }
+    }
+
+    /** 0.3.3: un file JSON piccolo del repository Store (es. l'elenco dei pezzi della WebView), per i controlli. */
+    public JSONObject json(String file) throws Fail {
+        byte[] b = download(file, null);
+        try {
+            return new JSONObject(new String(b, StandardCharsets.UTF_8));
         } catch (Exception e) {
             throw new Fail(-1, "DATI-1");
         }
