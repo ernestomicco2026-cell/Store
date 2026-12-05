@@ -136,13 +136,13 @@
     },
     {
       "id": "games",
-      "versione": "0.6.1",
-      "file": "apk/games/MG4Games-0.6.1.apk",
-      "dimensione": 6120029,
-      "sha256": "b259cc4f4a8614ce13c83c0165cab9c5ca5dd06160f39e1412d25f791ca1000f",
-      "note": "La home e le impostazioni ora rispondono anche al tocco: scorri il carosello col dito per cambiare gioco, tocca una copertina per sceglierla e toccala di nuovo per giocare.",
+      "versione": "0.7.0",
+      "file": "apk/games/MG4Games-0.7.0.apk",
+      "dimensione": 6195917,
+      "sha256": "5ebf33b0c9150a0f7144f420436e43c7739615575d3cd13abad755d6d9ef5a0e",
+      "note": "Pad Bluetooth che si ricollegano da soli (Switch, Xbox, PS4), due pad insieme con la nuova schermata Giocatori e pausa se un pad si stacca. Nuovi giochi: Scia luminosa, Calcio elettrico, Radius Raid, Hextris e 2048.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 33,
+      "codice_versione": 34,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -153,7 +153,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:b259cc4f4a8614ce13c83c0165cab9c5ca5dd06160f39e1412d25f791ca1000f",
+      "icona_da": "apk:5ebf33b0c9150a0f7144f420436e43c7739615575d3cd13abad755d6d9ef5a0e",
       "icona_sha": "e44b8a0b2edd823e"
     },
     {
