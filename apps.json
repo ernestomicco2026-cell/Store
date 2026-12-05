@@ -75,13 +75,13 @@
     },
     {
       "id": "clima",
-      "versione": "1.4.9",
-      "file": "apk/clima/MG4Clima-1.4.9.apk",
-      "dimensione": 547745,
-      "sha256": "1d6082a9255dc70b9cefdcc462b51a02e84d8d4bac59529007d2c45d7b5fd736",
-      "note": "Comandi a destra o a sinistra (Impostazioni › Schermata › Lato dei comandi); con la guida a destra i sedili guidatore e passeggero si invertono da soli (Sedili: Automatico / Normali / Invertiti); controlli automatici nella diagnostica.",
+      "versione": "1.4.10",
+      "file": "apk/clima/MG4Clima-1.4.10.apk",
+      "dimensione": 555937,
+      "sha256": "bba91a87fcd345f3af2b08d09ceeaeb119f065173af4b0c61371e9cf65f8f445",
+      "note": "Animazioni dell'aria di nuovo visibili sulla SWI69 e SWI132 (anche con la direzione in AUTO); nuovo tasto Sbrinamento rapido; meno log: uno al giorno se va tutto bene.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 143,
+      "codice_versione": 144,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -91,7 +91,7 @@
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "icona": "icone/clima.png",
-      "icona_da": "apk:1d6082a9255dc70b9cefdcc462b51a02e84d8d4bac59529007d2c45d7b5fd736",
+      "icona_da": "apk:bba91a87fcd345f3af2b08d09ceeaeb119f065173af4b0c61371e9cf65f8f445",
       "icona_sha": "9cb4a4c791505f17"
     },
     {
