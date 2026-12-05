@@ -80,14 +80,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.6.1",
+      "versione": "0.7.0",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "La home e le impostazioni ora rispondono anche al tocco: scorri il carosello col dito per cambiare gioco, tocca una copertina per sceglierla e toccala di nuovo per giocare."
+      "note": "Pad Bluetooth che si ricollegano da soli (Switch, Xbox, PS4), due pad insieme con la nuova schermata Giocatori e pausa se un pad si stacca. Nuovi giochi: Scia luminosa, Calcio elettrico, Radius Raid, Hextris e 2048."
     },
     {
       "id": "browser",
