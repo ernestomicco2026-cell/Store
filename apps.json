@@ -115,13 +115,13 @@
     },
     {
       "id": "taskmanager",
-      "versione": "1.4",
+      "versione": "1.5",
       "file": "apk/taskmanager/MG4-TaskManager-system.apk",
-      "dimensione": 78557,
-      "sha256": "ae8570e3ada8f33db946f8893f878353e5bcad3ed3e1614368bfcd2b407b9329",
-      "note": "<!-- lang:it --> ### 🇮🇹 Italiano - **Edizione di sistema:** attiva da sola l'accessibilità, l'accesso ai dati di utilizzo e l'installazione degli aggiornamenti, senza menu e senza ADB. Funziona anche sulle SWI68 R67, R71 e R73, dove i menu di Android sono bloccati - Gli altri servizi di accessibilità già attivi (launcher, altre app) restano come sono - **Impostazioni → Modalità:** mostra l'edizione installata e se l'accessibilità è attiva, con il pulsante **Attiva** - **Edizione normale:** se il menu Accessibilità non è raggiungibile e ADB non c'è, consiglia l'edizione di sistema --- <!-- lang",
+      "dimensione": 182262,
+      "sha256": "b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
+      "note": "<!-- lang:it --> ### 🇮🇹 Italiano - **8 lingue:** arrivano polacco e turco. Se la lingua dell'auto non c'è, l'app usa l'italiano - **Nuove Impostazioni** a pagina intera, come nelle altre app MG4: sezioni a sinistra, voci a destra - **Grafica MG4:** colori e tema giorno/notte del launcher MG4 - **App dell'auto sempre protette:** launcher, clima, radio, telefono, 360, CarPlay e Android Auto non si chiudono e non si disinstallano mai - **Aggiornamenti:** in Wi-Fi da soli; con la connessione dati dell'auto prima chiede, mostrando quanto pesano - **Log:** invio automatico dei dati tecnici per capir",
       "pacchetto": "it.mg4.taskmanager",
-      "codice_versione": 10400,
+      "codice_versione": 10500,
       "nome": "MG4 Task Manager",
       "per": [
         "SWI68",
@@ -131,7 +131,7 @@
       ],
       "repo": "ernestomicco2026-cell/mg4-taskmanager",
       "icona": "icone/taskmanager.png",
-      "icona_da": "apk:ae8570e3ada8f33db946f8893f878353e5bcad3ed3e1614368bfcd2b407b9329",
+      "icona_da": "apk:b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
       "icona_sha": "c8b10a1dc4460045"
     },
     {
@@ -200,13 +200,13 @@
     },
     {
       "id": "store",
-      "versione": "0.3.3",
-      "file": "apk/store/MG4Store-0.3.3.apk",
-      "dimensione": 99979,
-      "sha256": "2bc467b339abe9d471b391b18f2035ca5cf7504e8e8d5b4ff7cb37ac55308432",
-      "note": "X per chiudere che torna all'app di prima, tema come il launcher, log e controllo funzioni nelle impostazioni.",
+      "versione": "0.4.0",
+      "file": "apk/store/MG4Store-0.4.0.apk",
+      "dimensione": 124628,
+      "sha256": "40e70530fd7fbd9a6004aede087b43c01f25e828d621c0969eb6bc1ce37789e6",
+      "note": "Etichetta ALPHA con conferma, domanda prima di scaricare con la connessione dati, impostazioni come nelle altre app MG4.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 8,
+      "codice_versione": 9,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -216,7 +216,7 @@
       ],
       "repo": "ernestomicco2026-cell/Store",
       "icona": "icone/store.png",
-      "icona_da": "apk:2bc467b339abe9d471b391b18f2035ca5cf7504e8e8d5b4ff7cb37ac55308432",
+      "icona_da": "apk:40e70530fd7fbd9a6004aede087b43c01f25e828d621c0969eb6bc1ce37789e6",
       "icona_sha": "b6a78fd71acf0cba"
     }
   ]
