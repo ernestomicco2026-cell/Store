@@ -136,13 +136,13 @@
     },
     {
       "id": "games",
-      "versione": "0.7.0",
-      "file": "apk/games/MG4Games-0.7.0.apk",
-      "dimensione": 6195917,
-      "sha256": "5ebf33b0c9150a0f7144f420436e43c7739615575d3cd13abad755d6d9ef5a0e",
-      "note": "Pad Bluetooth che si ricollegano da soli (Switch, Xbox, PS4), due pad insieme con la nuova schermata Giocatori e pausa se un pad si stacca. Nuovi giochi: Scia luminosa, Calcio elettrico, Radius Raid, Hextris e 2048.",
+      "versione": "0.7.1",
+      "file": "apk/games/MG4Games-0.7.1.apk",
+      "dimensione": 6256957,
+      "sha256": "2365107d781e68c8c7b5dec404b5886f236ebc7142c5a29d39fab08c93a5665a",
+      "note": "In Wi-Fi giochi ed emulatori si scaricano da soli; con la connessione dati dell'auto l'app chiede prima, con il peso in MB. Sulle auto nuove i giochi del catalogo compaiono subito. Icona nuova e pulsante Disinstalla rosso che prima rimette tutto com'era.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 34,
+      "codice_versione": 35,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -153,8 +153,8 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:5ebf33b0c9150a0f7144f420436e43c7739615575d3cd13abad755d6d9ef5a0e",
-      "icona_sha": "e44b8a0b2edd823e"
+      "icona_da": "apk:2365107d781e68c8c7b5dec404b5886f236ebc7142c5a29d39fab08c93a5665a",
+      "icona_sha": "a940ac70cc790003"
     },
     {
       "id": "browser",
