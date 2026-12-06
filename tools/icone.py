@@ -10,6 +10,8 @@ Se non si trova niente l'app mostra il suo simbolo predefinito.
 import os, re, shutil, subprocess, tempfile, zipfile
 
 SIZE = 192
+# riquadro delle icone fatte solo di un disegno bianco: pannello notte della palette MG4 (come Energy e Games)
+TILE = "#15171B"
 ANDROID = "http://schemas.android.com/apk/res/android:"
 
 
@@ -159,6 +161,13 @@ def _vector_svg(node, res):
     return vw, vh, body
 
 
+def _only_white(body):
+    """True se il disegno usa solo il bianco (riempimenti e tratti): icona pensata per uno sfondo scuro."""
+    cols = [c for c, op in re.findall(r'(?:fill|stroke)="(#[0-9a-fA-F]{6})" (?:fill|stroke)-opacity="([0-9.]+)"',
+                                       "".join(body)) if float(op) > 0]   # i colori invisibili non contano
+    return bool(cols) and all(c.lower() == "#ffffff" for c in cols)
+
+
 def _drawable_svg(aapt2, apk, path, res, depth=0):
     """SVG di un drawable XML (vector o adaptive-icon), oppure None."""
     if depth > 3:
@@ -168,7 +177,15 @@ def _drawable_svg(aapt2, apk, path, res, depth=0):
         return None
     if root["tag"] == "vector":
         vw, vh, body = _vector_svg(root, res)
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %g %g">%s</svg>' % (vw, vh, "".join(body))
+        inner = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %g %g">%s</svg>' % (vw, vh, "".join(body))
+        if depth == 0 and _only_white(body):
+            # icona dell'app = solo un disegno bianco senza sfondo (fatto per il launcher): nello Store, di giorno,
+            # sparirebbe sul riquadro bianco. Si mette su un riquadro scuro arrotondato come le altre app MG4.
+            return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+                    '<rect width="100" height="100" rx="22" fill="%s"/>'
+                    '<svg x="20" y="20" width="60" height="60" viewBox="0 0 %g %g">%s</svg></svg>'
+                    % (TILE, vw, vh, "".join(body)))
+        return inner
     if root["tag"] == "adaptive-icon":
         layers = []
         for c in root["c"]:
