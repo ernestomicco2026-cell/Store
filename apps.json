@@ -215,7 +215,10 @@
         "SWI133"
       ],
       "repo": "",
-      "alpha": true
+      "alpha": true,
+      "icona": "icone/radio.png",
+      "icona_da": "apk:18d456f3806d25b9d271c4f2c524ee537399ee67f7007d41bd5ab16389b6d353",
+      "icona_sha": "0d9aacc4ac33d6e0"
     },
     {
       "id": "store",
