@@ -178,25 +178,6 @@
       "icona_sha": "93cff13a7941f247"
     },
     {
-      "id": "radiofix",
-      "versione": "1.0.0_EH32_SOP_2502201114-radiofix8",
-      "file": "apk/radiofix/RadioService_radiofix8_1.0.0_EH32_SOP_2502201114.apk",
-      "dimensione": 2763217,
-      "sha256": "680c9987be14c7545f24b09f10e6517611923678205e52de089c94fe3dae4554",
-      "note": "PROVA v1.7, solo SWI68 R69/R73: AF in FM e invio dei log. Dopo l'installazione riavvia l'unita' (Home premuto per circa 20 s).",
-      "pacchetto": "com.saicmotor.service.radio",
-      "codice_versione": 1,
-      "nome": "MG4 Radio Fix (prova v1.7)",
-      "per": [
-        "SWI68"
-      ],
-      "repo": "",
-      "richiede": {
-        "pacchetto": "com.saicmotor.service.radio",
-        "versione_inizia": "1.0.0_EH32_SOP_2502201114"
-      }
-    },
-    {
       "id": "energy",
       "versione": "0.2.0",
       "file": "apk/energy/MG4Energia-0.2.0.apk",
