@@ -103,21 +103,6 @@
       "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment."
     },
     {
-      "id": "radiofix",
-      "nome": "MG4 Radio Fix (prova v1.7)",
-      "repo": "",
-      "tipo": "locale",
-      "versione": "1.0.0_EH32_SOP_2502201114-radiofix8",
-      "per": [
-        "SWI68"
-      ],
-      "richiede": {
-        "pacchetto": "com.saicmotor.service.radio",
-        "versione_inizia": "1.0.0_EH32_SOP_2502201114"
-      },
-      "note": "PROVA v1.7, solo SWI68 R69/R73: AF in FM e invio dei log. Dopo l'installazione riavvia l'unita' (Home premuto per circa 20 s)."
-    },
-    {
       "id": "energy",
       "nome": "MG4 Energy",
       "repo": "ernestomicco2026-cell/MG4-Energy",
