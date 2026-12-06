@@ -21,6 +21,11 @@ public final class Item {
     public final long size, code;
     /** App in prova: nella griglia e nel dettaglio compare l'etichetta BETA accanto al nome. */
     public final boolean beta;
+    /**
+     * 0.4.0: app ancora molto acerba: etichetta ALPHA (vale piu' di BETA) e conferma prima di installarla.
+     * "Aggiorna tutto" non la installa mai la prima volta e non scavalca la conferma.
+     */
+    public final boolean alpha;
     public final int iconRes;
 
     public String installedVersion;
@@ -41,6 +46,12 @@ public final class Item {
         icon = o.optString("icona");
         iconSha = o.optString("icona_sha");
         beta = o.optBoolean("beta", false);
+        alpha = o.optBoolean("alpha", false);
+    }
+
+    /** 0.4.0: per il Controllo funzioni (un'app finta letta come se arrivasse dal catalogo). */
+    static Item fromJson(JSONObject o) {
+        return new Item(o);
     }
 
     /** Elenco delle app adatte a questa auto (software e requisiti), con lo stato di installazione. */

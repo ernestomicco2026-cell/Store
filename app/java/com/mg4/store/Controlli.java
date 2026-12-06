@@ -66,16 +66,18 @@ final class Controlli {
     }
 
     /** Parte da fare in background (rete): pezzi della WebView e invio dei log. */
-    static List<Esito> inBackground(Context c, Api api) {
+    static List<Esito> inBackground(Context c, Api api, List<Item> catalog) {
         List<Esito> out = new ArrayList<>();
         out.add(webview(c, api));
-        out.add(log());
+        out.add(alpha(catalog));
+        out.add(rete(c));
+        out.add(log(c));
         return out;
     }
 
     static void write(List<Esito> list) {
         for (Esito e : list) {
-            Diag.line("controllo." + e.key, (e.state == OK ? "✓" : e.state == FAIL ? "✗" : "non disponibile su questa auto")
+            Diag.line(e.key.contains(".") ? e.key : "controllo." + e.key, (e.state == OK ? "✓" : e.state == FAIL ? "✗" : "non disponibile su questa auto")
                     + (e.detail.isEmpty() ? "" : " · " + e.detail));
         }
     }
@@ -166,9 +168,42 @@ final class Controlli {
         }
     }
 
-    /** Invio dei log: chiave e indirizzo del ponte presenti in questo APK. */
-    private static Esito log() {
-        return new Esito("log", R.string.chk_log, LogSend.configured() ? OK : FAIL,
-                LogSend.configured() ? "ponte configurato" : "chiave o indirizzo del ponte mancanti in questo APK");
+    /**
+     * 0.4.0 verifica.alpha: il campo "alpha" del catalogo si legge (app di prova finta), l'etichetta e' ALPHA anche
+     * con beta, e la finestra di conferma ha i suoi testi. Conta le app ALPHA del catalogo di adesso.
+     */
+    private static Esito alpha(List<Item> catalog) {
+        try {
+            Item a = Item.fromJson(new JSONObject("{\"id\":\"prova\",\"versione\":\"0\",\"alpha\":true,\"beta\":true}"));
+            Item n = Item.fromJson(new JSONObject("{\"id\":\"prova\",\"versione\":\"0\",\"beta\":true}"));
+            boolean texts = !L.s(R.string.alpha_title).isEmpty() && !L.s(R.string.alpha_text).isEmpty()
+                    && !L.s(R.string.alpha_accept).isEmpty() && !L.s(R.string.cancel).isEmpty();
+            int count = 0;
+            if (catalog != null) for (Item it : catalog) if (it.alpha) count++;
+            boolean ok = a.alpha && !n.alpha && texts;
+            return new Esito("verifica.alpha", R.string.chk_alpha, ok ? OK : FAIL, "campo alpha letto " + (a.alpha ? "sì" : "NO")
+                    + " · conferma " + (texts ? "presente" : "SENZA TESTI") + " · app ALPHA nel catalogo: " + count);
+        } catch (Throwable e) {
+            return new Esito("verifica.alpha", R.string.chk_alpha, FAIL, "errore " + e.getClass().getSimpleName());
+        }
+    }
+
+    /** 0.4.0 verifica.rete: Wi-Fi o dati riconosciuti (decide se chiedere prima di scaricare). */
+    private static Esito rete(Context c) {
+        String type = Rete.type(c);
+        String d = type + " · " + Rete.detail(c) + " · chiedi con i dati: "
+                + (c.getSharedPreferences("store", Context.MODE_PRIVATE).getBoolean("data_ask", true) ? "sì" : "no");
+        if (Rete.NESSUNA.equals(type)) return new Esito("verifica.rete", R.string.chk_net, NA, d);
+        return new Esito("verifica.rete", R.string.chk_net, OK, d);
+    }
+
+    /** 0.4.0 verifica.log: chiave e indirizzo del ponte nell'APK, ed esito dell'ultimo invio (accettato o rifiutato). */
+    private static Esito log(Context c) {
+        if (!LogSend.configured()) {
+            return new Esito("verifica.log", R.string.chk_log, FAIL, "chiave o indirizzo del ponte mancanti in questo APK");
+        }
+        String last = LogSend.lastResult(c);
+        if (last.isEmpty()) return new Esito("verifica.log", R.string.chk_log, NA, "ponte configurato · nessun invio ancora");
+        return new Esito("verifica.log", R.string.chk_log, last.startsWith("accettato") ? OK : FAIL, "ultimo invio: " + last);
     }
 }

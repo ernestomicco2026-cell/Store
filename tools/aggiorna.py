@@ -195,6 +195,10 @@ def main():
                 voce["beta"] = True      # etichetta BETA nello Store
             else:
                 voce.pop("beta", None)
+            if a.get("alpha"):
+                voce["alpha"] = True     # 0.4.0: etichetta ALPHA e conferma prima di installare (vale piu' di BETA)
+            else:
+                voce.pop("alpha", None)
             if a.get("nascosta"):
                 # resta nello Store (APK e icona) ma non compare sulle auto
                 print(f"NASCOSTA {a['id']}")
