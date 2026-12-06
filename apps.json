@@ -96,13 +96,13 @@
     },
     {
       "id": "voice",
-      "versione": "1.0.0-beta.15",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.15.apk",
+      "versione": "1.0.0-beta.16",
+      "file": "apk/voice/MG4Voice-1.0.0-beta.16.apk",
       "dimensione": 13738951,
-      "sha256": "d767e5cf0a98f89b733b5e89e948f660548d077da6541fc62653f885d2333c90",
+      "sha256": "383e1f3f2785a32e7027483f9853b89630ace561594a4452d8ab7a0cc8913390",
       "note": "",
       "pacchetto": "com.mg4.voice",
-      "codice_versione": 115,
+      "codice_versione": 116,
       "nome": "MG4 Voice",
       "per": [
         "SWI68"
@@ -110,7 +110,7 @@
       "repo": "ernestomicco2026-cell/Mg4-Voice",
       "beta": true,
       "icona": "icone/voice.png",
-      "icona_da": "apk:d767e5cf0a98f89b733b5e89e948f660548d077da6541fc62653f885d2333c90",
+      "icona_da": "apk:383e1f3f2785a32e7027483f9853b89630ace561594a4452d8ab7a0cc8913390",
       "icona_sha": "12393247daa2de1f"
     },
     {
@@ -197,6 +197,28 @@
       "icona": "icone/energy.png",
       "icona_da": "apk:f33b4cd495a04154370365fd6eb4abdeca9f16d413153f5a879068e53d0c2c67",
       "icona_sha": "e843dfe57e7da2b7"
+    },
+    {
+      "id": "radio",
+      "versione": "0.1.0",
+      "file": "apk/radio/MG4Radio-0.1.0.apk",
+      "dimensione": 186068,
+      "sha256": "18d456f3806d25b9d271c4f2c524ee537399ee67f7007d41bd5ab16389b6d353",
+      "note": "Prima versione, in fase ALPHA: la radio FM e DAB con la grafica delle app MG4, sopra il servizio radio originale (che non viene modificato). Elenco stazioni, preferiti e loghi. Non è ancora stata provata in auto.",
+      "pacchetto": "com.mg4.radio",
+      "codice_versione": 1,
+      "nome": "MG4 Radio",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "repo": "",
+      "alpha": true,
+      "icona": "icone/radio.png",
+      "icona_da": "apk:18d456f3806d25b9d271c4f2c524ee537399ee67f7007d41bd5ab16389b6d353",
+      "icona_sha": "9b27e26954e49446"
     },
     {
       "id": "store",
