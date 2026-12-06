@@ -130,6 +130,21 @@
       "note": "Prima versione, in fase ALPHA: la radio FM e DAB con la grafica delle app MG4, sopra il servizio radio originale (che non viene modificato). Elenco stazioni, preferiti e loghi. Non è ancora stata provata in auto."
     },
     {
+      "id": "vista",
+      "alpha": true,
+      "nome": "MG4 Vista",
+      "repo": "",
+      "tipo": "locale",
+      "versione": "0.0.2",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "note": "Versione ALPHA, non ancora provata in auto. Telecamera 360° sulle auto che ce l'hanno e retrocamera sulle altre, sopra il motore originale dell'auto. Se qualcosa non va riparte sempre la telecamera originale. Dashcam in marcia con data e ora sulle clip, pulsante Salva evento e modalità sentinella."
+    },
+    {
       "id": "store",
       "nome": "Store",
       "repo": "ernestomicco2026-cell/Store",
