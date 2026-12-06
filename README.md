@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.3.3.apk"><img alt="Scarica / Download 0.3.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.3.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.4.0.apk"><img alt="Scarica / Download 0.4.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -32,8 +32,14 @@
 <tr>
 <td width="50%" valign="top"><img src="screenshots/dettaglio.png" alt="Dettaglio di un'app con le novità della versione (simulazione)" width="100%"><br>
 <sub><b>Dettaglio</b>: versione, dimensione, versione installata e novità · <i><b>Details</b>: version, size, installed version and what's new</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/impostazioni.png" alt="Impostazioni: lingua e tema (simulazione)" width="100%"><br>
-<sub><b>Impostazioni</b>: 8 lingue, tema, log e controllo funzioni · <i><b>Settings</b>: 8 languages, theme, logs and function check</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni.png" alt="Impostazioni: Aggiornamenti, Aspetto e lingua, Sistema (simulazione)" width="100%"><br>
+<sub><b>Impostazioni</b>: Aggiornamenti, Aspetto e lingua, Sistema · <i><b>Settings</b>: Updates, Look and language, System</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/etichette.png" alt="Etichette BETA e ALPHA accanto al nome delle app (simulazione)" width="100%"><br>
+<sub><b>Etichette</b> BETA e ALPHA · <i><b>Labels</b> BETA and ALPHA</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/alpha.png" alt="Conferma prima di installare un'app ALPHA (simulazione)" width="100%"><br>
+<sub><b>App ALPHA</b>: conferma prima di installare · <i><b>ALPHA app</b>: confirmation before installing</i></sub></td>
 </tr>
 </table>
 
@@ -117,7 +123,7 @@ cartella [`releases/`](releases/). Si installa come una normale app, in due modi
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.3.3.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.4.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -130,7 +136,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.3.3.apk
+adb install -r -f MG4Store-0.4.0.apk
 ```
 
 ### Aggiornamenti
@@ -138,9 +144,20 @@ adb install -r -f MG4Store-0.3.3.apk
 Lo store si aggiorna da solo, come le altre app: quando esce una sua versione nuova compare per primo nella griglia
 con il tasto **Aggiorna**. Con *Aggiorna tutto* viene installato per ultimo, perché alla fine si riavvia.
 
+In **Wi-Fi** i download partono subito. Con la **connessione dati dell'auto**, che ha pochi MB, prima di scaricare lo
+store chiede l'ok mostrando quanti MB pesa (con *Aggiorna tutto* una domanda sola, con il peso totale). Si può
+spegnere in *Impostazioni → Aggiornamenti*.
+
+### BETA e ALPHA
+
+- **BETA** (gialla): app in prova, funziona ma può avere ancora qualche difetto.
+- **ALPHA** (arancio): app ancora molto acerba, da provare a proprio rischio. Prima di installarla lo store chiede
+  conferma; *Aggiorna tutto* non la installa mai da solo la prima volta.
+
 ### Togliere lo store
 
-Lo store si disinstalla come una normale app, dalle impostazioni di Android. Le app installate con lo store restano
+Lo store si disinstalla da *Impostazioni → Sistema → Disinstalla*, oppure come una normale app dalle impostazioni di
+Android. Le app installate con lo store restano
 sull'auto. Se usi MG4 Launcher, il launcher non lo rimette a forza: lo reinstalli quando vuoi da Impostazioni →
 **Installa MG4 Store**. Da computer: `adb uninstall com.mg4.store`.
 
@@ -193,6 +210,12 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.4.0
+- Nuova etichetta **ALPHA** (arancio) per le app ancora molto acerbe: prima di installarle lo store chiede conferma.
+- Con la **connessione dati** dell'auto lo store chiede l'ok prima di scaricare, mostrando i MB; in Wi-Fi parte subito.
+- **Impostazioni** come nelle altre app MG4: Aggiornamenti, Aspetto e lingua, Sistema (con *Disinstalla*).
+- Se il server dei log non accetta ancora i log dello store, restano in coda (al massimo 3) e si riprova il giorno dopo.
 
 #### 0.3.3
 - **X per chiudere** in alto a destra, come in MG4 Clima: chiude lo store e torna all'app da cui eri arrivato,
@@ -309,7 +332,7 @@ the APK from the [`releases/`](releases/) folder. It installs like a normal app,
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.3.3.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.4.0.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -322,7 +345,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.3.3.apk
+adb install -r -f MG4Store-0.4.0.apk
 ```
 
 ### Updates
@@ -330,9 +353,19 @@ adb install -r -f MG4Store-0.3.3.apk
 The store updates itself like the other apps: when a new version is out it appears first in the grid with the
 **Update** button. With *Update all* it is installed last, because it restarts at the end.
 
+On **Wi-Fi** downloads start right away. On the **car's mobile data**, which has only a few MB, the store asks first and
+shows the size in MB (with *Update all* a single question with the total size). It can be turned off in
+*Settings → Updates*.
+
+### BETA and ALPHA
+
+- **BETA** (yellow): app being tested, it works but may still have some flaws.
+- **ALPHA** (orange): very early app, try it at your own risk. The store asks for confirmation before installing it;
+  *Update all* never installs it by itself the first time.
+
 ### Removing the store
 
-The store uninstalls like a normal app, from the Android settings. Apps installed through the store stay in the car.
+The store uninstalls from *Settings → System → Uninstall*, or like a normal app from the Android settings. Apps installed through the store stay in the car.
 If you use MG4 Launcher, the launcher won't force it back: reinstall it whenever you like from Settings →
 **Install MG4 Store**. From a computer: `adb uninstall com.mg4.store`.
 
@@ -386,6 +419,12 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.4.0
+- New **ALPHA** label (orange) for very early apps: the store asks for confirmation before installing them.
+- On the car's **mobile data** the store asks before downloading, showing the size in MB; on Wi-Fi it starts right away.
+- **Settings** like in the other MG4 apps: Updates, Look and language, System (with *Uninstall*).
+- If the log server does not accept the store's logs yet, they stay queued (at most 3) and it tries again the next day.
 
 #### 0.3.3
 - **X to close** in the top right corner, like in MG4 Clima: it closes the store and takes you back to the app you

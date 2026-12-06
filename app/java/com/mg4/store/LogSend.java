@@ -35,11 +35,17 @@ import java.util.regex.Pattern;
  * 0.3.3, come MG4 Browser. Quando si invia: dopo un crash (al riavvio), dopo il controllo automatico delle funzioni
  * (una volta per versione), se un'installazione non riesce e a mano.
  * Gli invii automatici sono al massimo UNO ogni 10 minuti (una sola richiesta, anche per la coda) e si possono spegnere.
- * Senza rete, o se l'ultimo invio automatico e' troppo vicino, il log resta in coda (al massimo 5 file) e parte dopo.
+ * Senza rete, o se l'ultimo invio automatico e' troppo vicino, il log resta in coda e parte dopo.
+ * <p>
+ * 0.4.0: se il ponte rifiuta la cartella (400 "percorso non ammesso", es. STORE- non ancora aggiunta alla sua regola)
+ * il log resta in coda, una sola riga al giorno nel log e nessun altro tentativo automatico fino al giorno dopo.
+ * La coda tiene solo gli ultimi 3 file: quando il ponte comincera' ad accettare ne partono al massimo 3
+ * (uno a ogni apertura, a 10 minuti l'uno dall'altro, o tre insieme con "Invia log").
  */
 final class LogSend {
     private static final String REPO = "ernestomicco2026-cell/mg4-launcher-logs";
-    private static final int MAX_QUEUE = 5;
+    /** 0.4.0: 3 (prima 5): con il ponte che rifiuta, alla riapertura partono al massimo gli ultimi 3. */
+    private static final int MAX_QUEUE = 3;
     /** Il ponte accetta circa 1 MB di richiesta: 700 KB di testo diventano ~933 KB in Base64 dentro il JSON. */
     static final int MAX_BYTES = 700 * 1024;
     private static final long AUTO_GAP_MS = 10 * 60_000L;
@@ -66,6 +72,8 @@ final class LogSend {
     });
     private static final AtomicBoolean MANUAL_RUNNING = new AtomicBoolean();
     private static volatile long keyRefusedAt;
+    /** Testo della risposta del ponte all'ultimo PUT (solo sul thread del log). */
+    private static String lastBody = "";
 
     private LogSend() {}
 
@@ -114,6 +122,10 @@ final class LogSend {
         ONE.execute(() -> {   // il testo si prepara qui, non sul thread dell'interfaccia (legge il file)
             String path = path(c, why);
             byte[] data = fit(Diag.text(c, why, MAX_BYTES).getBytes(StandardCharsets.UTF_8));
+            if (refusedToday(c)) {   // il ponte oggi ha gia' rifiutato la cartella: in coda, senza altre righe
+                enqueue(c, path, data);
+                return;
+            }
             if (keyPaused() || !takeAutoSlot(c)) {
                 enqueue(c, path, data);
                 Diag.line("log.invio", "via ponte · " + why + " · in coda ("
@@ -156,7 +168,7 @@ final class LogSend {
         File[] q = queueDir(c).listFiles();
         if (q == null || q.length == 0) return;
         ONE.execute(() -> {
-            if (keyPaused() || !takeAutoSlot(c)) return;
+            if (keyPaused() || refusedToday(c) || !takeAutoSlot(c)) return;
             String r = flush(c, 1);
             if (r != null) Diag.line("log.invio", "via ponte · coda all'avvio: " + r);
         });
@@ -201,6 +213,7 @@ final class LogSend {
             return QUEUED;
         }
         if (http == 201 || http == 200 || http == 422) {
+            accepted(c);
             Diag.line("log.invio", "via ponte · " + name + " · " + http + (http == 422 ? " già presente" : " inviato"));
             if (extraQueue > 0) {
                 String q = flush(c, extraQueue);
@@ -214,6 +227,11 @@ final class LogSend {
             Diag.line("log.invio", "via ponte · " + name + " · 401 chiave rifiutata, resta in coda, niente tentativi per 1 ora");
             return QUEUED;
         }
+        if (http == 400 && pathRefused()) {
+            enqueue(c, path, data);
+            refused(c, extraQueue > 0);
+            return FAILED;
+        }
         if (http == 413 || http == 400) {
             Diag.line("log.invio", "via ponte · " + name + " · " + http + (http == 413 ? " troppo grande" : " rifiutato") + ", scartato");
             return FAILED;
@@ -221,6 +239,41 @@ final class LogSend {
         enqueue(c, path, data);
         Diag.line("log.invio", "via ponte · " + name + " · HTTP " + http + ", resta in coda");
         return QUEUED;
+    }
+
+    private static String today() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+    }
+
+    /** Il ponte ha risposto 400 per il percorso (cartella non nella sua regola), non per un log rovinato. */
+    private static boolean pathRefused() {
+        return lastBody != null && lastBody.toLowerCase(Locale.ROOT).contains("percorso");
+    }
+
+    /** Oggi il ponte ha gia' rifiutato la cartella: niente altri tentativi automatici fino a domani. */
+    private static boolean refusedToday(Context c) {
+        return today().equals(prefs(c).getString("log_refused_day", ""));
+    }
+
+    /** Rifiuto della cartella: una sola riga al giorno (anche a mano, cosi' il log non si riempie). */
+    private static void refused(Context c, boolean manual) {
+        String day = today();
+        SharedPreferences p = prefs(c);
+        boolean first = !day.equals(p.getString("log_refused_day", ""));
+        p.edit().putString("log_refused_day", day).putString("log_last", "rifiutato · 400 percorso non ammesso · " + day).apply();
+        if (first) {
+            Diag.line("log.invio", "via ponte · 400 percorso non ammesso: il ponte non accetta ancora la cartella STORE-, "
+                    + "log in coda (al massimo 3), nuovo tentativo automatico domani" + (manual ? " · a mano" : ""));
+        }
+    }
+
+    private static void accepted(Context c) {
+        prefs(c).edit().remove("log_refused_day").putString("log_last", "accettato · " + today()).apply();
+    }
+
+    /** Esito dell'ultimo invio per il Controllo funzioni ("accettato · data", "rifiutato · …"), "" se mai inviato. */
+    static String lastResult(Context c) {
+        return prefs(c).getString("log_last", "");
     }
 
     private static boolean keyPaused() {
@@ -312,6 +365,13 @@ final class LogSend {
                 left++;
                 continue;
             }
+            if (http == 400 && pathRefused()) {   // cartella non ammessa: il file resta, si riprova domani
+                refused(c, false);
+                stop = "400 percorso non ammesso";
+                left++;
+                continue;
+            }
+            if (http == 201 || http == 200 || http == 422) accepted(c);
             if (http == 201 || http == 200 || http == 422 || http == 413 || http == 400) {
                 //noinspection ResultOfMethodCallIgnored
                 f.delete();
@@ -345,7 +405,19 @@ final class LogSend {
             try (OutputStream o = c.getOutputStream()) {
                 o.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
-            return c.getResponseCode();
+            int code = c.getResponseCode();
+            lastBody = "";
+            if (code >= 400) {   // solo il testo dell'esito del ponte (es. {"esito":"percorso non ammesso"}), max 512 byte
+                try (InputStream es = c.getErrorStream()) {
+                    if (es != null) {
+                        byte[] b = new byte[512];
+                        int n = es.read(b);
+                        if (n > 0) lastBody = new String(b, 0, n, StandardCharsets.UTF_8);
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            return code;
         } finally {
             c.disconnect();
         }

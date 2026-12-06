@@ -309,6 +309,7 @@ public final class StoreActivity extends Activity {
             main.post(() -> {
                 state = fst;
                 items = fl;
+                forgetAlpha(fl);
                 lastError = ferr;
                 cachedAt = fc;
                 cachedOffline = fnoNet;
@@ -319,6 +320,18 @@ public final class StoreActivity extends Activity {
             });
             if (!fl.isEmpty() && Icons.load(this, api, fl)) main.post(this::refreshViews);
         });
+    }
+
+    /** 0.4.0: la scelta ALPHA si dimentica quando l'app non c'e' piu' sull'auto (anche se tolta fuori dallo Store). */
+    private void forgetAlpha(List<Item> list) {
+        SharedPreferences.Editor e = null;
+        for (Item it : list) {
+            if (it.state == Item.INSTALL && prefs.contains(alphaKey(it))) {
+                if (e == null) e = prefs.edit();
+                e.remove(alphaKey(it));
+            }
+        }
+        if (e != null) e.apply();
     }
 
     private void saveCatalog(JSONObject cat) {
@@ -355,8 +368,17 @@ public final class StoreActivity extends Activity {
             toast(L.s(cachedOffline ? R.string.offline : R.string.error));
             return;
         }
-        installing = true;
-        installOne(it, () -> installing = false);
+        // 0.4.0: prima la conferma ALPHA (se serve), poi con i dati dell'auto la domanda con il peso
+        confirmAlpha(it, () -> confirmData(it.size, it.id, () -> {
+            if (installing) return;
+            it.refresh(getPackageManager());
+            if (it.state == Item.INSTALLED) {   // nel frattempo e' gia' stata installata
+                refreshViews();
+                return;
+            }
+            installing = true;
+            installOne(it, () -> installing = false);
+        }));
     }
 
     /** Aggiorna, una dopo l'altra, tutte le app con una versione nuova; lo Store per ultimo (si riavvia). */
@@ -368,17 +390,33 @@ public final class StoreActivity extends Activity {
         }
         final List<Item> queue = new ArrayList<>();
         Item self = null;
+        long bytes = 0;
+        int skipped = 0;
         for (Item it : items) {
             if (it.state != Item.UPDATE) continue;
+            // 0.4.0: un'app ALPHA si aggiorna da qui solo se la conferma e' gia' stata accettata
+            if (it.alpha && !prefs.getBoolean(alphaKey(it), false)) {
+                skipped++;
+                continue;
+            }
+            bytes += Math.max(0, it.size);
             if (it.isSelf()) self = it;
             else queue.add(it);
         }
         if (self != null) queue.add(self);
-        if (queue.isEmpty()) return;
-        installing = true;
-        for (Item it : queue) it.busy = "…";
-        refreshViews();
-        next(queue);
+        if (skipped > 0) Diag.line("store.alpha", "aggiorna tutto · " + skipped + " ALPHA non accettate saltate");
+        if (queue.isEmpty()) {
+            if (skipped > 0) toast(L.s(R.string.alpha_note));
+            return;
+        }
+        // un solo ok con il peso totale, se si e' con i dati dell'auto
+        confirmData(bytes, "aggiorna tutto (" + queue.size() + " app)", () -> {
+            if (installing) return;
+            installing = true;
+            for (Item it : queue) it.busy = "…";
+            refreshViews();
+            next(queue);
+        });
     }
 
     private void next(final List<Item> queue) {
@@ -564,7 +602,8 @@ public final class StoreActivity extends Activity {
         setContentView(root);
         updateRefreshButton();
         showBody();
-        if (detail != null) showDetail(detail);
+        if (settingsOpen) showSettings();
+        else if (detail != null) showDetail(detail);
     }
 
     private void showBody() {
@@ -787,6 +826,7 @@ public final class StoreActivity extends Activity {
     private void askUninstall(final Item it) {
         if (installing) return;
         detail = null;
+        settingsOpen = false;
         overlay.removeAllViews();
         LinearLayout p = sheet();
         p.addView(text(L.f(R.string.uninstall_confirm, it.name), 21, t.text, true));
@@ -839,6 +879,7 @@ public final class StoreActivity extends Activity {
         it.busy = null;
         it.refresh(getPackageManager());
         Diag.line("store.disinstalla", it.id + " · " + (ok ? "riuscita" : "NON riuscita · " + code));
+        if (ok) prefs.edit().remove(alphaKey(it)).apply();   // 0.4.0: la scelta ALPHA si dimentica
         if (!ok) toast(L.s(R.string.uninstall_failed) + " · " + code);
         refreshViews();
         then.run();
@@ -870,6 +911,7 @@ public final class StoreActivity extends Activity {
 
     private void showDetail(final Item it) {
         detail = it;
+        settingsOpen = false;
         overlay.removeAllViews();
         LinearLayout p = sheet();
 
@@ -890,9 +932,20 @@ public final class StoreActivity extends Activity {
         top.addView(iconButton(R.drawable.ic_close, v -> closeOverlay()));
         p.addView(top);
 
+        if (it.alpha) {   // 0.4.0: riga di avviso piccola sopra le note
+            LinearLayout an = new LinearLayout(this);
+            an.setGravity(Gravity.CENTER_VERTICAL);
+            an.addView(label("ALPHA", 12, Theme.WARM));
+            TextView at = text(L.s(R.string.alpha_note), 14, t.text, false);
+            at.setPadding(dp(10), 0, 0, 0);
+            an.addView(at, new LinearLayout.LayoutParams(0, -2, 1));
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, -2);
+            ap.topMargin = dp(16);
+            p.addView(an, ap);
+        }
         TextView h = text(L.s(R.string.whats_new), 15, t.text, true);
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
-        hp.topMargin = dp(20);
+        hp.topMargin = dp(it.alpha ? 10 : 20);
         p.addView(h, hp);
         ScrollView sv = new ScrollView(this);
         TextView notes = text(it.notes.isEmpty() ? L.s(R.string.no_notes) : it.notes, 15, t.sub, false);
@@ -908,90 +961,493 @@ public final class StoreActivity extends Activity {
         openOverlay(p, 0.55f, 0.82f);
     }
 
+    // ---------------------------------------------------------------- 0.4.0: impostazioni sul modello comune
+
+    private static final int SEC_UPDATES = 0, SEC_LOOK = 1, SEC_SYSTEM = 2;
+    /** Sezione aperta nelle impostazioni (resta la stessa riaprendole). */
+    private int settingsSection = SEC_UPDATES;
+    /** Impostazioni aperte (per ridisegnarle dopo un cambio di lingua o tema). */
+    private boolean settingsOpen;
+
+    /**
+     * Impostazioni come nel launcher: a sinistra il menu con le sezioni (nome + una riga di spiegazione) e la versione
+     * in fondo; a destra le voci in riquadri, interruttori a destra, scelte come bottoni; X per chiudere nello stesso
+     * punto della schermata principale; Disinstalla in rosso in fondo a Sistema. Tutto dentro 1920×720.
+     */
     private void showSettings() {
         detail = null;
+        settingsOpen = true;
+        overlay.removeAllViews();
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        float s = Math.min(dm.widthPixels / 1920f, dm.heightPixels / 720f);
+        if (s <= 0) s = 1;
+        int xSize = Math.round(72 * s), xEdge = Math.round(60 * s);
+
+        FrameLayout screen = new FrameLayout(this);
+        screen.setBackgroundColor(t.bg);
+        screen.setClickable(true);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setBackground(rounded(t.panel, 28));
+        card.setClipToOutline(true);
+        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-1, -1);
+        clp.setMargins(dp(20), dp(20), dp(20), dp(20));
+        screen.addView(card, clp);
+
+        // menu delle sezioni
+        LinearLayout menu = new LinearLayout(this);
+        menu.setOrientation(LinearLayout.VERTICAL);
+        menu.setBackgroundColor(t.menu);
+        menu.setPadding(dp(24), dp(24), dp(24), dp(20));
+        TextView title = text(L.s(R.string.settings), 30, t.text, true);
+        title.setPadding(dp(12), 0, dp(12), dp(18));
+        menu.addView(title);
+        int[] icons = {R.drawable.ic_download, R.drawable.ic_palette, R.drawable.ic_gear};
+        int[] names = {R.string.sec_updates, R.string.sec_look, R.string.sec_system};
+        int[] subs = {R.string.sec_updates_sub, R.string.sec_look_sub, R.string.sec_system_sub};
+        LinearLayout items = new LinearLayout(this);
+        items.setOrientation(LinearLayout.VERTICAL);
+        for (int i = 0; i < names.length; i++) {
+            final int idx = i;
+            boolean on = i == settingsSection;
+            FrameLayout item = new FrameLayout(this);
+            item.setBackground(pressable(on ? t.chip : t.menu, 20));
+            item.setContentDescription(L.s(names[i]));
+            item.setOnClickListener(v -> {
+                if (settingsSection == idx) return;
+                settingsSection = idx;
+                Diag.line("store.impostazioni", "sezione " + idx);
+                showSettings();
+            });
+            if (on) {
+                View bar = new View(this);
+                bar.setBackground(rounded(t.text, 3));
+                item.addView(bar, new FrameLayout.LayoutParams(dp(5), dp(56), Gravity.CENTER_VERTICAL | Gravity.START));
+            }
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(dp(20), 0, dp(20), 0);
+            FrameLayout box = new FrameLayout(this);
+            box.setBackground(rounded(on ? t.text : t.chip, 14));
+            ImageView ic = new ImageView(this);
+            ic.setImageResource(icons[i]);
+            ic.setColorFilter(on ? t.panel : t.text, PorterDuff.Mode.SRC_IN);
+            box.addView(ic, new FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER));
+            r.addView(box, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            LinearLayout tx = new LinearLayout(this);
+            tx.setOrientation(LinearLayout.VERTICAL);
+            tx.addView(oneLine(text(L.s(names[i]), 23, t.text, on)));
+            TextView st = oneLine(text(L.s(subs[i]), 15, t.sub, false));
+            st.setPadding(0, dp(3), 0, 0);
+            tx.addView(st);
+            LinearLayout.LayoutParams txp = new LinearLayout.LayoutParams(0, -2, 1);
+            txp.leftMargin = dp(16);
+            r.addView(tx, txp);
+            item.addView(r, new FrameLayout.LayoutParams(-1, -1));
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(-1, dp(96));
+            ip.bottomMargin = dp(8);
+            items.addView(item, ip);
+        }
+        menu.addView(items, new LinearLayout.LayoutParams(-1, 0, 1));
+        // versione in fondo al menu
+        LinearLayout ver = new LinearLayout(this);
+        ver.setGravity(Gravity.CENTER_VERTICAL);
+        ver.setPadding(dp(18), dp(14), dp(14), dp(14));
+        ver.setMinimumHeight(dp(70));
+        ver.setBackground(rounded(t.chip, 20));
+        ImageView vi = new ImageView(this);
+        vi.setImageResource(R.drawable.ic_check);
+        vi.setColorFilter(t.ok, PorterDuff.Mode.SRC_IN);
+        ver.addView(vi, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        LinearLayout vt = new LinearLayout(this);
+        vt.setOrientation(LinearLayout.VERTICAL);
+        vt.addView(oneLine(text("MG4 Store " + BuildInfo.VERSION, 18, t.text, true)));
+        TextView vs = oneLine(text(fw.isEmpty() ? L.s(R.string.unknown_fw) : fw, 14, t.sub, false));
+        vs.setPadding(0, dp(4), 0, 0);
+        vt.addView(vs);
+        LinearLayout.LayoutParams vtp = new LinearLayout.LayoutParams(0, -2, 1);
+        vtp.leftMargin = dp(14);
+        ver.addView(vt, vtp);
+        LinearLayout.LayoutParams verp = new LinearLayout.LayoutParams(-1, -2);
+        verp.topMargin = dp(8);
+        menu.addView(ver, verp);
+        card.addView(menu, new LinearLayout.LayoutParams(dp(440), -1));
+        View sep = new View(this);
+        sep.setBackgroundColor(t.track);
+        card.addView(sep, new LinearLayout.LayoutParams(dp(1), -1));
+
+        // contenuto della sezione: titolo (a sinistra della X) e riquadri che scorrono
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(44), dp(34), dp(44), 0);
+        TextView head = oneLine(text(L.s(names[settingsSection]), 28, t.text, true));
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        // la X sta a 60 px dai bordi dello schermo: il titolo occupa la stessa fascia e non ci va sotto
+        int headTop = Math.max(0, xEdge - dp(20) - dp(34));
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, xSize);
+        hp.topMargin = headTop;
+        hp.rightMargin = xSize + dp(16);
+        content.addView(head, hp);
+        ScrollView sv = new ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.setClipToPadding(false);
+        sv.setPadding(0, dp(18), 0, dp(30));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        sv.addView(col, new FrameLayout.LayoutParams(-1, -2));
+        content.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
+        card.addView(content, new LinearLayout.LayoutParams(0, -1, 1));
+
+        checkBox = null;
+        if (settingsSection == SEC_UPDATES) {
+            LinearLayout c1 = settingsCard();
+            c1.addView(settingsRow(L.s(R.string.data_ask), L.s(R.string.data_ask_sub),
+                    toggle(prefs.getBoolean("data_ask", true), on -> {
+                        prefs.edit().putBoolean("data_ask", on).apply();
+                        Diag.line("aggiornamento.rete", "chiedi con i dati: " + (on ? "acceso" : "spento") + " a mano");
+                    }), true));
+            col.addView(c1, new LinearLayout.LayoutParams(-1, -2));
+        } else if (settingsSection == SEC_LOOK) {
+            col.addView(settingsLabel(L.s(R.string.theme)));
+            String th = prefs.getString("theme", Theme.AUTO);
+            String[][] themes = {{Theme.AUTO, L.s(R.string.theme_auto)}, {Theme.DAY, L.s(R.string.theme_day)},
+                    {Theme.NIGHT, L.s(R.string.theme_night)}};
+            LinearLayout tr = new LinearLayout(this);
+            for (final String[] o : themes) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(60));
+                lp.rightMargin = dp(10);
+                tr.addView(choice(o[1], o[0].equals(th), v -> {
+                    prefs.edit().putString("theme", o[0]).apply();
+                    Diag.line("store.tema", "scelta " + o[0]);
+                    build();
+                    showSettings();
+                }), lp);
+            }
+            LinearLayout.LayoutParams trp = new LinearLayout.LayoutParams(-1, -2);
+            trp.topMargin = dp(12);
+            col.addView(tr, trp);
+            LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(-2, -2);
+            lp2.topMargin = dp(30);
+            col.addView(settingsLabel(L.s(R.string.language)), lp2);
+            String lang = prefs.getString("lang", L.AUTO);
+            GridLayout lg = new GridLayout(this);
+            lg.setColumnCount(5);
+            List<String[]> langs = new ArrayList<>();
+            langs.add(new String[]{L.AUTO, L.s(R.string.lang_auto)});
+            for (int i = 0; i < L.CODES.length; i++) langs.add(new String[]{L.CODES[i], L.NAMES[i]});
+            for (final String[] o : langs) {
+                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+                        GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
+                lp.width = 0;
+                lp.height = dp(60);
+                lp.setMargins(0, dp(5), dp(10), dp(5));
+                lg.addView(choice(o[1], o[0].equals(lang), v -> {
+                    prefs.edit().putString("lang", o[0]).apply();
+                    L.init(this, o[0]);
+                    build();
+                    showSettings();
+                }), lp);
+            }
+            LinearLayout.LayoutParams lgp = new LinearLayout.LayoutParams(-1, -2);
+            lgp.topMargin = dp(7);
+            col.addView(lg, lgp);
+        } else {
+            LinearLayout c1 = settingsCard();
+            c1.addView(settingsRow(L.s(R.string.log_auto), L.s(R.string.log_auto_sub),
+                    toggle(LogSend.autoEnabled(this), on -> {
+                        prefs.edit().putBoolean("send_logs", on).apply();
+                        Diag.line("log.invio", "automatico " + (on ? "acceso" : "spento") + " a mano");
+                        if (!on) LogSend.clearQueue(this);
+                    }), false));
+            c1.addView(settingsRow(L.s(R.string.send_log), L.s(R.string.send_log_sub),
+                    rowButton(L.s(R.string.send_log), t.panel, t.text, v -> sendLog()), false));
+            LinearLayout checkRow = settingsRow(L.s(R.string.check_run), L.s(R.string.check_sub),
+                    rowButton(L.s(R.string.check_run), t.panel, t.text, v -> runChecks(false)), true);
+            c1.addView(checkRow);
+            checkBox = new LinearLayout(this);
+            checkBox.setOrientation(LinearLayout.VERTICAL);
+            checkBox.setPadding(dp(28), 0, dp(28), dp(14));
+            c1.addView(checkBox);
+            col.addView(c1, new LinearLayout.LayoutParams(-1, -2));
+            // Disinstalla in rosso, in fondo a Sistema
+            LinearLayout c2 = settingsCard();
+            c2.addView(settingsRow(L.s(R.string.uninstall_store), L.s(R.string.uninstall_store_sub),
+                    rowButton(L.s(R.string.uninstall), Theme.DANGER, 0xFFFFFFFF, v -> askUninstallSelf()), true));
+            LinearLayout.LayoutParams c2p = new LinearLayout.LayoutParams(-1, -2);
+            c2p.topMargin = dp(20);
+            col.addView(c2, c2p);
+        }
+
+        // X per chiudere: stesso punto e stessa misura della schermata principale (come MG4 Clima)
+        FrameLayout x = new FrameLayout(this);
+        GradientDrawable xbg = new GradientDrawable();
+        xbg.setColor(t.chip);
+        xbg.setCornerRadius(22 * s);
+        x.setBackground(new RippleDrawable(ColorStateList.valueOf(t.day ? 0x22000000 : 0x33FFFFFF), xbg, null));
+        x.setContentDescription(L.s(R.string.close));
+        x.setOnClickListener(v -> closeOverlay());
+        ImageView xi = new ImageView(this);
+        xi.setImageResource(R.drawable.ic_close_x);
+        xi.setColorFilter(t.sub, PorterDuff.Mode.SRC_IN);
+        x.addView(xi, new FrameLayout.LayoutParams(Math.round(54 * s), Math.round(40 * s), Gravity.CENTER));
+        FrameLayout.LayoutParams xp = new FrameLayout.LayoutParams(xSize, xSize, Gravity.TOP | Gravity.END);
+        xp.topMargin = xEdge;
+        xp.rightMargin = xEdge;
+        screen.addView(x, xp);
+
+        overlay.addView(screen, new FrameLayout.LayoutParams(-1, -1));
+        overlay.setVisibility(View.VISIBLE);
+        showChecks();   // dopo l'aggancio alla finestra
+    }
+
+    private LinearLayout settingsCard() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setBackground(rounded(t.chip, 22));
+        l.setClipToOutline(true);
+        return l;
+    }
+
+    private TextView settingsLabel(String s) {
+        TextView tv = text(s.toUpperCase(Locale.getDefault()), 15, t.sub, true);
+        tv.setLetterSpacing(0.08f);
+        return tv;
+    }
+
+    /** Riga: titolo + spiegazione a sinistra, comando a destra; separatore sotto se non e' l'ultima. */
+    private LinearLayout settingsRow(String title, String sub, View right, boolean last) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(96));
+        r.setPadding(dp(28), dp(14), dp(28), dp(14));
+        if (!last) {
+            android.graphics.drawable.LayerDrawable bg = new android.graphics.drawable.LayerDrawable(
+                    new android.graphics.drawable.Drawable[]{new android.graphics.drawable.ColorDrawable(t.track),
+                            new android.graphics.drawable.ColorDrawable(t.chip)});
+            bg.setLayerInset(1, 0, 0, 0, dp(1));
+            r.setBackground(bg);
+        }
+        LinearLayout tx = new LinearLayout(this);
+        tx.setOrientation(LinearLayout.VERTICAL);
+        tx.addView(text(title, 22, t.text, false));
+        TextView st = text(sub, 16, t.sub, false);
+        st.setLineSpacing(0, 1.15f);
+        st.setPadding(0, dp(6), 0, 0);
+        tx.addView(st);
+        LinearLayout.LayoutParams txp = new LinearLayout.LayoutParams(0, -2, 1);
+        txp.rightMargin = dp(20);
+        r.addView(tx, txp);
+        if (right != null) r.addView(right);
+        return r;
+    }
+
+    private TextView rowButton(String label, int bg, int fg, View.OnClickListener l) {
+        TextView b = text(label, 18, fg, true);
+        b.setGravity(Gravity.CENTER);
+        b.setSingleLine(true);
+        b.setPadding(dp(26), 0, dp(26), 0);
+        b.setBackground(pressable(bg, 16));
+        b.setOnClickListener(l);
+        b.setLayoutParams(new LinearLayout.LayoutParams(-2, dp(60)));
+        return b;
+    }
+
+    /** Scelta a bottoni (tema, lingua): selezionata = colori invertiti, come nel launcher. */
+    private TextView choice(String label, boolean on, View.OnClickListener l) {
+        TextView b = text(label, 18, on ? t.panel : t.text, true);
+        b.setGravity(Gravity.CENTER);
+        b.setSingleLine(true);
+        b.setEllipsize(TextUtils.TruncateAt.END);
+        b.setPadding(dp(22), 0, dp(22), 0);
+        b.setBackground(on ? rounded(t.text, 16) : pressable(t.chip, 16));
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    private TextView oneLine(TextView v) {
+        v.setSingleLine(true);
+        v.setEllipsize(TextUtils.TruncateAt.END);
+        return v;
+    }
+
+    private interface OnToggle {
+        void changed(boolean on);
+    }
+
+    private View toggle(boolean on, OnToggle l) {
+        Toggle tg = new Toggle(this, on, l);
+        tg.setLayoutParams(new LinearLayout.LayoutParams(dp(76), dp(44)));
+        return tg;
+    }
+
+    /** Interruttore disegnato come nel launcher: acceso = colore del testo, spento = binario. */
+    private final class Toggle extends View {
+        private boolean on;
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF r = new android.graphics.RectF();
+
+        Toggle(Context c, boolean on, OnToggle l) {
+            super(c);
+            this.on = on;
+            setClickable(true);
+            setOnClickListener(v -> {
+                this.on = !this.on;
+                invalidate();
+                l.changed(this.on);
+            });
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas cv) {
+            float w = getWidth(), h = getHeight(), pad = h * 4f / 44f, d = h - 2 * pad;
+            r.set(0, 0, w, h);
+            p.setColor(on ? t.text : t.track);
+            cv.drawRoundRect(r, h / 2, h / 2, p);
+            p.setColor(on ? t.panel : t.sub);
+            cv.drawCircle(on ? w - pad - d / 2 : pad + d / 2, h / 2, d / 2, p);
+        }
+    }
+
+    /** Disinstallare lo Store stesso (in fondo a Sistema), con conferma. Le app installate restano. */
+    private void askUninstallSelf() {
+        if (installing) return;
+        settingsOpen = false;
         overlay.removeAllViews();
         LinearLayout p = sheet();
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.addView(text(L.s(R.string.settings), 21, t.text, true), new LinearLayout.LayoutParams(0, -2, 1));
-        top.addView(iconButton(R.drawable.ic_close, v -> closeOverlay()));
-        LinearLayout sheetRoot = p;
-        sheetRoot.addView(top);
-        // 0.3.3: con la sezione dei log le impostazioni non stanno piu' in 720 px: il contenuto scorre sotto il titolo
-        ScrollView scroll = new ScrollView(this);
-        scroll.setVerticalScrollBarEnabled(false);
-        p = new LinearLayout(this);
-        p.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(p, new FrameLayout.LayoutParams(-1, -2));
-        sheetRoot.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        p.addView(text(L.f(R.string.uninstall_confirm, L.s(R.string.app_name)), 21, t.text, true));
+        TextView sub = text(L.s(R.string.uninstall_store_sub), 15, t.sub, false);
+        sub.setLineSpacing(0, 1.25f);
+        sub.setPadding(0, dp(10), 0, 0);
+        p.addView(sub);
+        p.addView(twoButtons(L.s(R.string.cancel), true, v -> showSettings(),
+                L.s(R.string.uninstall), Theme.DANGER, 0xFFFFFFFF, v -> {
+                    closeOverlay();
+                    Diag.line("store.disinstalla", "store · richiesta dalle impostazioni");
+                    installing = true;
+                    // se la conferma di Android viene annullata non arriva nessun risultato: dopo 90 s si sblocca
+                    main.postDelayed(() -> installing = false, 90_000);
+                    Installer.uninstall(this, getPackageName(), (ok, confirm, msg) -> main.post(() -> {
+                        if (confirm) {
+                            toast(L.s(R.string.confirm_needed));
+                            return;
+                        }
+                        installing = false;
+                        Diag.line("store.disinstalla", "store · NON riuscita · " + installCode(msg));
+                        toast(L.s(R.string.uninstall_failed) + " · " + installCode(msg));
+                    }));
+                }));
+        openOverlay(p, 0.45f, -1);
+    }
 
-        p.addView(section(L.s(R.string.language)));
-        String lang = prefs.getString("lang", L.AUTO);
-        List<String[]> langs = new ArrayList<>();
-        langs.add(new String[]{L.AUTO, L.s(R.string.lang_auto)});
-        for (int i = 0; i < L.CODES.length; i++) langs.add(new String[]{L.CODES[i], L.NAMES[i]});
-        p.addView(chips(langs, lang, v -> {
-            prefs.edit().putString("lang", v).apply();
-            L.init(this, v);
-            build();
-            showSettings();
-        }));
-
-        p.addView(section(L.s(R.string.theme)));
-        List<String[]> themes = new ArrayList<>();
-        themes.add(new String[]{Theme.AUTO, L.s(R.string.theme_auto)});
-        themes.add(new String[]{Theme.DAY, L.s(R.string.theme_day)});
-        themes.add(new String[]{Theme.NIGHT, L.s(R.string.theme_night)});
-        p.addView(chips(themes, prefs.getString("theme", Theme.AUTO), v -> {
-            prefs.edit().putString("theme", v).apply();
-            Diag.line("store.tema", "scelta " + v);
-            build();
-            showSettings();
-        }));
-
-        // 0.3.3: log e controllo funzioni
-        p.addView(section(L.s(R.string.diag_section)));
-        TextView autoLabel = text(L.s(R.string.log_auto), 15, t.text, false);
-        autoLabel.setPadding(dp(4), dp(4), 0, dp(4));
-        p.addView(autoLabel);
-        List<String[]> onOff = new ArrayList<>();
-        onOff.add(new String[]{"1", L.s(R.string.on)});
-        onOff.add(new String[]{"0", L.s(R.string.off)});
-        p.addView(chips(onOff, LogSend.autoEnabled(this) ? "1" : "0", v -> {
-            boolean on = "1".equals(v);
-            prefs.edit().putBoolean("send_logs", on).apply();
-            Diag.line("log.invio", "automatico " + (on ? "acceso" : "spento") + " a mano");
-            if (!on) LogSend.clearQueue(this);
-            showSettings();
-        }));
+    /**
+     * Due pulsanti affiancati per le finestre di conferma. Il primo (di solito "Annulla") e' evidenziato se
+     * firstMain e' true; il secondo ha i colori dati.
+     */
+    private View twoButtons(String a, boolean firstMain, View.OnClickListener la, String b, int bBg, int bFg,
+                            View.OnClickListener lb) {
         LinearLayout row = new LinearLayout(this);
-        TextView send = text(L.s(R.string.send_log), 15, t.onText, true);
-        send.setGravity(Gravity.CENTER);
-        send.setBackground(pressable(t.text, 12));
-        send.setOnClickListener(v -> sendLog());
-        row.addView(send, new LinearLayout.LayoutParams(0, dp(52), 1));
+        TextView no = text(a, 15, firstMain ? t.onText : t.text, true);
+        no.setGravity(Gravity.CENTER);
+        no.setBackground(pressable(firstMain ? t.text : t.chip, 12));
+        no.setOnClickListener(la);
+        row.addView(no, new LinearLayout.LayoutParams(0, dp(52), 1));
         View gap = new View(this);
         row.addView(gap, new LinearLayout.LayoutParams(dp(12), 1));
-        TextView check = text(L.s(R.string.check_run), 15, t.text, true);
-        check.setGravity(Gravity.CENTER);
-        check.setBackground(pressable(t.chip, 12));
-        check.setOnClickListener(v -> runChecks(false));
-        row.addView(check, new LinearLayout.LayoutParams(0, dp(52), 1));
+        TextView yes = text(b, 15, bFg, true);
+        yes.setGravity(Gravity.CENTER);
+        yes.setSingleLine(true);
+        yes.setEllipsize(TextUtils.TruncateAt.END);
+        yes.setPadding(dp(10), 0, dp(10), 0);
+        yes.setBackground(pressable(bBg, 12));
+        yes.setOnClickListener(lb);
+        row.addView(yes, new LinearLayout.LayoutParams(0, dp(52), 1));
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
-        rp.setMargins(dp(4), dp(12), dp(4), 0);
-        p.addView(row, rp);
-        checkBox = new LinearLayout(this);
-        checkBox.setOrientation(LinearLayout.VERTICAL);
-        checkBox.setPadding(dp(4), dp(8), dp(4), 0);
-        p.addView(checkBox);
+        rp.topMargin = dp(24);
+        row.setLayoutParams(rp);
+        return row;
+    }
 
-        TextView ver = text("Store " + BuildInfo.VERSION, 13, t.sub, false);
-        LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(-2, -2);
-        vp.topMargin = dp(24);
-        p.addView(ver, vp);
-        openOverlay(sheetRoot, 0.6f, 0.86f);
-        showChecks();   // dopo openOverlay: il riquadro e' agganciato alla finestra
+    // ---------------------------------------------------------------- 0.4.0: ALPHA e connessione dati
+
+    /** Finestra ALPHA o dati aperta: riga di log se si chiude senza scegliere (indietro o tocco fuori). */
+    private String pendingLine;
+
+    private static String alphaKey(Item it) {
+        return "alpha_ok_" + it.id;
+    }
+
+    /**
+     * Conferma per le app ALPHA: sempre alla prima installazione; per un'app gia' installata (passata ad ALPHA) al
+     * primo aggiornamento; poi la scelta si ricorda per l'app e si dimentica se l'app viene disinstallata.
+     */
+    private void confirmAlpha(final Item it, final Runnable go) {
+        if (!it.alpha || (it.state == Item.UPDATE && prefs.getBoolean(alphaKey(it), false))) {
+            go.run();
+            return;
+        }
+        Diag.line("store.alpha", it.id + " · mostrata");
+        detail = null;
+        settingsOpen = false;
+        overlay.removeAllViews();
+        pendingLine = "store.alpha|" + it.id + " · annullata";
+        LinearLayout p = sheet();
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(label("ALPHA", 13, Theme.WARM));
+        TextView tt = text(L.s(R.string.alpha_title), 21, t.text, true);
+        tt.setPadding(dp(12), 0, 0, 0);
+        head.addView(tt);
+        p.addView(head);
+        TextView name = text(it.name + " " + it.version, 15, t.text, true);
+        name.setPadding(0, dp(12), 0, 0);
+        p.addView(name);
+        TextView sub = text(L.s(R.string.alpha_text), 15, t.sub, false);
+        sub.setLineSpacing(0, 1.25f);
+        sub.setPadding(0, dp(8), 0, 0);
+        p.addView(sub);
+        p.addView(twoButtons(L.s(R.string.cancel), true, v -> closeOverlay(),
+                L.s(R.string.alpha_accept), t.chip, t.text, v -> {
+                    pendingLine = null;
+                    Diag.line("store.alpha", it.id + " · accettata");
+                    prefs.edit().putBoolean(alphaKey(it), true).apply();
+                    closeOverlay();
+                    go.run();
+                }));
+        openOverlay(p, 0.5f, -1);
+    }
+
+    /**
+     * In Wi-Fi si scarica subito; con la connessione dati dell'auto (se "chiedi prima" e' acceso) si chiede l'ok con il
+     * peso in MB. what = per il log (id dell'app o "aggiorna tutto").
+     */
+    private void confirmData(final long bytes, final String what, final Runnable go) {
+        final String type = Rete.type(this);
+        final String mb = Rete.mb(bytes);
+        boolean ask = Rete.DATI.equals(type) && prefs.getBoolean("data_ask", true);
+        if (!ask) {
+            Diag.line("aggiornamento.rete", type + " · non chiesto · " + what + " · " + mb + " MB");
+            go.run();
+            return;
+        }
+        Diag.line("aggiornamento.rete", "dati · chiesto · " + what + " · " + mb + " MB");
+        detail = null;
+        settingsOpen = false;
+        overlay.removeAllViews();
+        pendingLine = "aggiornamento.rete|dati · rifiutato · " + what + " · " + mb + " MB";
+        LinearLayout p = sheet();
+        p.addView(text(L.s(R.string.data_title), 21, t.text, true));
+        TextView sub = text(L.f(R.string.data_text, mb), 15, t.sub, false);
+        sub.setLineSpacing(0, 1.25f);
+        sub.setPadding(0, dp(10), 0, 0);
+        p.addView(sub);
+        p.addView(twoButtons(L.s(R.string.cancel), true, v -> closeOverlay(),
+                L.f(R.string.data_download, mb), t.chip, t.text, v -> {
+                    pendingLine = null;
+                    Diag.line("aggiornamento.rete", "dati · accettato · " + what + " · " + mb + " MB");
+                    closeOverlay();
+                    go.run();
+                }));
+        openOverlay(p, 0.5f, -1);
     }
 
     // ---------------------------------------------------------------- 0.3.3: log e controllo funzioni
@@ -1022,9 +1478,10 @@ public final class StoreActivity extends Activity {
         showChecks();
         Diag.line("controllo", (auto ? "automatico (prima apertura della " + BuildInfo.VERSION + ")" : "a mano") + " · inizio");
         final List<Controlli.Esito> all = new ArrayList<>(Controlli.onScreen(this, closeBtn, t, prefs));
+        final List<Item> catalogCopy = new ArrayList<>(items);
         try {
             net.execute(() -> {
-                all.addAll(Controlli.inBackground(this, api));
+                all.addAll(Controlli.inBackground(this, api, catalogCopy));
                 Controlli.write(all);
                 Diag.line("controllo", "fine · " + Controlli.summary(all));
                 if (auto) {
@@ -1060,37 +1517,6 @@ public final class StoreActivity extends Activity {
         }
     }
 
-    private interface Pick {
-        void on(String value);
-    }
-
-    private View chips(List<String[]> opts, String sel, final Pick pick) {
-        GridLayout g = new GridLayout(this);
-        g.setColumnCount(5);
-        for (final String[] o : opts) {
-            boolean on = o[0].equals(sel);
-            TextView c = text(o[1], 15, on ? t.onText : t.text, on);
-            c.setGravity(Gravity.CENTER);
-            c.setSingleLine(true);
-            c.setPadding(dp(10), 0, dp(10), 0);
-            c.setBackground(pressable(on ? t.text : t.chip, 12));
-            c.setOnClickListener(v -> pick.on(o[0]));
-            GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
-                    GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
-            lp.width = 0;
-            lp.height = dp(46);
-            lp.setMargins(dp(4), dp(4), dp(4), dp(4));
-            g.addView(c, lp);
-        }
-        return g;
-    }
-
-    private TextView section(String s) {
-        TextView v = text(s, 14, t.sub, true);
-        v.setPadding(dp(4), dp(20), 0, dp(6));
-        return v;
-    }
-
     private LinearLayout sheet() {
         LinearLayout p = new LinearLayout(this);
         p.setOrientation(LinearLayout.VERTICAL);
@@ -1108,7 +1534,14 @@ public final class StoreActivity extends Activity {
     }
 
     private void closeOverlay() {
+        if (pendingLine != null) {   // finestra ALPHA o dati chiusa senza accettare: conta come Annulla
+            int bar = pendingLine.indexOf('|');
+            Diag.line(pendingLine.substring(0, bar), pendingLine.substring(bar + 1));
+            pendingLine = null;
+        }
         detail = null;
+        settingsOpen = false;
+        checkBox = null;
         overlay.removeAllViews();
         overlay.setVisibility(View.GONE);
     }
@@ -1193,24 +1626,33 @@ public final class StoreActivity extends Activity {
         return f;
     }
 
-    /** Nome dell'app su una riga e, per le app in prova, l'etichetta gialla BETA subito dopo. */
+    /**
+     * Nome dell'app su una riga e, per le app in prova, l'etichetta subito dopo: BETA gialla, oppure (0.4.0) ALPHA
+     * arancio per le app ancora molto acerbe. Se un'app ha sia alpha sia beta vale ALPHA.
+     */
     private View nameRow(Item it, float sp) {
         TextView name = text(it.name, sp, t.text, true);
         name.setSingleLine(true);
         name.setEllipsize(TextUtils.TruncateAt.END);
-        if (!it.beta) return name;
+        if (!it.beta && !it.alpha) return name;
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         name.setMaxWidth(dp(240));   // nomi lunghi: puntini, l'etichetta resta sempre visibile
         row.addView(name, new LinearLayout.LayoutParams(-2, -2));
-        TextView b = text("BETA", sp * 0.62f, 0xFF0B0C0F, true);
-        b.setBackground(rounded(0xFFF5B335, 6));
-        b.setPadding(dp(8), dp(1), dp(8), dp(1));
-        b.setSingleLine(true);
+        TextView b = it.alpha ? label("ALPHA", sp * 0.62f, Theme.WARM) : label("BETA", sp * 0.62f, Theme.BETA);
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-2, -2);
         bp.leftMargin = dp(10);
         row.addView(b, bp);
         return row;
+    }
+
+    /** Etichetta BETA / ALPHA: stesso disegno, colore diverso (palette MG4), testo scuro. */
+    private TextView label(String s, float sp, int color) {
+        TextView b = text(s, sp, Theme.ON_LABEL, true);
+        b.setBackground(rounded(color, 6));
+        b.setPadding(dp(8), dp(1), dp(8), dp(1));
+        b.setSingleLine(true);
+        return b;
     }
 
     private TextView text(String s, float sp, int color, boolean bold) {
