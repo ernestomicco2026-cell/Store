@@ -131,6 +131,21 @@
       ]
     },
     {
+      "id": "radio",
+      "alpha": true,
+      "nome": "MG4 Radio",
+      "repo": "",
+      "tipo": "locale",
+      "versione": "0.1.0",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "note": "Prima versione, in fase ALPHA: la radio FM e DAB con la grafica delle app MG4, sopra il servizio radio originale (che non viene modificato). Elenco stazioni, preferiti e loghi. Non è ancora stata provata in auto."
+    },
+    {
       "id": "store",
       "nome": "Store",
       "repo": "ernestomicco2026-cell/Store",
