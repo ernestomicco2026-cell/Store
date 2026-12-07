@@ -21,20 +21,20 @@
     },
     {
       "id": "launcher-swi69",
-      "versione": "0.6.5",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.6.5.apk",
-      "dimensione": 1612423,
-      "sha256": "db4f2cd522cc1f2389b6901f9f5e548e83b5992d5531a2d5957e80303c1089ab",
-      "note": "Correzioni: il tasto Home non cambia più la stazione radio. Novità: icona nuova; luci e gomme sulla figura dell'auto (da accendere in Impostazioni).",
+      "versione": "0.6.6",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.6.6.apk",
+      "dimensione": 1620615,
+      "sha256": "162dbaae7bf0329bb10fc7c6780a5ab8231f030ed701636a4ccd730cf863d907",
+      "note": "Correzioni: il tasto Home non cambia più la stazione: corretto l'apprendimento dei tasti al volante.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 52,
+      "codice_versione": 53,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:db4f2cd522cc1f2389b6901f9f5e548e83b5992d5531a2d5957e80303c1089ab",
+      "icona_da": "apk:162dbaae7bf0329bb10fc7c6780a5ab8231f030ed701636a4ccd730cf863d907",
       "icona_sha": "5173c926da657ac4"
     },
     {
