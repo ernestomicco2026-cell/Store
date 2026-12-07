@@ -80,14 +80,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.7.1",
+      "versione": "0.7.2",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "In Wi-Fi giochi ed emulatori si scaricano da soli; con la connessione dati dell'auto l'app chiede prima, con il peso in MB. Sulle auto nuove i giochi del catalogo compaiono subito. Icona nuova e pulsante Disinstalla rosso che prima rimette tutto com'era."
+      "note": "Il motore web aggiornato si installa anche da MG4 Games: Kart elettrico e gli altri giochi web funzionano su tutte le auto."
     },
     {
       "id": "browser",
