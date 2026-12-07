@@ -222,13 +222,13 @@
     },
     {
       "id": "vista",
-      "versione": "0.0.2",
-      "file": "apk/vista/MG4-Vista-0.0.2.apk",
-      "dimensione": 2689452,
-      "sha256": "b2d5f9b358cf43d103be1ca78ab53c0a645da4daef320484ae3c6dc87f6112ae",
-      "note": "Versione ALPHA, non ancora provata in auto. Telecamera 360° sulle auto che ce l'hanno e retrocamera sulle altre, sopra il motore originale dell'auto. Se qualcosa non va riparte sempre la telecamera originale. Dashcam in marcia con data e ora sulle clip, pulsante Salva evento e modalità sentinella.",
+      "versione": "0.0.3",
+      "file": "apk/vista/MG4-Vista-0.0.3.apk",
+      "dimensione": 2693548,
+      "sha256": "84db7bebb77ea71dd45d9b5df3c0a15717a6dfe3cd647489e1c50c289741e40f",
+      "note": "Versione ALPHA. Grafica nuova a tre schede come il launcher: dati e visuali a sinistra, vista dall'alto al centro, telecamera a destra. Vista Ruote di nuovo con le immagini, niente rettangolo nero intorno all'auto, pressione delle gomme attivabile dalle impostazioni. Se qualcosa non va riparte sempre la telecamera originale.",
       "pacchetto": "com.mg4.cam360",
-      "codice_versione": 16,
+      "codice_versione": 17,
       "nome": "MG4 Vista",
       "per": [
         "SWI68",
@@ -239,7 +239,7 @@
       "repo": "",
       "alpha": true,
       "icona": "icone/vista.png",
-      "icona_da": "apk:b2d5f9b358cf43d103be1ca78ab53c0a645da4daef320484ae3c6dc87f6112ae",
+      "icona_da": "apk:84db7bebb77ea71dd45d9b5df3c0a15717a6dfe3cd647489e1c50c289741e40f",
       "icona_sha": "1c3527f222d9c4ba"
     },
     {
