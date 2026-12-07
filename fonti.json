@@ -133,14 +133,14 @@
       "nome": "MG4 Vista",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.0.2",
+      "versione": "0.0.3",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Versione ALPHA, non ancora provata in auto. Telecamera 360° sulle auto che ce l'hanno e retrocamera sulle altre, sopra il motore originale dell'auto. Se qualcosa non va riparte sempre la telecamera originale. Dashcam in marcia con data e ora sulle clip, pulsante Salva evento e modalità sentinella."
+      "note": "Versione ALPHA. Grafica nuova a tre schede come il launcher: dati e visuali a sinistra, vista dall'alto al centro, telecamera a destra. Vista Ruote di nuovo con le immagini, niente rettangolo nero intorno all'auto, pressione delle gomme attivabile dalle impostazioni. Se qualcosa non va riparte sempre la telecamera originale."
     },
     {
       "id": "store",
