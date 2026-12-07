@@ -21,67 +21,67 @@
     },
     {
       "id": "launcher-swi69",
-      "versione": "0.6.4",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.6.4.apk",
-      "dimensione": 1604231,
-      "sha256": "16a14f6754dea67b96008e818772e6668f1cc7dced3f438874875021e448d2bf",
-      "note": "Correzioni: il dock di sistema non compare più quando apri la tendina; riavvii segnalati solo quando succedono davvero; telecamera delle frecce anche con MG4 Vista; meno chiamate alla radio; Android Auto e CarPlay nel riquadro mappe senza deformazioni né tagli.",
+      "versione": "0.6.5",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.6.5.apk",
+      "dimensione": 1612423,
+      "sha256": "db4f2cd522cc1f2389b6901f9f5e548e83b5992d5531a2d5957e80303c1089ab",
+      "note": "Correzioni: il tasto Home non cambia più la stazione radio. Novità: icona nuova; luci e gomme sulla figura dell'auto (da accendere in Impostazioni).",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 51,
+      "codice_versione": 52,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:16a14f6754dea67b96008e818772e6668f1cc7dced3f438874875021e448d2bf",
-      "icona_sha": "9e16040f53729158"
+      "icona_da": "apk:db4f2cd522cc1f2389b6901f9f5e548e83b5992d5531a2d5957e80303c1089ab",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi132",
-      "versione": "0.5.4",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.5.4.apk",
-      "dimensione": 1661647,
-      "sha256": "3dd9cc34790e14df4ef4022f46260640c584ff85fa79cf2672562b9be47ecfe8",
-      "note": "Correzioni: il dock di sistema non compare più con la tendina; riavvii segnalati solo se veri; telecamera delle frecce anche con MG4 Vista; meno chiamate alla radio; Android Auto e CarPlay nel riquadro mappe senza deformazioni.",
+      "versione": "0.5.5",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.5.5.apk",
+      "dimensione": 1669839,
+      "sha256": "15107057b6017002a6deb3bd156dbf745944c449298bcc8bf10ea18d1e83a709",
+      "note": "Il tasto Home non cambia più la stazione radio; icona nuova; luci e gomme sulla figura dell'auto (da accendere in Impostazioni).",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 49,
+      "codice_versione": 50,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:3dd9cc34790e14df4ef4022f46260640c584ff85fa79cf2672562b9be47ecfe8",
-      "icona_sha": "9e16040f53729158"
+      "icona_da": "apk:15107057b6017002a6deb3bd156dbf745944c449298bcc8bf10ea18d1e83a709",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi133",
-      "versione": "0.5.4",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.5.4.apk",
-      "dimensione": 1612920,
-      "sha256": "f7186023fd8c88b35ffd16aa2f4d1584b26e9a6db26608cef6ab19613666895f",
-      "note": "Il dock di sistema non compare più quando apri la tendina. Riavvii segnalati solo quando succedono davvero. Telecamera delle frecce anche con MG4 Vista. Meno chiamate alla radio, più stabilità. Android Auto e CarPlay nel riquadro mappe senza deformazioni né tagli.",
+      "versione": "0.5.5",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.5.5.apk",
+      "dimensione": 1625208,
+      "sha256": "02691190e7454e0b488e7c1ef1a0547ab39bd684587e4b9563a385c4f0f9884d",
+      "note": "Correzioni: il tasto Home non cambia più la stazione radio. Novità: icona nuova; luci e gomme sulla figura dell'auto (da accendere in Impostazioni).",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 52,
+      "codice_versione": 53,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:f7186023fd8c88b35ffd16aa2f4d1584b26e9a6db26608cef6ab19613666895f",
-      "icona_sha": "9e16040f53729158"
+      "icona_da": "apk:02691190e7454e0b488e7c1ef1a0547ab39bd684587e4b9563a385c4f0f9884d",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "clima",
-      "versione": "1.5.0",
-      "file": "apk/clima/MG4Clima-1.5.0.apk",
+      "versione": "1.5.1",
+      "file": "apk/clima/MG4Clima-1.5.1.apk",
       "dimensione": 580889,
-      "sha256": "baa9eee8b58ab016f00f8f32a25cff408c346a86e8793f373eb2f23751386962",
-      "note": "In Wi-Fi gli aggiornamenti si scaricano da soli, con la connessione dati MG4 Clima chiede prima; icona nuova; Disinstalla rosso in fondo alle impostazioni.",
+      "sha256": "6b432b9a6c1e666179777f2c36e3316b689b0f9ba2313fe1d56b4a6f624b6499",
+      "note": "Grafica rinnovata, tema giusto anche all'accensione, log più puliti.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 145,
+      "codice_versione": 146,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -91,18 +91,18 @@
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "icona": "icone/clima.png",
-      "icona_da": "apk:baa9eee8b58ab016f00f8f32a25cff408c346a86e8793f373eb2f23751386962",
+      "icona_da": "apk:6b432b9a6c1e666179777f2c36e3316b689b0f9ba2313fe1d56b4a6f624b6499",
       "icona_sha": "1847de41956aabac"
     },
     {
       "id": "voice",
-      "versione": "1.0.0-beta.16",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.16.apk",
+      "versione": "1.0.0-beta.17",
+      "file": "apk/voice/MG4Voice-1.0.0-beta.17.apk",
       "dimensione": 13738951,
-      "sha256": "383e1f3f2785a32e7027483f9853b89630ace561594a4452d8ab7a0cc8913390",
+      "sha256": "1ebe9eca5bb6c31c82c6820a0ed26b05644d5f0849d431538525334ab4c9e631",
       "note": "",
       "pacchetto": "com.mg4.voice",
-      "codice_versione": 116,
+      "codice_versione": 117,
       "nome": "MG4 Voice",
       "per": [
         "SWI68"
@@ -110,8 +110,8 @@
       "repo": "ernestomicco2026-cell/Mg4-Voice",
       "beta": true,
       "icona": "icone/voice.png",
-      "icona_da": "apk:383e1f3f2785a32e7027483f9853b89630ace561594a4452d8ab7a0cc8913390",
-      "icona_sha": "12393247daa2de1f"
+      "icona_da": "apk:1ebe9eca5bb6c31c82c6820a0ed26b05644d5f0849d431538525334ab4c9e631",
+      "icona_sha": "b76a1fcddd321824"
     },
     {
       "id": "taskmanager",
@@ -136,13 +136,13 @@
     },
     {
       "id": "games",
-      "versione": "0.7.1",
-      "file": "apk/games/MG4Games-0.7.1.apk",
-      "dimensione": 6256957,
-      "sha256": "2365107d781e68c8c7b5dec404b5886f236ebc7142c5a29d39fab08c93a5665a",
-      "note": "In Wi-Fi giochi ed emulatori si scaricano da soli; con la connessione dati dell'auto l'app chiede prima, con il peso in MB. Sulle auto nuove i giochi del catalogo compaiono subito. Icona nuova e pulsante Disinstalla rosso che prima rimette tutto com'era.",
+      "versione": "0.7.2",
+      "file": "apk/games/MG4Games-0.7.2.apk",
+      "dimensione": 6307095,
+      "sha256": "dc5444e5ab2154c7c6da8ab5f6da22e3d03bc9b919ac4cd3c45e7b4099e1ec5e",
+      "note": "Il motore web aggiornato si installa anche da MG4 Games: Kart elettrico e gli altri giochi web funzionano su tutte le auto.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 35,
+      "codice_versione": 36,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -153,7 +153,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:2365107d781e68c8c7b5dec404b5886f236ebc7142c5a29d39fab08c93a5665a",
+      "icona_da": "apk:dc5444e5ab2154c7c6da8ab5f6da22e3d03bc9b919ac4cd3c45e7b4099e1ec5e",
       "icona_sha": "a940ac70cc790003"
     },
     {
@@ -200,13 +200,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.1",
-      "file": "apk/radio/MG4Radio-0.1.1.apk",
+      "versione": "0.1.2",
+      "file": "apk/radio/MG4Radio-0.1.2.apk",
       "dimensione": 194260,
-      "sha256": "c5f5ac45a7e2c1e91fb523af1cf42d272405ffb4ef2c73c8f50cbd84bef95624",
-      "note": "Versione ALPHA, molto acerba. Aggiornamenti che funzionano, loghi non più scaricati due volte, segnale della stazione solo dove il servizio lo passa, log più corti, più protezioni per le radio vecchie, icona nuova.",
+      "sha256": "92e812e9b322c4d0fb643d294662d51ef078597657f42eba4a9b708f6bef4f96",
+      "note": "Versione ALPHA, molto acerba. La sostituzione funziona anche su SWI69 e SWI132: velocità letta come nel launcher, e con la marcia in P l'auto si considera ferma anche se la velocità non arriva.",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 2,
+      "codice_versione": 3,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -217,7 +217,7 @@
       "repo": "ernestomicco2026-cell/MG4-Radio",
       "alpha": true,
       "icona": "icone/radio.png",
-      "icona_da": "apk:c5f5ac45a7e2c1e91fb523af1cf42d272405ffb4ef2c73c8f50cbd84bef95624",
+      "icona_da": "apk:92e812e9b322c4d0fb643d294662d51ef078597657f42eba4a9b708f6bef4f96",
       "icona_sha": "1d4727473823571e"
     },
     {
