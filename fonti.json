@@ -153,6 +153,21 @@
       "note": "Versione ALPHA. In retromarcia compare sempre una telecamera: MG4 Vista non spegne più nulla della 360 originale e si mette davanti a lei; se MG4 Vista è chiusa resta l'originale. Grafica a tre schede come il launcher."
     },
     {
+      "id": "studio-systemui",
+      "alpha": true,
+      "nome": "MG4 Studio SystemUI",
+      "repo": "",
+      "tipo": "locale",
+      "versione": "0.1.0",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "note": "Versione ALPHA. App di studio in sola lettura: guarda come lavora la SystemUI dell'auto (avvio verificato/AVB, interfaccia del pannello clima, tendina, ricarica wireless, barra) e scrive il resoconto nei log. Non manda nessun comando all'auto e non cambia niente nel sistema."
+    },
+    {
       "id": "store",
       "nome": "Store",
       "repo": "ernestomicco2026-cell/Store",
