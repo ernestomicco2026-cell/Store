@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 0.4.2: icona sul modello di MG4 Energia: riquadro scuro arrotondato (pannello 15171B), disegno pieno chiaro
+     (testo notte F2F3F5) e barretta colorata in basso (blu 2E5597, il colore dello Store). Borsa con freccia di download. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="96dp" android:height="96dp"
-    android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#FF15171B" android:pathData="M12 2h24a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H12A10 10 0 0 1 2 36V12A10 10 0 0 1 12 2z" />
-    <path android:fillColor="#00000000" android:strokeColor="#FF2E5597" android:strokeWidth="2.6" android:strokeLineJoin="round" android:pathData="M13 18h22l-2 18H15z" />
-    <path android:fillColor="#00000000" android:strokeColor="#FF2E5597" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M19 18v-2a5 5 0 0 1 10 0v2" />
-    <path android:fillColor="#00000000" android:strokeColor="#FFF2F3F5" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M24 23v8M20.5 27.5L24 31l3.5-3.5" />
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#FF15171B" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFF2F3F5" android:strokeWidth="5.5" android:strokeLineCap="round" android:pathData="M37,33v-4a11,11 0 0 1 22,0v4" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M26,33h44l-4,42a5,5 0 0 1 -5,4.5h-26a5,5 0 0 1 -5,-4.5z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF15171B" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M48,44v20M40,57l8,8l8,-8" />
+    <path android:fillColor="#FF2E5597" android:pathData="M20,86h56v4h-56z" />
 </vector>

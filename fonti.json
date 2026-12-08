@@ -1,5 +1,5 @@
 {
-  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. alpha = true: etichetta ALPHA e conferma prima di installare (vale piu' di beta). nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione.",
+  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. alpha = true: etichetta ALPHA e conferma prima di installare (vale piu' di beta). nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione. edizioni = (facoltativo, solo tipo release) elenco di {nome, file}: piu' APK della stessa versione con firme diverse; la prima e' quella principale e lo Store sceglie quella con la stessa firma dell'app installata.",
   "app": [
     {
       "id": "launcher-swi68",
@@ -72,6 +72,16 @@
         "SWI69",
         "SWI132",
         "SWI133"
+      ],
+      "edizioni": [
+        {
+          "nome": "sistema",
+          "file": "^MG4-TaskManager-system\\.apk$"
+        },
+        {
+          "nome": "normale",
+          "file": "^MG4-TaskManager\\.apk$"
+        }
       ]
     },
     {

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.4.0.apk"><img alt="Scarica / Download 0.4.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.4.2.apk"><img alt="Scarica / Download 0.4.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -123,7 +123,7 @@ cartella [`releases/`](releases/). Si installa come una normale app, in due modi
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.4.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.4.2.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -136,7 +136,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.4.0.apk
+adb install -r -f MG4Store-0.4.2.apk
 ```
 
 ### Aggiornamenti
@@ -210,6 +210,17 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.4.2
+- **Task Manager**: lo store riconosce l'edizione installata (normale o di sistema) e aggiorna quella giusta; niente più
+  errore «UPDATE_INCOMPATIBLE». Se l'app sull'auto non è di nessuna delle due edizioni, lo store spiega di
+  disinstallarla e reinstallarla.
+- **Aggiorna tutto senza rete**: se la connessione cade, gli aggiornamenti si mettono in pausa e ripartono da soli
+  appena torna (una volta), invece di fallire tutti insieme.
+- **Log più chiari**: una riga separa le righe delle versioni vecchie, e il riepilogo dei controlli riguarda solo la
+  versione in uso.
+- **Icona nuova**, nello stile di MG4 Energia.
+- Tolti dal repository i vecchi pezzi da 40 MB della WebView di MG4 Browser (si usano quelli da 8 MB).
 
 #### 0.4.0
 - Nuova etichetta **ALPHA** (arancio) per le app ancora molto acerbe: prima di installarle lo store chiede conferma.
@@ -332,7 +343,7 @@ the APK from the [`releases/`](releases/) folder. It installs like a normal app,
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.4.0.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.4.2.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -345,7 +356,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.4.0.apk
+adb install -r -f MG4Store-0.4.2.apk
 ```
 
 ### Updates
@@ -419,6 +430,17 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.4.2
+- **Task Manager**: the store recognises the installed edition (normal or system) and updates the right one; no more
+  "UPDATE_INCOMPATIBLE" error. If the app on the car is neither edition, the store explains to uninstall and reinstall
+  it.
+- **Update all without network**: if the connection drops, updates pause and resume by themselves as soon as it is
+  back (once), instead of all failing together.
+- **Clearer logs**: a line separates the lines of older versions, and the check summary covers only the current
+  version.
+- **New icon**, in the style of MG4 Energia.
+- Removed from the repository the old 40 MB pieces of the MG4 Browser WebView (the 8 MB pieces are used).
 
 #### 0.4.0
 - New **ALPHA** label (orange) for very early apps: the store asks for confirmation before installing them.

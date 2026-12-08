@@ -268,7 +268,11 @@ final class LogSend {
     }
 
     private static void accepted(Context c) {
-        prefs(c).edit().remove("log_refused_day").putString("log_last", "accettato · " + today()).apply();
+        SharedPreferences p = prefs(c);
+        boolean first = !p.getString("log_last", "").startsWith("accettato");
+        p.edit().remove("log_refused_day").putString("log_last", "accettato · " + today()).apply();
+        // 0.4.2: il primo invio accettato chiude il "non disponibile · nessun invio ancora" del controllo
+        if (first) Diag.line("verifica.log", "✓ · primo invio accettato dal ponte");
     }
 
     /** Esito dell'ultimo invio per il Controllo funzioni ("accettato · data", "rifiutato · …"), "" se mai inviato. */

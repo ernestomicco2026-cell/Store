@@ -28,6 +28,32 @@ public final class Item {
     public final boolean alpha;
     public final int iconRes;
 
+    /**
+     * 0.4.2: edizioni della stessa versione con firme diverse (es. Task Manager "sistema" e "normale"). Vuoto per le
+     * app con un solo APK. La prima e' quella principale (campi file/dimensione di sempre).
+     */
+    public final List<Edizione> edizioni = new ArrayList<>();
+    /** File e peso da scaricare per questa auto: l'edizione con la stessa firma di quella installata, o la principale. */
+    public String useFile;
+    public long useSize;
+    /** Edizione installata riconosciuta: "" (app non installata o senza edizioni), nome dell'edizione, "sconosciuta". */
+    public String installedEdition = "";
+    /** Edizione che si installerebbe ora ("" se nessuna: firma installata diversa da tutte le edizioni). */
+    public String chosenEdition = "";
+
+    public static final class Edizione {
+        public final String name, file, sha256, cert;
+        public final long size;
+
+        Edizione(JSONObject o) {
+            name = o.optString("nome");
+            file = o.optString("file");
+            sha256 = o.optString("sha256");
+            cert = o.optString("certificato").toLowerCase(java.util.Locale.ROOT);
+            size = o.optLong("dimensione");
+        }
+    }
+
     public String installedVersion;
     public int state;
     /** Durante l'installazione: testo del pulsante (percentuale, "Installazione..."), altrimenti null. */
@@ -47,6 +73,28 @@ public final class Item {
         iconSha = o.optString("icona_sha");
         beta = o.optBoolean("beta", false);
         alpha = o.optBoolean("alpha", false);
+        JSONArray ed = o.optJSONArray("edizioni");
+        for (int i = 0; ed != null && i < ed.length(); i++) {
+            JSONObject e = ed.optJSONObject(i);
+            if (e != null && !e.optString("file").isEmpty()) edizioni.add(new Edizione(e));
+        }
+        useFile = file;
+        useSize = size;
+    }
+
+    /** true se l'app ha piu' edizioni e i loro certificati sono nel catalogo (altrimenti si fa come prima). */
+    public boolean hasEditions() {
+        if (edizioni.size() < 2) return false;
+        for (Edizione e : edizioni) if (e.cert.length() != 64) return false;
+        return true;
+    }
+
+    /**
+     * L'app installata ha una firma diversa da tutte le edizioni dello Store: aggiornarla fallirebbe
+     * (UPDATE_INCOMPATIBLE). Si chiede di disinstallarla e reinstallarla dallo Store.
+     */
+    public boolean editionMismatch() {
+        return state == UPDATE && hasEditions() && chosenEdition.isEmpty();
     }
 
     /** 0.4.0: per il Controllo funzioni (un'app finta letta come se arrivasse dal catalogo). */
@@ -93,10 +141,52 @@ public final class Item {
     public void refresh(PackageManager pm) {
         PackageInfo pi = pkg.isEmpty() ? null : info(pm, pkg);
         installedVersion = pi == null ? null : pi.versionName;
+        chooseEdition(pm, pi);
         if (pi == null) state = INSTALL;
         else if (version.equals(pi.versionName) || (code >= 0 && (long) pi.versionCode > code)) state = INSTALLED;
         else if (code >= 0 && (long) pi.versionCode < code) state = UPDATE;
         else state = INSTALL;   // stesso numero ma versione diversa (es. Radio Fix sul servizio originale)
+    }
+
+    /**
+     * 0.4.2: sceglie l'edizione. Non installata: la principale (di sistema per il Task Manager). Installata: quella
+     * con lo stesso certificato. Nessuna uguale: nessuna (installedEdition "sconosciuta"). Se il certificato non si
+     * legge, si fa come prima (principale).
+     */
+    private void chooseEdition(PackageManager pm, PackageInfo pi) {
+        useFile = file;
+        useSize = size;
+        installedEdition = "";
+        chosenEdition = edizioni.isEmpty() ? "" : edizioni.get(0).name;
+        if (!hasEditions() || pi == null) return;
+        String cert = certSha256(pm, pkg);
+        if (cert == null) return;   // firma non leggibile: come nella versione pubblicata
+        for (Edizione e : edizioni) {
+            if (e.cert.equals(cert)) {
+                installedEdition = e.name;
+                chosenEdition = e.name;
+                useFile = e.file;
+                useSize = e.size;
+                return;
+            }
+        }
+        installedEdition = "sconosciuta";
+        chosenEdition = "";
+    }
+
+    /** Impronta SHA-256 del certificato di firma dell'app installata (esadecimale minuscolo), o null. */
+    @SuppressWarnings("deprecation")
+    static String certSha256(PackageManager pm, String pkg) {
+        try {
+            PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES);
+            if (pi.signatures == null || pi.signatures.length == 0) return null;
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest(pi.signatures[0].toByteArray());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : d) sb.append(String.format(java.util.Locale.ROOT, "%02x", b));
+            return sb.toString();
+        } catch (Throwable e) {
+            return null;
+        }
     }
 
     /** E' lo Store stesso? Si aggiorna per ultimo e compare solo quando c'e' una versione nuova. */

@@ -47,6 +47,43 @@ def trova_aapt2():
 AAPT2 = trova_aapt2()
 
 
+def trova_apksigner():
+    for base in (os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT"), "/usr/local/lib/android/sdk"):
+        if base:
+            c = sorted(glob.glob(os.path.join(base, "build-tools", "*", "apksigner")), key=chiave_versione)
+            if c:
+                return c[-1]
+    return os.environ.get("APKSIGNER")
+
+
+APKSIGNER = trova_apksigner()
+
+
+def certificato(file_apk):
+    """Impronta SHA-256 (esadecimale minuscolo) del certificato di firma dell'APK, oppure "" se non si riesce.
+    Serve allo Store per scegliere l'edizione con la stessa firma di quella installata, senza scaricare l'APK.
+    Prima apksigner (firme v1/v2/v3); se manca, openssl sul certificato della firma v1 (META-INF/*.RSA|DSA|EC)."""
+    try:
+        if APKSIGNER:
+            out = subprocess.run([APKSIGNER, "verify", "--print-certs", file_apk], capture_output=True, text=True,
+                                 timeout=120).stdout
+            m = re.search(r"Signer #1 certificate SHA-256 digest: ([0-9a-fA-F]{64})", out)
+            if m:
+                return m.group(1).lower()
+        import zipfile
+        with zipfile.ZipFile(file_apk) as z:
+            firme = [n for n in z.namelist() if re.match(r"META-INF/[^/]+\.(RSA|DSA|EC)$", n)]
+            if not firme:
+                return ""
+            blocco = z.read(firme[0])
+        pem = subprocess.run(["openssl", "pkcs7", "-inform", "DER", "-print_certs"], input=blocco,
+                             capture_output=True, timeout=60).stdout
+        der = subprocess.run(["openssl", "x509", "-outform", "DER"], input=pem, capture_output=True, timeout=60).stdout
+        return hashlib.sha256(der).hexdigest() if der else ""
+    except Exception:
+        return ""
+
+
 def pacchetto(file_apk):
     """Nome del pacchetto e versione interna dell'APK (servono all'app per sapere cosa e' installato)."""
     if not AAPT2:
@@ -130,9 +167,21 @@ def da_release(a):
         for asset in rel.get("assets", []):
             if rx.search(asset["name"]):
                 m = re.search(r"\d[\w.\-]*", rel["tag_name"])
-                return {"versione": m.group(0) if m else rel["tag_name"], "nome_file": asset["name"],
+                info = {"versione": m.group(0) if m else rel["tag_name"], "nome_file": asset["name"],
                         "note": note_brevi(rel.get("body")),
                         "scarica": lambda u=asset["url"]: richiesta(u, "application/octet-stream")}
+                # 0.4.2: app con piu' edizioni (es. Task Manager normale e di sistema, firme diverse): tutte dalla
+                # stessa Release. La prima edizione e' quella principale (campi file/dimensione/sha256 di sempre).
+                if a.get("edizioni"):
+                    info["edizioni"] = []
+                    for ed in a["edizioni"]:
+                        rxe = re.compile(ed["file"])
+                        trovato = next((x for x in rel.get("assets", []) if rxe.search(x["name"])), None)
+                        if not trovato:
+                            raise RuntimeError(f"edizione {ed['nome']}: file non trovato nella Release")
+                        info["edizioni"].append({"nome": ed["nome"], "nome_file": trovato["name"],
+                                                 "scarica": lambda u=trovato["url"]: richiesta(u, "application/octet-stream")})
+                return info
     raise RuntimeError("nessuna release con il file cercato")
 
 
@@ -155,6 +204,50 @@ def da_locale(a):
 FONTI = {"json": da_json, "cartella": da_cartella, "release": da_release, "locale": da_locale}
 
 
+def edizioni_complete(prima, info):
+    """True se la voce di prima ha gia' tutte le edizioni giuste (stessi file, presenti, con il certificato).
+    Per le app senza edizioni e' sempre True."""
+    if not info.get("edizioni"):
+        return True
+    if not prima:
+        return False
+    vecchie = prima.get("edizioni") or []
+    if [e.get("file") for e in vecchie] != [f"apk/{prima['id']}/{e['nome_file']}" for e in info["edizioni"]]:
+        return False
+    return all(e.get("certificato") and os.path.exists(os.path.join(RADICE, e["file"])) for e in vecchie)
+
+
+def scarica_edizioni(a, info, cartella):
+    """0.4.2: scarica tutte le edizioni nella cartella dell'app (tiene solo l'ultima versione) e prepara la voce:
+    campi di sempre (file, dimensione, sha256) = prima edizione, per gli Store vecchi; piu' "edizioni" con
+    l'impronta del certificato di ciascuna, per scegliere quella con la stessa firma dell'app installata."""
+    dati = []
+    for ed in info["edizioni"]:
+        b = ed["scarica"]()
+        if not b.startswith(b"PK"):
+            raise RuntimeError(f"edizione {ed['nome']}: il file scaricato non e' un APK")
+        dati.append((ed, b))
+    os.makedirs(cartella, exist_ok=True)
+    for vecchio_file in os.listdir(cartella):   # tiene solo l'ultima versione
+        os.remove(os.path.join(cartella, vecchio_file))
+    edizioni = []
+    for ed, b in dati:
+        rel = f"apk/{a['id']}/{ed['nome_file']}"
+        ab = os.path.join(RADICE, rel)
+        open(ab, "wb").write(b)
+        cert = certificato(ab)
+        if not cert:
+            raise RuntimeError(f"edizione {ed['nome']}: certificato non leggibile")
+        edizioni.append({"nome": ed["nome"], "file": rel, "dimensione": len(b),
+                         "sha256": hashlib.sha256(b).hexdigest(), "certificato": cert})
+    principale = edizioni[0]
+    voce = {"id": a["id"], "versione": info["versione"], "file": principale["file"],
+            "dimensione": principale["dimensione"], "sha256": principale["sha256"], "note": info["note"],
+            "edizioni": edizioni}
+    voce.update(pacchetto(os.path.join(RADICE, principale["file"])))
+    return voce
+
+
 def main():
     fonti = json.load(open(os.path.join(RADICE, "fonti.json"), encoding="utf-8"))["app"]
     percorso_cat = os.path.join(RADICE, "apps.json")
@@ -172,9 +265,13 @@ def main():
             file_rel = f"apk/{a['id']}/{info['nome_file']}"
             file_abs = os.path.join(RADICE, file_rel)
 
+            edizioni_ok = edizioni_complete(prima, info)
             if prima and prima.get("versione") == info["versione"] and prima.get("file") == file_rel \
-                    and os.path.exists(file_abs):
+                    and os.path.exists(file_abs) and edizioni_ok:
                 voce = dict(prima)
+            elif info.get("edizioni"):
+                voce = scarica_edizioni(a, info, cartella)
+                print(f"NUOVA  {a['id']} {info['versione']} ({len(info['edizioni'])} edizioni)")
             else:
                 dati = info["scarica"]()
                 if not dati.startswith(b"PK"):
@@ -190,6 +287,8 @@ def main():
                 print(f"NUOVA  {a['id']} {info['versione']}")
             if "pacchetto" not in voce:
                 voce.update(pacchetto(file_abs))
+            if not a.get("edizioni"):
+                voce.pop("edizioni", None)   # edizioni tolte da fonti.json: si torna al solo file principale
             voce.update({"nome": a["nome"], "per": a.get("per", []), "repo": a["repo"]})
             if a.get("beta"):
                 voce["beta"] = True      # etichetta BETA nello Store

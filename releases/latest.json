@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
-  "apk": "releases/MG4Store-0.4.0.apk",
-  "size": 124628,
-  "sha256": "40e70530fd7fbd9a6004aede087b43c01f25e828d621c0969eb6bc1ce37789e6",
-  "notes": "Etichetta ALPHA con conferma, domanda prima di scaricare con la connessione dati, impostazioni come nelle altre app MG4."
+  "version": "0.4.2",
+  "apk": "releases/MG4Store-0.4.2.apk",
+  "size": 132820,
+  "sha256": "83632ad4bd3bec738eea900cc3de2532260864e95ff41859b125621d7559d4a8",
+  "notes": "Task Manager aggiornato con l'edizione giusta, Aggiorna tutto che si ferma e riparte se cade la rete, log più chiari, icona nuova."
 }

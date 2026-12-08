@@ -50,7 +50,21 @@ final class Diag {
         }
         // HomeRescue scrive le sue righe anche qui quando lo Store e' aperto
         HomeRescue.sink = Diag::line;
+        // 0.4.2: al cambio di versione una riga di separazione, cosi' le righe vecchie non sembrano di oggi
+        android.content.SharedPreferences p = c.getSharedPreferences("store", Context.MODE_PRIVATE);
+        if (!BuildInfo.VERSION.equals(p.getString("diag_versione", ""))) {
+            p.edit().putString("diag_versione", BuildInfo.VERSION).apply();
+            final String sep = now() + " " + SEP + BuildInfo.VERSION + " (codice " + BuildInfo.CODE + ") ---\n";
+            synchronized (LOCK) {
+                last = null;
+                repeat = 0;
+            }
+            WRITER.execute(() -> append(sep));
+        }
     }
+
+    /** Inizio della riga di separazione tra le versioni nel file di diagnostica. */
+    static final String SEP = "--- da qui versione ";
 
     /** Aggiunge una riga, es. line("store.chiusura", "tasto X · tornato a com.mg4.launcher"). */
     static void line(String key, String msg) {
@@ -81,6 +95,11 @@ final class Diag {
             last = body;
             return sb.append(now()).append(' ').append(body).append('\n').toString();
         }
+    }
+
+    /** Data di oggi (aaaa-mm-gg, Locale.US), per i riepiloghi. */
+    static String today() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
 
     private static String now() {
@@ -158,7 +177,25 @@ final class Diag {
             }
         }
         if (rep > 0) body += "    (ripetuta " + rep + " volte)\n";
-        return head + "\n--- righe ---\n" + body;
+        return head + summary(body) + "\n--- righe ---\n" + body;
+    }
+
+    /**
+     * 0.4.2: riepilogo dei controlli SOLO della versione in uso (dopo l'ultima riga di separazione): le righe con ✗
+     * delle versioni vecchie restano nel testo come storia ma non finiscono nel riepilogo.
+     */
+    static String summary(String body) {
+        int from = body.lastIndexOf(SEP);
+        String cur = from >= 0 ? body.substring(from) : body;
+        String last = null;
+        for (String l : cur.split("\n")) if (l.contains(" controllo: fine")) last = l.substring(l.indexOf("controllo: fine"));
+        int fails = 0;
+        for (String l : cur.split("\n")) {
+            if ((l.contains(" controllo.") || l.contains(" verifica.")) && l.contains(": ✗")) fails++;
+        }
+        return "controlli di questa versione (" + BuildInfo.VERSION + "): "
+                + (last == null ? "nessuno ancora" : last.replace("controllo: fine · ", "")) + " · righe ✗ di questa versione: "
+                + fails + (from >= 0 ? "" : " · (nessuna riga di separazione: file di una versione vecchia)") + "\n";
     }
 
     /** Riepilogo tecnico: versioni, modello, memoria, spazio, lingua, tema, impostazioni dei log, HomeRescue. */

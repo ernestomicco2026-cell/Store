@@ -72,7 +72,42 @@ final class Controlli {
         out.add(alpha(catalog));
         out.add(rete(c));
         out.add(log(c));
+        out.add(edizioni(catalog));
+        out.add(coda(c));
         return out;
+    }
+
+    /**
+     * 0.4.2 verifica.edizioni: per le app con piu' edizioni (oggi il Task Manager) il catalogo ha i certificati,
+     * l'edizione installata e' riconosciuta e quella giusta e' disponibile. ✗ solo se manca qualcosa nel NOSTRO
+     * catalogo; un'app con una firma diversa da tutte e' "non disponibile" (non e' un errore dello Store).
+     */
+    private static Esito edizioni(List<Item> catalog) {
+        Item tm = null;
+        if (catalog != null) for (Item it : catalog) if (it.edizioni.size() > 1) tm = it;
+        if (tm == null) return new Esito("verifica.edizioni", R.string.chk_editions, NA, "nessuna app con più edizioni nel catalogo");
+        String names = "";
+        for (Item.Edizione e : tm.edizioni) names += (names.isEmpty() ? "" : "/") + e.name;
+        if (!tm.hasEditions()) {
+            return new Esito("verifica.edizioni", R.string.chk_editions, FAIL, tm.id + " · edizioni " + names
+                    + " senza certificato nel catalogo");
+        }
+        String d = tm.id + " " + tm.version + " · edizioni " + names + " · installata: "
+                + (tm.installedEdition.isEmpty() ? "nessuna" : tm.installedEdition) + " · scelta: "
+                + (tm.chosenEdition.isEmpty() ? "nessuna" : tm.chosenEdition);
+        if ("sconosciuta".equals(tm.installedEdition)) {
+            return new Esito("verifica.edizioni", R.string.chk_editions, NA, d + " · firma non dello Store");
+        }
+        return new Esito("verifica.edizioni", R.string.chk_editions, OK, d);
+    }
+
+    /** 0.4.2 verifica.coda: esito dell'ultimo "Aggiorna tutto" (completata / in pausa / fallita per la rete). */
+    private static Esito coda(Context c) {
+        String last = c.getSharedPreferences("store", Context.MODE_PRIVATE).getString("coda_ultima", "");
+        if (last.isEmpty()) return new Esito("verifica.coda", R.string.chk_queue, NA, "nessun Aggiorna tutto ancora");
+        if (last.startsWith("completata")) return new Esito("verifica.coda", R.string.chk_queue, OK, "ultima: " + last);
+        // pausa o fallita per la rete: non e' un errore dello Store
+        return new Esito("verifica.coda", R.string.chk_queue, NA, "ultima: " + last);
     }
 
     static void write(List<Esito> list) {

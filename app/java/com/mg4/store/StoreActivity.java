@@ -180,6 +180,8 @@ public final class StoreActivity extends Activity {
                         public void run() {
                             boolean stale = state == S_OFFLINE || state == S_ERROR || cachedAt > 0;
                             if (stale && !installing) load();
+                            // 0.4.2: riprende "Aggiorna tutto" (dopo l'eventuale ricarica del catalogo)
+                            if (paused != null && !stale) resumeQueue();   // se si ricarica, riparte a fine caricamento
                         }
                     }, 2000);
                 }
@@ -310,6 +312,7 @@ public final class StoreActivity extends Activity {
                 state = fst;
                 items = fl;
                 forgetAlpha(fl);
+                if (paused != null && fst == S_READY) main.postDelayed(this::resumeQueue, 1500);   // 0.4.2
                 lastError = ferr;
                 cachedAt = fc;
                 cachedOffline = fnoNet;
@@ -368,8 +371,14 @@ public final class StoreActivity extends Activity {
             toast(L.s(cachedOffline ? R.string.offline : R.string.error));
             return;
         }
+        it.refresh(getPackageManager());
+        if (it.editionMismatch()) {   // 0.4.2: firma installata diversa da tutte le edizioni: aggiornare fallirebbe
+            logEdition(it);
+            toast(L.s(R.string.edition_unknown));
+            return;
+        }
         // 0.4.0: prima la conferma ALPHA (se serve), poi con i dati dell'auto la domanda con il peso
-        confirmAlpha(it, () -> confirmData(it.size, it.id, () -> {
+        confirmAlpha(it, () -> confirmData(it.useSize, it.id, () -> {
             if (installing) return;
             it.refresh(getPackageManager());
             if (it.state == Item.INSTALLED) {   // nel frattempo e' gia' stata installata
@@ -377,8 +386,26 @@ public final class StoreActivity extends Activity {
                 return;
             }
             installing = true;
-            installOne(it, () -> installing = false);
+            installOne(it, false, (ok, code) -> installing = false);
         }));
+    }
+
+    /** 0.4.2: riga di log sull'edizione (solo per le app con piu' edizioni). */
+    private void logEdition(Item it) {
+        if (!it.hasEditions()) return;
+        String inst = it.installedEdition.isEmpty() ? "non installata" : it.installedEdition;
+        Diag.line("store.edizione", it.id + " · installata: " + inst + " · scelta: "
+                + (it.chosenEdition.isEmpty() ? "nessuna (firma diversa da tutte: disinstallare e reinstallare dallo Store)"
+                : it.chosenEdition + " (" + it.useFile.substring(it.useFile.lastIndexOf('/') + 1) + ")"));
+    }
+
+    /** 0.4.2: dopo un rifiuto per firma la stessa versione non si ritenta da sola ("Aggiorna tutto"). */
+    private static String sigKey(Item it) {
+        return "firma_ko_" + it.id;
+    }
+
+    private boolean sigRefused(Item it) {
+        return it.version.equals(prefs.getString(sigKey(it), null));
     }
 
     /** Aggiorna, una dopo l'altra, tutte le app con una versione nuova; lo Store per ultimo (si riavvia). */
@@ -392,6 +419,7 @@ public final class StoreActivity extends Activity {
         Item self = null;
         long bytes = 0;
         int skipped = 0;
+        paused = null;   // un "Aggiorna tutto" nuovo sostituisce una coda rimasta in pausa
         for (Item it : items) {
             if (it.state != Item.UPDATE) continue;
             // 0.4.0: un'app ALPHA si aggiorna da qui solo se la conferma e' gia' stata accettata
@@ -399,7 +427,14 @@ public final class StoreActivity extends Activity {
                 skipped++;
                 continue;
             }
-            bytes += Math.max(0, it.size);
+            // 0.4.2: firma installata diversa da tutte le edizioni, o gia' rifiutata per firma: non si ritenta
+            if (it.editionMismatch() || sigRefused(it)) {
+                logEdition(it);
+                if (sigRefused(it)) Diag.line("store.edizione", it.id + " " + it.version
+                        + " · già rifiutata per firma: non ritentata da Aggiorna tutto");
+                continue;
+            }
+            bytes += Math.max(0, it.useSize);
             if (it.isSelf()) self = it;
             else queue.add(it);
         }
@@ -413,20 +448,103 @@ public final class StoreActivity extends Activity {
         confirmData(bytes, "aggiorna tutto (" + queue.size() + " app)", () -> {
             if (installing) return;
             installing = true;
+            queueResumes = 0;
+            queueFailed = 0;
             for (Item it : queue) it.busy = "…";
             refreshViews();
+            Diag.line("store.coda", "inizio · " + queue.size() + " app · " + ids(queue));
             next(queue);
         });
+    }
+
+    /**
+     * 0.4.2: coda di "Aggiorna tutto" rimasta in pausa perche' e' caduta la rete (app ancora da fare, la prima e'
+     * quella interrotta), oppure null. Riparte da sola una volta sola, quando torna la rete.
+     */
+    private List<String> paused;
+    private int queueResumes, queueFailed;
+
+    private static String ids(List<Item> q) {
+        StringBuilder sb = new StringBuilder();
+        for (Item it : q) sb.append(sb.length() == 0 ? "" : ", ").append(it.id);
+        return sb.toString();
+    }
+
+    private static boolean netFail(String code) {
+        return code != null && code.startsWith("RETE-");
     }
 
     private void next(final List<Item> queue) {
         if (queue.isEmpty()) {
             installing = false;
             refreshViews();
+            String r = queueFailed == 0 ? "completata" : "completata con " + queueFailed + " non riuscite";
+            Diag.line("store.coda", r);
+            prefs.edit().putString("coda_ultima", r + " · " + Diag.today()).apply();
             return;
         }
-        Item it = queue.remove(0);
-        installOne(it, () -> next(queue));
+        final Item it = queue.get(0);
+        installOne(it, true, (ok, code) -> {
+            if (!ok && netFail(code)) {   // rete caduta: la coda va in pausa, le app rimaste non sono fallite
+                if (queueResumes >= 1) {
+                    installing = false;
+                    for (Item x : queue) x.busy = null;
+                    refreshViews();
+                    Diag.line("store.coda", "fallita · rete caduta di nuovo dopo la ripresa · rimaste " + queue.size()
+                            + ": " + ids(queue));
+                    prefs.edit().putString("coda_ultima", "fallita per la rete · " + Diag.today()).apply();
+                    toast(L.s(R.string.failed) + " · " + code);
+                    LogSend.auto(this, LogSend.INSTALL);
+                    return;
+                }
+                paused = new ArrayList<>();
+                for (Item x : queue) paused.add(x.id);
+                installing = false;
+                for (Item x : queue) x.busy = null;
+                refreshViews();
+                Diag.line("store.coda", "pausa · " + code + " · rimaste " + queue.size() + ": " + ids(queue));
+                prefs.edit().putString("coda_ultima", "in pausa · " + Diag.today()).apply();
+                toast(L.s(R.string.net_lost));
+                return;
+            }
+            if (!ok) queueFailed++;
+            queue.remove(0);
+            next(queue);
+        });
+    }
+
+    /** 0.4.2: torna la rete e c'e' una coda in pausa: riparte una volta sola, da dove era (regola Wi-Fi/dati com'e'). */
+    private void resumeQueue() {
+        final List<String> ids = paused;
+        if (ids == null || installing || isFinishing()) return;
+        if (!Api.online(this) || state != S_READY || cachedAt > 0) return;   // si aspetta la rete o il catalogo
+        paused = null;
+        // le app rimaste, prese dal catalogo di adesso (puo' essere stato ricaricato), nell'ordine di prima
+        final List<Item> q = new ArrayList<>();
+        for (String id : ids) {
+            for (Item it : items) {
+                if (it.id.equals(id)) {
+                    it.refresh(getPackageManager());
+                    if (it.state == Item.UPDATE && !it.editionMismatch()) q.add(it);
+                }
+            }
+        }
+        if (q.isEmpty()) {
+            Diag.line("store.coda", "ripresa non necessaria · nessuna app rimasta da aggiornare");
+            prefs.edit().putString("coda_ultima", "completata · " + Diag.today()).apply();
+            return;
+        }
+        queueResumes++;
+        long bytes = 0;
+        for (Item it : q) bytes += Math.max(0, it.useSize);
+        Diag.line("store.coda", "ripresa · rete " + Rete.type(this) + " · rimaste " + q.size() + ": " + ids(q));
+        confirmData(bytes, "ripresa di aggiorna tutto (" + q.size() + " app)", () -> {
+            if (installing) return;
+            installing = true;
+            for (Item it : q) it.busy = "…";
+            refreshViews();
+            next(q);
+        });
     }
 
     /** Un'operazione (installazione o disinstallazione) si chiude una volta sola: risultato o tempo scaduto. */
@@ -434,8 +552,16 @@ public final class StoreActivity extends Activity {
         boolean done;
     }
 
-    /** Scarica e installa un'app; alla fine chiama 'then' sul thread principale (una volta sola). */
-    private void installOne(final Item it, final Runnable then) {
+    private interface Done {
+        void done(boolean ok, String code);
+    }
+
+    /**
+     * Scarica e installa un'app; alla fine chiama 'then' sul thread principale (una volta sola).
+     * inQueue = dentro "Aggiorna tutto": se cade la rete l'app non e' fallita, resta in coda (0.4.2).
+     */
+    private void installOne(final Item it, final boolean inQueue, final Done then) {
+        logEdition(it);
         setBusy(it, "0%");
         refreshViews();
         if (it.isSelf()) {
@@ -447,7 +573,7 @@ public final class StoreActivity extends Activity {
             byte[] apk;
             try {
                 final int[] last = {-1};
-                apk = api.download(it.file, (done, total) -> {
+                apk = api.download(it.useFile, (done, total) -> {
                     if (total <= 0) return;
                     int pct = (int) Math.min(99, done * 100 / total);
                     if (pct == last[0]) return;
@@ -455,10 +581,10 @@ public final class StoreActivity extends Activity {
                     main.post(() -> setBusy(it, pct + "%"));
                 });
             } catch (Api.Fail f) {
-                main.post(() -> end(op, it, false, Api.code(f), then));
+                main.post(() -> end(op, it, inQueue, false, Api.code(f), then));
                 return;
             } catch (Throwable e) {
-                main.post(() -> end(op, it, false, "APP-2", then));
+                main.post(() -> end(op, it, inQueue, false, "APP-2", then));
                 return;
             }
             main.post(() -> setBusy(it, L.s(R.string.installing)));
@@ -468,28 +594,52 @@ public final class StoreActivity extends Activity {
                         toast(L.s(R.string.confirm_needed));
                         return;   // il risultato vero arriva dopo la conferma
                     }
-                    end(op, it, ok, installCode(msg), then);
+                    end(op, it, inQueue, ok, installCode(msg), then);
                 }));
             } catch (Throwable e) {
-                main.post(() -> end(op, it, false, "INST-1", then));
+                main.post(() -> end(op, it, inQueue, false, "INST-1", then));
                 return;
             }
             // sicurezza: se Android non risponde entro 3 minuti l'operazione si chiude, cosi' lo Store non resta bloccato
-            main.postDelayed(() -> end(op, it, false, "TEMPO", then), 180_000);
+            main.postDelayed(() -> end(op, it, inQueue, false, "TEMPO", then), 180_000);
         });
     }
 
-    private void end(Op op, Item it, boolean ok, String code, Runnable then) {
+    private void end(Op op, Item it, boolean inQueue, boolean ok, String code, Done then) {
         if (op.done) return;
         op.done = true;
         if (!ok && it.isSelf()) prefs.edit().remove("relaunch").apply();   // niente riapertura se non si e' aggiornato
         it.busy = null;
         it.refresh(getPackageManager());
-        Diag.line("store.installa", it.id + " " + it.version + " · " + (ok ? "riuscita" : "NON riuscita · " + code));
-        if (!ok) LogSend.auto(this, LogSend.INSTALL);
-        if (!ok) toast(L.s(R.string.failed) + (code == null || code.isEmpty() ? "" : " · " + code));
+        boolean sig = !ok && code != null && (code.contains("UPDATE_INCOMPATIBLE") || code.contains("CERTIFICATE")
+                || code.contains("SIGNATURE"));
+        if (sig) prefs.edit().putString(sigKey(it), it.version).apply();   // 0.4.2: non si ritenta da sola
+        if (ok) prefs.edit().remove(sigKey(it)).apply();
+        if (!ok && inQueue && netFail(code)) {
+            // 0.4.2: dentro "Aggiorna tutto" la rete caduta non e' un fallimento dell'app: resta in coda
+            Diag.line("store.installa", it.id + " " + it.version + " · interrotta · " + code + " " + netWhy(code)
+                    + " · resta in coda");
+        } else {
+            Diag.line("store.installa", it.id + " " + it.version + " · " + (ok ? "riuscita" : "NON riuscita · " + code
+                    + (netFail(code) ? " " + netWhy(code) : "") + (sig ? " (firma diversa da quella installata)" : "")));
+            if (!ok) LogSend.auto(this, LogSend.INSTALL);
+            if (!ok) toast(L.s(sig ? R.string.edition_unknown : R.string.failed)
+                    + (sig || code == null || code.isEmpty() ? "" : " · " + code));
+        }
         refreshViews();
-        then.run();
+        then.done(ok, code);
+    }
+
+    /** 0.4.2: motivo vero dei codici di rete, per i log (vedi Api.netCode). */
+    private static String netWhy(String code) {
+        switch (code) {
+            case "RETE-0": return "(nessuna rete sull'auto)";
+            case "RETE-1": return "(indirizzo del server non trovato: rete assente o DNS)";
+            case "RETE-2": return "(tempo scaduto: rete lenta o caduta)";
+            case "RETE-3": return "(connessione sicura interrotta: rete caduta durante lo scaricamento)";
+            case "RETE-4": return "(server non raggiungibile)";
+            default: return "(altro errore di rete)";
+        }
     }
 
     /** Codice breve dal messaggio di Android (es. INSTALL_FAILED_INSUFFICIENT_STORAGE -> INSUFFICIENT_STORAGE). */
@@ -923,7 +1073,7 @@ public final class StoreActivity extends Activity {
         tt.setPadding(dp(16), 0, 0, 0);
         tt.addView(nameRow(it, 21));
         String line = L.f(R.string.version, it.version);
-        if (it.size > 0) line += " · " + L.f(R.string.size_mb, String.format(Locale.ROOT, "%.1f", it.size / 1048576.0));
+        if (it.useSize > 0) line += " · " + L.f(R.string.size_mb, String.format(Locale.ROOT, "%.1f", it.useSize / 1048576.0));
         tt.addView(text(line, 14, t.sub, false));
         if (it.installedVersion != null && it.state != Item.INSTALLED) {
             tt.addView(text(L.f(R.string.installed_ver, it.installedVersion), 14, t.sub, false));
