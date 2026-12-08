@@ -120,6 +120,22 @@
       "dimensione": 182262,
       "sha256": "b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
       "note": "<!-- lang:it --> ### 🇮🇹 Italiano - **8 lingue:** arrivano polacco e turco. Se la lingua dell'auto non c'è, l'app usa l'italiano - **Nuove Impostazioni** a pagina intera, come nelle altre app MG4: sezioni a sinistra, voci a destra - **Grafica MG4:** colori e tema giorno/notte del launcher MG4 - **App dell'auto sempre protette:** launcher, clima, radio, telefono, 360, CarPlay e Android Auto non si chiudono e non si disinstallano mai - **Aggiornamenti:** in Wi-Fi da soli; con la connessione dati dell'auto prima chiede, mostrando quanto pesano - **Log:** invio automatico dei dati tecnici per capir",
+      "edizioni": [
+        {
+          "nome": "sistema",
+          "file": "apk/taskmanager/MG4-TaskManager-system.apk",
+          "dimensione": 182262,
+          "sha256": "b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
+          "certificato": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"
+        },
+        {
+          "nome": "normale",
+          "file": "apk/taskmanager/MG4-TaskManager.apk",
+          "dimensione": 182117,
+          "sha256": "a804711025c8ad3e36531b9459d97997b688c267f592b5ffd83856e9830ae451",
+          "certificato": "cc8234f82141be33f71db7898dc11349a97ccca1162392db3bc500a136876242"
+        }
+      ],
       "pacchetto": "it.mg4.taskmanager",
       "codice_versione": 10500,
       "nome": "MG4 Task Manager",
@@ -244,13 +260,13 @@
     },
     {
       "id": "store",
-      "versione": "0.4.0",
-      "file": "apk/store/MG4Store-0.4.0.apk",
-      "dimensione": 124628,
-      "sha256": "40e70530fd7fbd9a6004aede087b43c01f25e828d621c0969eb6bc1ce37789e6",
-      "note": "Etichetta ALPHA con conferma, domanda prima di scaricare con la connessione dati, impostazioni come nelle altre app MG4.",
+      "versione": "0.4.2",
+      "file": "apk/store/MG4Store-0.4.2.apk",
+      "dimensione": 132820,
+      "sha256": "83632ad4bd3bec738eea900cc3de2532260864e95ff41859b125621d7559d4a8",
+      "note": "Task Manager aggiornato con l'edizione giusta, Aggiorna tutto che si ferma e riparte se cade la rete, log più chiari, icona nuova.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 9,
+      "codice_versione": 11,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -260,8 +276,8 @@
       ],
       "repo": "ernestomicco2026-cell/Store",
       "icona": "icone/store.png",
-      "icona_da": "apk:40e70530fd7fbd9a6004aede087b43c01f25e828d621c0969eb6bc1ce37789e6",
-      "icona_sha": "b6a78fd71acf0cba"
+      "icona_da": "apk:83632ad4bd3bec738eea900cc3de2532260864e95ff41859b125621d7559d4a8",
+      "icona_sha": "fd2dcae8c798902e"
     }
   ]
 }
