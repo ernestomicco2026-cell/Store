@@ -21,20 +21,20 @@
     },
     {
       "id": "launcher-swi69",
-      "versione": "0.6.8",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.6.8.apk",
-      "dimensione": 1657479,
-      "sha256": "b62a5221874d10405ca23304f0e255d6f501e143279d541d1695372d419db6e0",
-      "note": "Correzioni: CarPlay e Android Auto interi nel riquadro, app aperte che restano davanti, cause dei riavvii nella scatola nera. Novità: scelta automatica del tasto 360, Android Auto nel riquadro al collegamento (spenta di serie).",
+      "versione": "0.6.9",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.6.9.apk",
+      "dimensione": 1690401,
+      "sha256": "c4faa0aa6e02c4bc73ea18f5c2d3dacdd35c40ab1b12fd33e591d6c2650c8ced",
+      "note": "Correzioni: CarPlay e Android Auto restano nel riquadro al collegamento, retromarcia sempre con una telecamera, menu rapido della barra che non si richiude per colpa del launcher. Novità: gesti accesi di serie, icona della ricarica wireless (spenta di serie).",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 55,
+      "codice_versione": 56,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:b62a5221874d10405ca23304f0e255d6f501e143279d541d1695372d419db6e0",
+      "icona_da": "apk:c4faa0aa6e02c4bc73ea18f5c2d3dacdd35c40ab1b12fd33e591d6c2650c8ced",
       "icona_sha": "5173c926da657ac4"
     },
     {
@@ -57,20 +57,20 @@
     },
     {
       "id": "launcher-swi133",
-      "versione": "0.5.7",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.5.7.apk",
-      "dimensione": 1657976,
-      "sha256": "b65c1681c00a011f029009cadcdccd98cf392f2e8079a90088803c4710b28d8b",
-      "note": "Correzioni: CarPlay e Android Auto interi nel riquadro mappe; il tocco sull'elenco fa partire la stazione toccata; le app aperte restano davanti; riavvii inattesi riconosciuti meglio; telecamera delle frecce più stabile. Novità: scelta dell'app del tasto 360; CarPlay/Android Auto nel riquadro al collegamento (spenta di serie).",
+      "versione": "0.5.8",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.5.8.apk",
+      "dimensione": 1690898,
+      "sha256": "8381f53879a4e885ddb4330fbb49a23b50456b085236653a54fbfed7b1cbd429",
+      "note": "Correzioni: Android Auto rimesso a posto nel riquadro mappe; in retromarcia, se dopo 3 s non c'è nessuna telecamera, si apre quella originale; gesti mai in retromarcia, in chiamata o sopra le app 360. Novità: gesti accesi per tutti (una volta, poi resta la tua scelta); icona della ricarica wireless e chiusura della tendina del clima, tutte e due spente di serie.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 55,
+      "codice_versione": 56,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:b65c1681c00a011f029009cadcdccd98cf392f2e8079a90088803c4710b28d8b",
+      "icona_da": "apk:8381f53879a4e885ddb4330fbb49a23b50456b085236653a54fbfed7b1cbd429",
       "icona_sha": "5173c926da657ac4"
     },
     {
@@ -257,6 +257,28 @@
       "icona": "icone/vista.png",
       "icona_da": "apk:362e59c5424ec0bdf4b2590622827e5339fcc1306123c46dfdd01614bc38dd1b",
       "icona_sha": "1c3527f222d9c4ba"
+    },
+    {
+      "id": "studio-systemui",
+      "versione": "0.1.0",
+      "file": "apk/studio-systemui/MG4StudioSystemUI-0.1.0.apk",
+      "dimensione": 61985,
+      "sha256": "39cd1d2e2dfe35485e55c0e6f0183df4d1e2ac0cc064b8f5ef7d74c67770728d",
+      "note": "Versione ALPHA. App di studio in sola lettura: guarda come lavora la SystemUI dell'auto (avvio verificato/AVB, interfaccia del pannello clima, tendina, ricarica wireless, barra) e scrive il resoconto nei log. Non manda nessun comando all'auto e non cambia niente nel sistema.",
+      "pacchetto": "com.mg4.studiosystemui",
+      "codice_versione": 1,
+      "nome": "MG4 Studio SystemUI",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "repo": "",
+      "alpha": true,
+      "icona": "icone/studio-systemui.png",
+      "icona_da": "apk:39cd1d2e2dfe35485e55c0e6f0183df4d1e2ac0cc064b8f5ef7d74c67770728d",
+      "icona_sha": "6f87668a7d00407b"
     },
     {
       "id": "store",
