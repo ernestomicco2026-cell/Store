@@ -39,20 +39,20 @@
     },
     {
       "id": "launcher-swi132",
-      "versione": "0.5.7",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.5.7.apk",
-      "dimensione": 1686223,
-      "sha256": "a0693eec6e89994f591d002dec1c752db98cc3f9784efbee3a0ac474eb9aa0ea",
-      "note": "Elenco delle stazioni e ricerca FM sistemati.",
+      "versione": "0.5.9",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.5.9.apk",
+      "dimensione": 1747817,
+      "sha256": "eed0818c62c5f2ed29050477b16bc6b3533f5816dcb1ce03387b0ba10af47067",
+      "note": "Gesti accesi per tutti, telecamera sempre in retromarcia, icona della ricarica wireless (spenta di serie), menu rapido della barra di sistema che non si richiude più, Android Auto rimesso a posto nel riquadro mappe.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 52,
+      "codice_versione": 54,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:a0693eec6e89994f591d002dec1c752db98cc3f9784efbee3a0ac474eb9aa0ea",
+      "icona_da": "apk:eed0818c62c5f2ed29050477b16bc6b3533f5816dcb1ce03387b0ba10af47067",
       "icona_sha": "5173c926da657ac4"
     },
     {
@@ -96,13 +96,13 @@
     },
     {
       "id": "voice",
-      "versione": "1.0.0-beta.17",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.17.apk",
-      "dimensione": 13738951,
-      "sha256": "1ebe9eca5bb6c31c82c6820a0ed26b05644d5f0849d431538525334ab4c9e631",
+      "versione": "1.0.0-beta.18",
+      "file": "apk/voice/MG4Voice-1.0.0-beta.18.apk",
+      "dimensione": 13755335,
+      "sha256": "6ed8e7aa0ed578526d1b4546242dc6575569e8734dda75495f44932a3dcba17d",
       "note": "",
       "pacchetto": "com.mg4.voice",
-      "codice_versione": 117,
+      "codice_versione": 118,
       "nome": "MG4 Voice",
       "per": [
         "SWI68"
@@ -110,7 +110,7 @@
       "repo": "ernestomicco2026-cell/Mg4-Voice",
       "beta": true,
       "icona": "icone/voice.png",
-      "icona_da": "apk:1ebe9eca5bb6c31c82c6820a0ed26b05644d5f0849d431538525334ab4c9e631",
+      "icona_da": "apk:6ed8e7aa0ed578526d1b4546242dc6575569e8734dda75495f44932a3dcba17d",
       "icona_sha": "b76a1fcddd321824"
     },
     {
