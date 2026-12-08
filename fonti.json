@@ -90,14 +90,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.7.2",
+      "versione": "0.7.3",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Il motore web aggiornato si installa anche da MG4 Games: Kart elettrico e gli altri giochi web funzionano su tutte le auto."
+      "note": "Correttiva: i giochi non si chiudono più male e si riaprono da soli dopo un crash del motore web, le icone mancanti arrivano da sole, i pad Bluetooth si collegano dopo l'accoppiamento premendo Home/PS."
     },
     {
       "id": "browser",
