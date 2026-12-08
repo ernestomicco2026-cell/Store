@@ -143,14 +143,14 @@
       "nome": "MG4 Vista",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.0.4",
+      "versione": "0.0.5",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Versione ALPHA. Grafica a tre schede come il launcher. Se un'altra app 360 spegne la telecamera originale MG4 Vista non la tocca e non segna errori; se l'app viene tolta e lascia l'originale spenta, MG4 Vista chiede se riaccenderla. Se qualcosa non va riparte sempre la telecamera originale."
+      "note": "Versione ALPHA. In retromarcia compare sempre una telecamera: MG4 Vista non spegne più nulla della 360 originale e si mette davanti a lei; se MG4 Vista è chiusa resta l'originale. Grafica a tre schede come il launcher."
     },
     {
       "id": "store",
