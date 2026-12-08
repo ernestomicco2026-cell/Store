@@ -5,18 +5,18 @@
       "id": "launcher-swi68",
       "versione": "1.3.9",
       "file": "apk/launcher-swi68/MG4Launcher-1.3.9.apk",
-      "dimensione": 1707282,
-      "sha256": "cb9adc52c4673b4699ecd54339026f1c7ece4b3ed4c4ce407116b526f71fe39d",
-      "note": "CarPlay nel riquadro mappe come Android Auto, senza fascia vuota in alto (opzione per mostrare solo la mappa). Icona della ricarica wireless automatica. Debug ADB in Impostazioni → Sistema (con MG4 ADB). Altra app del navigatore con le app CarPlay/Android Auto. Retromarcia: telecamera di riserva dopo 1,5 s.",
+      "dimensione": 1711378,
+      "sha256": "679fb1194cd5c2d6a05e8dfc273cc9711cb4110053bb571673c3218cc6609c67",
+      "note": "Android Auto e CarPlay nel riquadro mappe rifatti: il video riempie il riquadro dall'angolo in alto a sinistra, senza fascia vuota né zona nera; pulsante a tutto schermo in basso a destra; al collegamento non si riapre più a tutto schermo per sbaglio. Opzione per mostrare solo la mappa senza la barra di CarPlay. Icona della ricarica wireless automatica. Debug ADB in Impostazioni → Sistema (con MG4 ADB). Altra app del navigatore con le app CarPlay/Android Auto. Retromarcia: telecamera di riserva dopo 1,5 s.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 62,
+      "codice_versione": 63,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:cb9adc52c4673b4699ecd54339026f1c7ece4b3ed4c4ce407116b526f71fe39d",
+      "icona_da": "apk:679fb1194cd5c2d6a05e8dfc273cc9711cb4110053bb571673c3218cc6609c67",
       "icona_sha": "5173c926da657ac4"
     },
     {
