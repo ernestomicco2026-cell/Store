@@ -168,6 +168,21 @@
       "note": "Versione ALPHA. App di studio in sola lettura: guarda come lavora la SystemUI dell'auto (avvio verificato/AVB, interfaccia del pannello clima, tendina, ricarica wireless, barra) e scrive il resoconto nei log. Non manda nessun comando all'auto e non cambia niente nel sistema."
     },
     {
+      "id": "adb",
+      "alpha": true,
+      "nome": "MG4 ADB",
+      "repo": "",
+      "tipo": "locale",
+      "versione": "0.1.0",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "note": "Versione ALPHA. Accende e spegne il debug ADB dell'auto via USB e via Wi-Fi con un interruttore; il Wi-Fi si accende solo con la leva in P. Lo stato viene riletto dopo ogni comando e il computer va confermato sullo schermo. Si comanda anche dal launcher, in Impostazioni → Sistema → Debug ADB."
+    },
+    {
       "id": "store",
       "nome": "Store",
       "repo": "ernestomicco2026-cell/Store",
