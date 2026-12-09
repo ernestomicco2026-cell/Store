@@ -304,13 +304,13 @@
     },
     {
       "id": "store",
-      "versione": "0.4.2",
-      "file": "apk/store/MG4Store-0.4.2.apk",
-      "dimensione": 132820,
-      "sha256": "83632ad4bd3bec738eea900cc3de2532260864e95ff41859b125621d7559d4a8",
-      "note": "Task Manager aggiornato con l'edizione giusta, Aggiorna tutto che si ferma e riparte se cade la rete, log più chiari, icona nuova.",
+      "versione": "0.4.3",
+      "file": "apk/store/MG4Store-0.4.3.apk",
+      "dimensione": 136916,
+      "sha256": "e70205c5d4981f02878c626ba4757321e901c1d70b7c7cb213257349ace57ef7",
+      "note": "Avviso ALPHA più chiaro: riquadro giallo con il triangolo di pericolo, app ancora in sviluppo e da non usare durante la guida.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 11,
+      "codice_versione": 12,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -320,7 +320,7 @@
       ],
       "repo": "ernestomicco2026-cell/Store",
       "icona": "icone/store.png",
-      "icona_da": "apk:83632ad4bd3bec738eea900cc3de2532260864e95ff41859b125621d7559d4a8",
+      "icona_da": "apk:e70205c5d4981f02878c626ba4757321e901c1d70b7c7cb213257349ace57ef7",
       "icona_sha": "fd2dcae8c798902e"
     }
   ]
