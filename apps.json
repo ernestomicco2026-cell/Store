@@ -238,13 +238,13 @@
     },
     {
       "id": "vista",
-      "versione": "0.0.5",
-      "file": "apk/vista/MG4-Vista-0.0.5.apk",
-      "dimensione": 2705836,
-      "sha256": "362e59c5424ec0bdf4b2590622827e5339fcc1306123c46dfdd01614bc38dd1b",
-      "note": "Versione ALPHA. In retromarcia compare sempre una telecamera: MG4 Vista non spegne più nulla della 360 originale e si mette davanti a lei; se MG4 Vista è chiusa resta l'originale. Grafica a tre schede come il launcher.",
+      "versione": "0.0.6",
+      "file": "apk/vista/MG4-Vista-0.0.6.apk",
+      "dimensione": 2722220,
+      "sha256": "990de1082f6dd9b38750bae38925f6fb1c032cfde265b651e692e63768eff8da",
+      "note": "Versione ALPHA. Linee della traiettoria dal lato giusto rispetto al volante. Al primo avvio c'è un avviso di sicurezza da accettare: finché non lo accetti in retromarcia resta la telecamera originale. Striscia ALPHA fissa in alto. Grafica a tre schede come il launcher.",
       "pacchetto": "com.mg4.cam360",
-      "codice_versione": 19,
+      "codice_versione": 20,
       "nome": "MG4 Vista",
       "per": [
         "SWI68",
@@ -255,7 +255,7 @@
       "repo": "",
       "alpha": true,
       "icona": "icone/vista.png",
-      "icona_da": "apk:362e59c5424ec0bdf4b2590622827e5339fcc1306123c46dfdd01614bc38dd1b",
+      "icona_da": "apk:990de1082f6dd9b38750bae38925f6fb1c032cfde265b651e692e63768eff8da",
       "icona_sha": "1c3527f222d9c4ba"
     },
     {
