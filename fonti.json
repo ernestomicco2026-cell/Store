@@ -143,14 +143,14 @@
       "nome": "MG4 Vista",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.0.5",
+      "versione": "0.0.6",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Versione ALPHA. In retromarcia compare sempre una telecamera: MG4 Vista non spegne più nulla della 360 originale e si mette davanti a lei; se MG4 Vista è chiusa resta l'originale. Grafica a tre schede come il launcher."
+      "note": "Versione ALPHA. Linee della traiettoria dal lato giusto rispetto al volante. Al primo avvio c'è un avviso di sicurezza da accettare: finché non lo accetti in retromarcia resta la telecamera originale. Striscia ALPHA fissa in alto. Grafica a tre schede come il launcher."
     },
     {
       "id": "studio-systemui",
