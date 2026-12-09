@@ -171,16 +171,14 @@
       "id": "adb",
       "alpha": true,
       "nome": "MG4 ADB",
-      "repo": "",
-      "tipo": "locale",
-      "versione": "0.1.0",
+      "repo": "ernestomicco2026-cell/MG4-ADB",
+      "tipo": "json",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
-      ],
-      "note": "Versione ALPHA. Accende e spegne il debug ADB dell'auto via USB e via Wi-Fi con un interruttore; il Wi-Fi si accende solo con la leva in P. Lo stato viene riletto dopo ogni comando e il computer va confermato sullo schermo. Si comanda anche dal launcher, in Impostazioni → Sistema → Debug ADB."
+      ]
     },
     {
       "id": "store",
