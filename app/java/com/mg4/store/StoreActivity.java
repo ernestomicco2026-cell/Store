@@ -1551,9 +1551,10 @@ public final class StoreActivity extends Activity {
         TextView name = text(it.name + " " + it.version, 15, t.text, true);
         name.setPadding(0, dp(12), 0, 0);
         p.addView(name);
+        p.addView(alphaWarning());
         TextView sub = text(L.s(R.string.alpha_text), 15, t.sub, false);
         sub.setLineSpacing(0, 1.25f);
-        sub.setPadding(0, dp(8), 0, 0);
+        sub.setPadding(0, dp(12), 0, 0);
         p.addView(sub);
         p.addView(twoButtons(L.s(R.string.cancel), true, v -> closeOverlay(),
                 L.s(R.string.alpha_accept), t.chip, t.text, v -> {
@@ -1564,6 +1565,36 @@ public final class StoreActivity extends Activity {
                     go.run();
                 }));
         openOverlay(p, 0.5f, -1);
+    }
+
+    /**
+     * 0.4.3: riquadro con il triangolo giallo (Avviso) e la frase "app ancora in sviluppo, puo' essere pericolosa".
+     * Bordo e fondo nel giallo BETA della palette (fondo al 10%), testi nei colori del tema.
+     */
+    private View alphaWarning() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setPadding(dp(16), dp(14), dp(16), dp(14));
+        GradientDrawable bg = rounded((Theme.BETA & 0x00FFFFFF) | 0x1A000000, 14);
+        bg.setStroke(dp(2), Theme.BETA);
+        box.setBackground(bg);
+        View tri = new View(this);
+        tri.setBackground(new Avviso());
+        box.addView(tri, new LinearLayout.LayoutParams(dp(44), Math.round(dp(44) * Avviso.RAPPORTO)));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(16), 0, 0, 0);
+        col.addView(text(L.s(R.string.alpha_warn_title), 16, t.text, true));
+        TextView ws = text(L.s(R.string.alpha_warn_text), 14, t.sub, false);
+        ws.setLineSpacing(0, 1.25f);
+        ws.setPadding(0, dp(5), 0, 0);
+        col.addView(ws);
+        box.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(12);
+        box.setLayoutParams(lp);
+        return box;
     }
 
     /**

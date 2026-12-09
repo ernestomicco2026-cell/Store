@@ -70,6 +70,7 @@ final class Controlli {
         List<Esito> out = new ArrayList<>();
         out.add(webview(c, api));
         out.add(alpha(catalog));
+        out.add(avviso());
         out.add(rete(c));
         out.add(log(c));
         out.add(edizioni(catalog));
@@ -200,6 +201,22 @@ final class Controlli {
             return new Esito("webview", R.string.chk_webview, ok ? OK : FAIL, d);
         } catch (Throwable e) {
             return new Esito("webview", R.string.chk_webview, FAIL, "elenco non valido · " + e.getClass().getSimpleName());
+        }
+    }
+
+    /**
+     * 0.4.3 verifica.avviso: la finestra ALPHA ha il riquadro di pericolo (titolo e testo) e il triangolo giallo si
+     * disegna davvero (prova su una bitmap: giallo BETA, barretta e punto scuri).
+     */
+    private static Esito avviso() {
+        try {
+            boolean texts = !L.s(R.string.alpha_warn_title).isEmpty() && !L.s(R.string.alpha_warn_text).isEmpty();
+            String tri = Avviso.prova();
+            boolean ok = texts && tri == null;
+            return new Esito("verifica.avviso", R.string.chk_alpha_warn, ok ? OK : FAIL, "testi "
+                    + (texts ? "presenti" : "MANCANTI") + " · triangolo " + (tri == null ? "disegnato" : tri));
+        } catch (Throwable e) {
+            return new Esito("verifica.avviso", R.string.chk_alpha_warn, FAIL, "errore " + e.getClass().getSimpleName());
         }
     }
 

@@ -1,7 +1,7 @@
 {
-  "version": "0.4.2",
-  "apk": "releases/MG4Store-0.4.2.apk",
-  "size": 132820,
-  "sha256": "83632ad4bd3bec738eea900cc3de2532260864e95ff41859b125621d7559d4a8",
-  "notes": "Task Manager aggiornato con l'edizione giusta, Aggiorna tutto che si ferma e riparte se cade la rete, log più chiari, icona nuova."
+  "version": "0.4.3",
+  "apk": "releases/MG4Store-0.4.3.apk",
+  "size": 136916,
+  "sha256": "e70205c5d4981f02878c626ba4757321e901c1d70b7c7cb213257349ace57ef7",
+  "notes": "Avviso ALPHA più chiaro: riquadro giallo con il triangolo di pericolo, app ancora in sviluppo e da non usare durante la guida."
 }
