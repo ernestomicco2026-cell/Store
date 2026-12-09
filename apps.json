@@ -281,6 +281,28 @@
       "icona_sha": "6f87668a7d00407b"
     },
     {
+      "id": "adb",
+      "versione": "0.1.0",
+      "file": "apk/adb/MG4ADB-0.1.0.apk",
+      "dimensione": 160991,
+      "sha256": "9070f1d2fe9c4c8a6baaf331c98b64380cec82b7b37b757fba2553eea5d6418f",
+      "note": "Versione ALPHA. Accende e spegne il debug ADB dell'auto via USB e via Wi-Fi con un interruttore; il Wi-Fi si accende solo con la leva in P. Lo stato viene riletto dopo ogni comando e il computer va confermato sullo schermo. Si comanda anche dal launcher, in Impostazioni → Sistema → Debug ADB.",
+      "pacchetto": "com.mg4.adb",
+      "codice_versione": 1,
+      "nome": "MG4 ADB",
+      "per": [
+        "SWI68",
+        "SWI69",
+        "SWI132",
+        "SWI133"
+      ],
+      "repo": "",
+      "alpha": true,
+      "icona": "icone/adb.png",
+      "icona_da": "apk:9070f1d2fe9c4c8a6baaf331c98b64380cec82b7b37b757fba2553eea5d6418f",
+      "icona_sha": "b9d36040e45b28b6"
+    },
+    {
       "id": "store",
       "versione": "0.4.2",
       "file": "apk/store/MG4Store-0.4.2.apk",
