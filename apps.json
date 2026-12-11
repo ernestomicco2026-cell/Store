@@ -152,13 +152,13 @@
     },
     {
       "id": "games",
-      "versione": "0.7.3",
-      "file": "apk/games/MG4Games-0.7.3.apk",
-      "dimensione": 6331100,
-      "sha256": "23270bc970b4c8fbf3f49543cbaa11450f0202a5185dd1233a92f4fa8a32f8ba",
-      "note": "Correttiva: i giochi non si chiudono più male e si riaprono da soli dopo un crash del motore web, le icone mancanti arrivano da sole, i pad Bluetooth si collegano dopo l'accoppiamento premendo Home/PS.",
+      "versione": "0.7.4",
+      "file": "apk/games/MG4Games-0.7.4.apk",
+      "dimensione": 6365142,
+      "sha256": "e8afb87f9bdeaef4b1290f6374e62a6348098cbef297a39a08c1446e95509983",
+      "note": "Solo ad auto ferma: in marcia il gioco va in pausa (anche l'audio) e riprende da solo in P; riavvio dell'infotainment solo in P; ingranaggio e X come il launcher.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 37,
+      "codice_versione": 38,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -169,7 +169,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:23270bc970b4c8fbf3f49543cbaa11450f0202a5185dd1233a92f4fa8a32f8ba",
+      "icona_da": "apk:e8afb87f9bdeaef4b1290f6374e62a6348098cbef297a39a08c1446e95509983",
       "icona_sha": "a940ac70cc790003"
     },
     {
