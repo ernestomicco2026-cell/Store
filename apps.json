@@ -75,13 +75,13 @@
     },
     {
       "id": "clima",
-      "versione": "1.5.2",
-      "file": "apk/clima/MG4Clima-1.5.2.apk",
+      "versione": "1.5.3",
+      "file": "apk/clima/MG4Clima-1.5.3.apk",
       "dimensione": 580889,
-      "sha256": "c41cc082357d20aabfcc9ef6a5cd505244fce8edd07f95a0ff4cc41a29fd18c4",
-      "note": "SWI69/SWI132: tendina chiusa col comando giusto; temperatura e ventola uguali.",
+      "sha256": "22bd4f1044a17a66096736827291a4e69122deb5271ba9f962dea0f5108f2a5b",
+      "note": "Log giornaliero solo con l'orologio giusto (niente più 2019); aggiornamenti senza sha256 rifiutati.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 147,
+      "codice_versione": 148,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -91,7 +91,7 @@
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "icona": "icone/clima.png",
-      "icona_da": "apk:c41cc082357d20aabfcc9ef6a5cd505244fce8edd07f95a0ff4cc41a29fd18c4",
+      "icona_da": "apk:22bd4f1044a17a66096736827291a4e69122deb5271ba9f962dea0f5108f2a5b",
       "icona_sha": "1847de41956aabac"
     },
     {
@@ -238,13 +238,13 @@
     },
     {
       "id": "vista",
-      "versione": "0.0.7",
-      "file": "apk/vista/MG4-Vista-0.0.7.apk",
-      "dimensione": 2726316,
-      "sha256": "1165fb9f33e80e0e074864e94a56dbdec2188b174a8850d8b13d68a5e3bec3ed",
-      "note": "Versione ALPHA. Il motore della 360 non si blocca più senza motivo e si sblocca da solo; in retromarcia nel dubbio resta la 360 originale. Sentinella con lettura della batteria più affidabile, anche su SWI69 e SWI132. Avviso di sicurezza al primo avvio e striscia ALPHA in alto.",
+      "versione": "0.0.8",
+      "file": "apk/vista/MG4-Vista-0.0.8.apk",
+      "dimensione": 2734508,
+      "sha256": "9904fb340e69f7fa533ac259772fae93c2445c774f1d60731debfe41de2765a7",
+      "note": "Versione ALPHA. Se l'aggiornamento da solo non riesce, passa da MG4 Store; prima di togliere o chiudere MG4 Vista dallo Store la retromarcia torna alla 360 originale. Protezione del motore più precisa, avviso di sicurezza e striscia ALPHA.",
       "pacchetto": "com.mg4.cam360",
-      "codice_versione": 21,
+      "codice_versione": 22,
       "nome": "MG4 Vista",
       "per": [
         "SWI68",
@@ -255,7 +255,7 @@
       "repo": "",
       "alpha": true,
       "icona": "icone/vista.png",
-      "icona_da": "apk:1165fb9f33e80e0e074864e94a56dbdec2188b174a8850d8b13d68a5e3bec3ed",
+      "icona_da": "apk:9904fb340e69f7fa533ac259772fae93c2445c774f1d60731debfe41de2765a7",
       "icona_sha": "1c3527f222d9c4ba"
     },
     {
