@@ -143,14 +143,14 @@
       "nome": "MG4 Vista",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.0.7",
+      "versione": "0.0.8",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Versione ALPHA. Il motore della 360 non si blocca più senza motivo e si sblocca da solo; in retromarcia nel dubbio resta la 360 originale. Sentinella con lettura della batteria più affidabile, anche su SWI69 e SWI132. Avviso di sicurezza al primo avvio e striscia ALPHA in alto."
+      "note": "Versione ALPHA. Se l'aggiornamento da solo non riesce, passa da MG4 Store; prima di togliere o chiudere MG4 Vista dallo Store la retromarcia torna alla 360 originale. Protezione del motore più precisa, avviso di sicurezza e striscia ALPHA."
     },
     {
       "id": "studio-systemui",
