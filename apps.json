@@ -238,13 +238,13 @@
     },
     {
       "id": "vista",
-      "versione": "0.0.6",
-      "file": "apk/vista/MG4-Vista-0.0.6.apk",
-      "dimensione": 2722220,
-      "sha256": "990de1082f6dd9b38750bae38925f6fb1c032cfde265b651e692e63768eff8da",
-      "note": "Versione ALPHA. Linee della traiettoria dal lato giusto rispetto al volante. Al primo avvio c'è un avviso di sicurezza da accettare: finché non lo accetti in retromarcia resta la telecamera originale. Striscia ALPHA fissa in alto. Grafica a tre schede come il launcher.",
+      "versione": "0.0.7",
+      "file": "apk/vista/MG4-Vista-0.0.7.apk",
+      "dimensione": 2726316,
+      "sha256": "1165fb9f33e80e0e074864e94a56dbdec2188b174a8850d8b13d68a5e3bec3ed",
+      "note": "Versione ALPHA. Il motore della 360 non si blocca più senza motivo e si sblocca da solo; in retromarcia nel dubbio resta la 360 originale. Sentinella con lettura della batteria più affidabile, anche su SWI69 e SWI132. Avviso di sicurezza al primo avvio e striscia ALPHA in alto.",
       "pacchetto": "com.mg4.cam360",
-      "codice_versione": 20,
+      "codice_versione": 21,
       "nome": "MG4 Vista",
       "per": [
         "SWI68",
@@ -255,7 +255,7 @@
       "repo": "",
       "alpha": true,
       "icona": "icone/vista.png",
-      "icona_da": "apk:990de1082f6dd9b38750bae38925f6fb1c032cfde265b651e692e63768eff8da",
+      "icona_da": "apk:1165fb9f33e80e0e074864e94a56dbdec2188b174a8850d8b13d68a5e3bec3ed",
       "icona_sha": "1c3527f222d9c4ba"
     },
     {
