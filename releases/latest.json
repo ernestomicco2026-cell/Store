@@ -1,7 +1,7 @@
 {
-  "version": "0.4.3",
-  "apk": "releases/MG4Store-0.4.3.apk",
-  "size": 136916,
-  "sha256": "e70205c5d4981f02878c626ba4757321e901c1d70b7c7cb213257349ace57ef7",
-  "notes": "Avviso ALPHA più chiaro: riquadro giallo con il triangolo di pericolo, app ancora in sviluppo e da non usare durante la guida."
+  "version": "0.4.4",
+  "apk": "releases/MG4Store-0.4.4.apk",
+  "size": 141012,
+  "sha256": "a59fd243d87551aec6c160446f4a7aadd2c0e9e4ada9a9480bc15708267fbc5f",
+  "notes": "Controllo di dimensione e sha256 prima di ogni installazione (APP-3 se diversi); togliendo MG4 Vista la telecamera originale torna a funzionare in retromarcia."
 }
