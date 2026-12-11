@@ -90,14 +90,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.7.3",
+      "versione": "0.7.4",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Correttiva: i giochi non si chiudono più male e si riaprono da soli dopo un crash del motore web, le icone mancanti arrivano da sole, i pad Bluetooth si collegano dopo l'accoppiamento premendo Home/PS."
+      "note": "Solo ad auto ferma: in marcia il gioco va in pausa (anche l'audio) e riprende da solo in P; riavvio dell'infotainment solo in P; ingranaggio e X come il launcher."
     },
     {
       "id": "browser",
