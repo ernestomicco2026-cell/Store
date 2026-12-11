@@ -23,6 +23,36 @@ public final class Installer {
 
     private Installer() {}
 
+    /** 0.4.4: chiave delle preferenze con l'esito dell'ultimo controllo dell'APK (per verifica.installa). */
+    static final String PREF_LAST_CHECK = "apk_controllo_ultimo";
+
+    /** SHA-256 in esadecimale minuscolo. */
+    static String sha256Hex(byte[] data) throws java.security.NoSuchAlgorithmException {
+        byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest(data);
+        StringBuilder sb = new StringBuilder(64);
+        for (byte b : d) sb.append(Character.forDigit((b >> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
+        return sb.toString();
+    }
+
+    /**
+     * 0.4.4: l'APK scaricato e' proprio quello del catalogo? Dimensione e sha256 devono essere uguali a quelli
+     * dell'edizione scelta. Ritorna null se va bene, altrimenti il motivo (per il log). Senza sha256 o dimensione
+     * nel catalogo non si installa: la chiave platform e' pubblica, la firma da sola non basta.
+     */
+    static String checkApk(byte[] apk, long size, String sha) {
+        if (apk == null) return "file vuoto";
+        if (sha == null || sha.length() != 64) return "sha256 mancante nel catalogo";
+        if (size <= 0) return "dimensione mancante nel catalogo";
+        if (apk.length != size) return "dimensione " + apk.length + " invece di " + size;
+        try {
+            String got = sha256Hex(apk);
+            if (!got.equalsIgnoreCase(sha)) return "sha256 " + got.substring(0, 12) + "… invece di " + sha.substring(0, 12) + "…";
+        } catch (Throwable e) {
+            return "sha256 non calcolabile (" + e.getClass().getSimpleName() + ")";
+        }
+        return null;
+    }
+
     /** Disinstalla un'app senza conferma di sistema (firma platform); il risultato arriva in cb. */
     public static void uninstall(final Context ctx, String pkg, final Result cb) {
         final Context app = ctx.getApplicationContext();

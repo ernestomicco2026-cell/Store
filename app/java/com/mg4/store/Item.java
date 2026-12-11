@@ -36,6 +36,10 @@ public final class Item {
     /** File e peso da scaricare per questa auto: l'edizione con la stessa firma di quella installata, o la principale. */
     public String useFile;
     public long useSize;
+    /** 0.4.4: sha256 del catalogo per il file da scaricare (principale o edizione scelta): si controlla prima di installare. */
+    public String useSha = "";
+    /** 0.4.4: sha256 dell'APK principale, dal catalogo. */
+    public final String sha256;
     /** Edizione installata riconosciuta: "" (app non installata o senza edizioni), nome dell'edizione, "sconosciuta". */
     public String installedEdition = "";
     /** Edizione che si installerebbe ora ("" se nessuna: firma installata diversa da tutte le edizioni). */
@@ -67,6 +71,7 @@ public final class Item {
         notes = o.optString("note");
         pkg = o.optString("pacchetto");
         size = o.optLong("dimensione");
+        sha256 = o.optString("sha256").toLowerCase(java.util.Locale.ROOT);
         code = o.optLong("codice_versione", -1);
         iconRes = icon(id);
         icon = o.optString("icona");
@@ -80,6 +85,7 @@ public final class Item {
         }
         useFile = file;
         useSize = size;
+        useSha = sha256;
     }
 
     /** true se l'app ha piu' edizioni e i loro certificati sono nel catalogo (altrimenti si fa come prima). */
@@ -156,6 +162,7 @@ public final class Item {
     private void chooseEdition(PackageManager pm, PackageInfo pi) {
         useFile = file;
         useSize = size;
+        useSha = sha256;
         installedEdition = "";
         chosenEdition = edizioni.isEmpty() ? "" : edizioni.get(0).name;
         if (!hasEditions() || pi == null) return;
@@ -167,6 +174,7 @@ public final class Item {
                 chosenEdition = e.name;
                 useFile = e.file;
                 useSize = e.size;
+                useSha = e.sha256.toLowerCase(java.util.Locale.ROOT);
                 return;
             }
         }

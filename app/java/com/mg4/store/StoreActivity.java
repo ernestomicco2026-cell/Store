@@ -587,6 +587,17 @@ public final class StoreActivity extends Activity {
                 main.post(() -> end(op, it, inQueue, false, "APP-2", then));
                 return;
             }
+            // 0.4.4: prima di installare, l'APK deve essere identico a quello del catalogo (dimensione e sha256)
+            final String bad = Installer.checkApk(apk, it.useSize, it.useSha);
+            prefs.edit().putString(Installer.PREF_LAST_CHECK, (bad == null ? "sì · " : "rifiutato APP-3 · ")
+                    + it.id + " " + it.version).apply();
+            if (bad != null) {
+                Diag.line("store.controllo_apk", it.id + " " + it.version + " · NON uguale al catalogo · " + bad);
+                main.post(() -> end(op, it, inQueue, false, "APP-3", then));
+                return;
+            }
+            Diag.line("store.controllo_apk", it.id + " " + it.version + " · uguale al catalogo (" + apk.length
+                    + " byte, sha256 " + it.useSha.substring(0, 12) + "…)");
             main.post(() -> setBusy(it, L.s(R.string.installing)));
             try {
                 Installer.install(this, it.pkg, apk, (ok, confirm, msg) -> main.post(() -> {
@@ -620,10 +631,12 @@ public final class StoreActivity extends Activity {
             Diag.line("store.installa", it.id + " " + it.version + " · interrotta · " + code + " " + netWhy(code)
                     + " · resta in coda");
         } else {
+            boolean app3 = "APP-3".equals(code);
             Diag.line("store.installa", it.id + " " + it.version + " · " + (ok ? "riuscita" : "NON riuscita · " + code
-                    + (netFail(code) ? " " + netWhy(code) : "") + (sig ? " (firma diversa da quella installata)" : "")));
+                    + (netFail(code) ? " " + netWhy(code) : "") + (sig ? " (firma diversa da quella installata)" : "")
+                    + (app3 ? " sha256/dimensione diversi" : "")));
             if (!ok) LogSend.auto(this, LogSend.INSTALL);
-            if (!ok) toast(L.s(sig ? R.string.edition_unknown : R.string.failed)
+            if (!ok) toast(app3 ? L.s(R.string.apk_mismatch) : L.s(sig ? R.string.edition_unknown : R.string.failed)
                     + (sig || code == null || code.isEmpty() ? "" : " · " + code));
         }
         refreshViews();
@@ -1013,14 +1026,27 @@ public final class StoreActivity extends Activity {
         refreshViews();
         final Op op = new Op();
         final Runnable unlock = () -> installing = false;
-        Installer.uninstall(this, it.pkg, (ok, confirm, msg) -> main.post(() -> {
-            if (confirm) {
-                toast(L.s(R.string.confirm_needed));
-                return;   // il risultato vero arriva dopo la conferma
-            }
-            endUninstall(op, it, ok, installCode(msg), unlock);
-        }));
-        main.postDelayed(() -> endUninstall(op, it, false, "TEMPO", unlock), 90_000);
+        final Runnable remove = () -> {
+            Installer.uninstall(this, it.pkg, (ok, confirm, msg) -> main.post(() -> {
+                if (confirm) {
+                    toast(L.s(R.string.confirm_needed));
+                    return;   // il risultato vero arriva dopo la conferma
+                }
+                endUninstall(op, it, ok, installCode(msg), unlock);
+            }));
+            main.postDelayed(() -> endUninstall(op, it, false, "TEMPO", unlock), 90_000);
+        };
+        if (!Vista.isVista(it)) {
+            remove.run();
+            return;
+        }
+        // 0.4.4: MG4 Vista tiene spento il ricevitore della retromarcia dell'originale: prima si rimette a posto
+        Vista.leaveHold(this, esito -> {
+            Diag.line("store.disinstalla", "cam360 · " + esito);
+            prefs.edit().putString(Vista.PREF_LAST, esito + " · Vista " + it.installedVersion).apply();
+            if (esito.startsWith("errore")) LogSend.auto(this, LogSend.INSTALL);
+            remove.run();
+        });
     }
 
     private void endUninstall(Op op, Item it, boolean ok, String code, Runnable then) {

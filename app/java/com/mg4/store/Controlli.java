@@ -75,6 +75,8 @@ final class Controlli {
         out.add(log(c));
         out.add(edizioni(catalog));
         out.add(coda(c));
+        out.add(installa(c));
+        out.add(presa(c));
         return out;
     }
 
@@ -103,6 +105,53 @@ final class Controlli {
     }
 
     /** 0.4.2 verifica.coda: esito dell'ultimo "Aggiorna tutto" (completata / in pausa / fallita per la rete). */
+    /**
+     * 0.4.4 verifica.installa: prima di installare lo Store confronta dimensione e sha256 dell'APK con il catalogo.
+     * Prova interna (un APK finto giusto deve passare, uno con un byte cambiato o una dimensione diversa no) piu'
+     * l'esito dell'ultima installazione vera: «sha256 controllato all'ultima installazione: sì/no».
+     */
+    private static Esito installa(Context c) {
+        try {
+            byte[] prova = "MG4 Store 0.4.4 prova APK".getBytes("UTF-8");
+            String sha = Installer.sha256Hex(prova);
+            boolean giusto = Installer.checkApk(prova, prova.length, sha) == null;
+            byte[] cambiato = prova.clone();
+            cambiato[0] ^= 1;
+            boolean rifiutaSha = Installer.checkApk(cambiato, cambiato.length, sha) != null;
+            boolean rifiutaPeso = Installer.checkApk(prova, prova.length + 1, sha) != null;
+            boolean rifiutaVuoto = Installer.checkApk(prova, prova.length, "") != null;
+            boolean interna = giusto && rifiutaSha && rifiutaPeso && rifiutaVuoto;
+            String last = c.getSharedPreferences("store", Context.MODE_PRIVATE).getString(Installer.PREF_LAST_CHECK, "");
+            String detail = "prova interna " + (interna ? "ok" : "SBAGLIATA") + " · sha256 controllato all'ultima installazione: "
+                    + (last.isEmpty() ? "nessuna installazione ancora con questa versione" : last.startsWith("sì") ? last : "sì · " + last);
+            if (!interna) return new Esito("verifica.installa", R.string.chk_install, FAIL, detail);
+            return new Esito("verifica.installa", R.string.chk_install, last.isEmpty() ? NA : OK, detail);
+        } catch (Throwable e) {
+            return new Esito("verifica.installa", R.string.chk_install, FAIL, "errore " + e.getClass().getSimpleName());
+        }
+    }
+
+    /**
+     * 0.4.4 verifica.presa: per togliere MG4 Vista senza lasciare spenta la retromarcia dell'originale servono il
+     * permesso di cambiare lo stato dei componenti e il ricevitore dell'originale. Solo letture, piu' l'esito
+     * dell'ultima disinstallazione di MG4 Vista.
+     */
+    private static Esito presa(Context c) {
+        try {
+            String last = c.getSharedPreferences("store", Context.MODE_PRIVATE).getString(Vista.PREF_LAST, "");
+            String rec = Vista.receiverState(c);
+            if (rec == null) return new Esito("verifica.presa", R.string.chk_cam_hold, NA,
+                    "telecamera originale non presente su questa auto");
+            boolean perm = c.checkSelfPermission("android.permission.CHANGE_COMPONENT_ENABLED_STATE")
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            String detail = "permesso " + (perm ? "sì" : "NO") + " · ricevitore retromarcia dell'originale: " + rec
+                    + " · ultima disinstallazione di MG4 Vista: " + (last.isEmpty() ? "nessuna" : last);
+            return new Esito("verifica.presa", R.string.chk_cam_hold, perm ? OK : FAIL, detail);
+        } catch (Throwable e) {
+            return new Esito("verifica.presa", R.string.chk_cam_hold, FAIL, "errore " + e.getClass().getSimpleName());
+        }
+    }
+
     private static Esito coda(Context c) {
         String last = c.getSharedPreferences("store", Context.MODE_PRIVATE).getString("coda_ultima", "");
         if (last.isEmpty()) return new Esito("verifica.coda", R.string.chk_queue, NA, "nessun Aggiorna tutto ancora");

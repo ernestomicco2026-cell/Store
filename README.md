@@ -211,6 +211,13 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
+#### 0.4.4
+- **Controllo dell'APK prima di installare**: lo store confronta dimensione e sha256 di ogni app scaricata (Store
+  compreso) con quelli del catalogo. Se non sono uguali non la installa e mostra il codice **APP-3**.
+- **MG4 Vista tolta dallo store**: prima di disinstallarla lo store fa rimettere a posto la telecamera originale,
+  così in retromarcia si apre di nuovo anche senza il launcher.
+- Compilazione più semplice: gli strumenti mancanti si scaricano da soli, con controllo.
+
 #### 0.4.3
 - **Avviso ALPHA più chiaro**: prima di installare un'app ALPHA compare un riquadro giallo con il triangolo di
   pericolo. Dice che l'app è ancora in sviluppo, che può essere pericolosa da usare e che non va usata durante la guida.
@@ -434,6 +441,13 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.4.4
+- **APK check before installing**: the store compares size and sha256 of every downloaded app (Store included)
+  with the catalogue. If they don't match it doesn't install it and shows code **APP-3**.
+- **MG4 Vista removed from the store**: before uninstalling it, the store restores the original camera, so it opens
+  again in reverse even without the launcher.
+- Simpler build: missing tools are downloaded automatically, with checks.
 
 #### 0.4.3
 - **Clearer ALPHA warning**: before installing an ALPHA app, a yellow box with the danger triangle appears. It says the

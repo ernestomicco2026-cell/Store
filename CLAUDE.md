@@ -1,0 +1,76 @@
+# MG4 Store — regole del progetto
+
+App store per l'infotainment MG4 (`com.mg4.store`, SWI68, SWI69, SWI132, SWI133). Le app passano dal Worker
+Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna store» partendo da `fonti.json`.
+
+## Come rispondere
+- Rispondere sempre in italiano, in modo leggibile, con spiegazioni semplici.
+- Se manca qualcosa (un file, un APK, una chiave, uno strumento, un contratto con un'altra app), fermarsi e chiedere
+  a Ernesto. Non inventare.
+- Quando un lavoro ha una «parte 2», prima fare le domande e costruire solo dopo le risposte.
+
+## Git e GitHub
+- Niente va su GitHub (codice, APK, README, `releases/latest.json`, `fonti.json`) senza l'ok esplicito di Ernesto.
+  Prima si consegna l'APK da provare, poi, solo dopo l'ok, si fa commit e push.
+- Messaggio di commit sempre generico: `Aggiornamento`.
+  Autore: `ernestomicco2026-cell <ernesto.micco@gmail.com>`.
+  I dettagli delle modifiche vanno solo nel changelog del README.
+- Non toccare gli APK vecchi in `releases/` né le Release di GitHub: restano tutti.
+  La Release la crea da sola l'azione «Release automatica» (`.github/workflows/release-automatica.yml`) quando si
+  pubblica `releases/latest.json`: non crearla a mano.
+- I file del repository si cancellano solo se Ernesto lo chiede.
+- Altre chat aggiornano il catalogo in parallelo: prima di lavorare `git pull --ff-only`.
+- Dopo ogni pubblicazione (di un'app o dello Store) lanciare a mano «Aggiorna store», una volta sola.
+
+## File segreti ed esclusi da git
+- Esclusi da git (vedi `.gitignore`): `tools/app-key.txt`, `tools/log-token.txt`, `tools/log-relay.txt`,
+  `tools/android.jar`, `tools/d8.jar`, `tools/apksig.jar`, `build/`, `app/res/values*/strings.xml` (generati).
+- Mai committarli, mai stamparli, mai scriverli in file del repository, nei messaggi o negli zip.
+- La chiave dei log si usa solo verso il ponte Cloudflare, mai verso api.github.com.
+- `keys/platform.p12` è nel repository: è la chiave platform comune delle app MG4 (pubblica, di test). Per questo
+  lo Store controlla dimensione e sha256 di ogni APK prima di installarlo: la firma da sola non basta.
+
+## Testi, grafica, log
+- Testi in 8 lingue in `tools/i18n.py` (it, en, es, de, pt, fr, tr, pl), niente testi scritti nel codice.
+- Palette MG4 fissa (ALPHA FF7A3D, DANGER E5484D, BETA F5B335): nessun colore nuovo senza chiedere. Schermo 1920×720.
+- Log solo tramite il ponte Cloudflare (cartelle `STORE-<modello>/<id>/<data>/` del repository `mg4-launcher-logs`),
+  nessun dato personale, date con `Locale.US`; le prove non vanno nelle cartelle vere senza ok.
+- Ogni novità o correzione ha la sua verifica nel Controllo funzioni (`Controlli.java`, riga `verifica.<nome>` nei
+  log) e il copione di MG4 Collaudo (`collaudo/<versione>.json`, nella cartella Occorrente).
+
+## README
+- Changelog in italiano e in inglese (sezioni «Versioni» e «Changelog»).
+- Solo numeri di versione, niente date.
+
+## A ogni nuova versione dello Store
+- Alzare `VERSION_CODE` e `VERSION_NAME` in `version.properties`.
+- Aggiornare il changelog del README (IT + EN) e i link di scaricamento in cima e nelle istruzioni.
+- Dopo l'ok di Ernesto: copiare l'APK in `releases/MG4Store-<versione>.apk` e aggiornare `releases/latest.json`
+  (versione, percorso, dimensione, sha256, note). L'azione «Aggiorna store» copia l'APK in `apk/store/` e scrive la
+  voce `store` di `apps.json` con dimensione e sha256: non scriverli a mano.
+- Il launcher include lo Store (`tools/MG4Store.apk` nei repository del launcher): avvisare Ernesto che va rimesso
+  nei launcher.
+- Aggiornare la cartella `ProgettiMG4/Store/Occorrente` (HANDOFF, consegne, sorgenti senza chiavi, prompt, collaudo).
+- Alla fine: controllo del codice (`javac -Xlint:all`, rilettura delle modifiche) con la tabella degli errori.
+
+## Come compilare
+```bash
+./build.sh
+```
+- Serve Java (JDK 17 o più recente), `python3`, `zip`, `unzip`, `curl`.
+- La versione viene letta da `version.properties`.
+- Se mancano `tools/android.jar` o `tools/d8.jar`, `build.sh` li scarica da dl.google.com (piattaforma Android
+  API 28 `platform-28_r06` e R8/D8 8.5.35 da Google Maven) e controlla l'hash SHA-256. Se d8.jar non contiene la
+  libreria di firma, scarica anche `tools/apksig.jar` (apksig 8.5.2) e la usa con `SIGN_CP`. Se lo scaricamento non
+  riesce, si ferma e dice quale file allegare.
+- Senza `tools/app-key.txt` compila lo stesso con la chiave vuota e avvisa: quell'APK non parla con il Worker store
+  e non manda i log (solo per provare la grafica, mai da pubblicare).
+- Senza `tools/log-token.txt` / `tools/log-relay.txt` (o `MG4_LOG_TOKEN` / `MG4_LOG_RELAY`) compila lo stesso ma
+  l'APK non invia i log.
+- Passaggi: i18n → aapt2 → javac (bytecode 8) → D8 → firma v1+v2 con `keys/platform.p12`.
+- L'APK esce in `build/MG4Store-<VERSION_NAME>.apk` (la cartella `build/` è esclusa da git).
+
+## Regole del catalogo
+- Solo l'ultima versione di ogni app. Niente APK di altri autori senza consenso. Radio Fix fuori.
+- La build da banco con il riconoscimento dell'auto sbloccato non si pubblica mai.
+- Etichette: `beta` (giallo), `alpha` (arancio, conferma prima di installare).
