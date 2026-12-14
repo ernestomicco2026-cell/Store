@@ -3,20 +3,20 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.4.2",
-      "file": "apk/launcher-swi68/MG4Launcher-1.4.2.apk",
-      "dimensione": 1821970,
-      "sha256": "ed699b97c6bb8739e695b9e7857f2205c033b9ae00467eed6b82d0dc170f6fdd",
-      "note": "Retromarcia: la telecamera è gestita solo dall'auto o dall'app esterna scelta. Telecamera: scelta unica, controllo e riparazione a veicolo fermo (Impostazioni › Auto). CarPlay e Android Auto: riquadro mappe senza bande vuote. Temi stagionali: San Valentino, Carnevale, Pasqua, Halloween, Capodanno, festa nazionale. Correzioni: stabilità delle impostazioni e affidabilità migliorate.",
+      "versione": "1.4.3",
+      "file": "apk/launcher-swi68/MG4Launcher-1.4.3.apk",
+      "dimensione": 1838354,
+      "sha256": "cf36a8aa0214402cccb6260469600a9bd1f98390616ce95136f154b3ef5dbf6b",
+      "note": "Android Auto e CarPlay: con il telefono collegato il riquadro di destra mostra la musica. Assistenza alla guida: ACC e TJA selezionabili anche in marcia. Musica: avanzamento del brano corretto con Android Auto. Telecamera: migliore convivenza con le app 360 installate. Tema giorno/notte: cambio più rapido e più affidabile in galleria. Correzioni: stabilità migliorata.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 66,
+      "codice_versione": 67,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:ed699b97c6bb8739e695b9e7857f2205c033b9ae00467eed6b82d0dc170f6fdd",
+      "icona_da": "apk:cf36a8aa0214402cccb6260469600a9bd1f98390616ce95136f154b3ef5dbf6b",
       "icona_sha": "5173c926da657ac4"
     },
     {
@@ -96,13 +96,13 @@
     },
     {
       "id": "voice",
-      "versione": "1.0.0-beta.19",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.19.apk",
-      "dimensione": 13763527,
-      "sha256": "dbcf9eaca4b2dcfb9388ca28bcf7d1dcd50218a51d935ba119d5b1daa025f208",
+      "versione": "1.0.0-beta.20",
+      "file": "apk/voice/MG4Voice-1.0.0-beta.20.apk",
+      "dimensione": 13767623,
+      "sha256": "c8138cb09c1d52094d8a7287f8c2b308ebdc285cd5d3a052d9c757934ad24cd4",
       "note": "",
       "pacchetto": "com.mg4.voice",
-      "codice_versione": 119,
+      "codice_versione": 120,
       "nome": "MG4 Voice",
       "per": [
         "SWI68"
@@ -110,7 +110,7 @@
       "repo": "ernestomicco2026-cell/Mg4-Voice",
       "beta": true,
       "icona": "icone/voice.png",
-      "icona_da": "apk:dbcf9eaca4b2dcfb9388ca28bcf7d1dcd50218a51d935ba119d5b1daa025f208",
+      "icona_da": "apk:c8138cb09c1d52094d8a7287f8c2b308ebdc285cd5d3a052d9c757934ad24cd4",
       "icona_sha": "b76a1fcddd321824"
     },
     {
