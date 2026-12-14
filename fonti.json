@@ -90,14 +90,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.7.4",
+      "versione": "0.7.5",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Solo ad auto ferma: in marcia il gioco va in pausa (anche l'audio) e riprende da solo in P; riavvio dell'infotainment solo in P; ingranaggio e X come il launcher."
+      "note": "Log: invio automatico solo in presenza di novità, al massimo uno al giorno. Pad Bluetooth: motivo dell'accoppiamento non riuscito e istruzioni per riprovare."
     },
     {
       "id": "browser",
