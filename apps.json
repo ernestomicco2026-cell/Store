@@ -96,13 +96,13 @@
     },
     {
       "id": "voice",
-      "versione": "1.0.0-beta.18",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.18.apk",
-      "dimensione": 13755335,
-      "sha256": "6ed8e7aa0ed578526d1b4546242dc6575569e8734dda75495f44932a3dcba17d",
+      "versione": "1.0.0-beta.19",
+      "file": "apk/voice/MG4Voice-1.0.0-beta.19.apk",
+      "dimensione": 13763527,
+      "sha256": "dbcf9eaca4b2dcfb9388ca28bcf7d1dcd50218a51d935ba119d5b1daa025f208",
       "note": "",
       "pacchetto": "com.mg4.voice",
-      "codice_versione": 118,
+      "codice_versione": 119,
       "nome": "MG4 Voice",
       "per": [
         "SWI68"
@@ -110,7 +110,7 @@
       "repo": "ernestomicco2026-cell/Mg4-Voice",
       "beta": true,
       "icona": "icone/voice.png",
-      "icona_da": "apk:6ed8e7aa0ed578526d1b4546242dc6575569e8734dda75495f44932a3dcba17d",
+      "icona_da": "apk:dbcf9eaca4b2dcfb9388ca28bcf7d1dcd50218a51d935ba119d5b1daa025f208",
       "icona_sha": "b76a1fcddd321824"
     },
     {
@@ -152,13 +152,13 @@
     },
     {
       "id": "games",
-      "versione": "0.7.4",
-      "file": "apk/games/MG4Games-0.7.4.apk",
-      "dimensione": 6365142,
-      "sha256": "e8afb87f9bdeaef4b1290f6374e62a6348098cbef297a39a08c1446e95509983",
-      "note": "Solo ad auto ferma: in marcia il gioco va in pausa (anche l'audio) e riprende da solo in P; riavvio dell'infotainment solo in P; ingranaggio e X come il launcher.",
+      "versione": "0.7.5",
+      "file": "apk/games/MG4Games-0.7.5.apk",
+      "dimensione": 6382432,
+      "sha256": "b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
+      "note": "Log: invio automatico solo in presenza di novità, al massimo uno al giorno. Pad Bluetooth: motivo dell'accoppiamento non riuscito e istruzioni per riprovare.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 38,
+      "codice_versione": 39,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -169,7 +169,7 @@
       "repo": "",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:e8afb87f9bdeaef4b1290f6374e62a6348098cbef297a39a08c1446e95509983",
+      "icona_da": "apk:b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
       "icona_sha": "a940ac70cc790003"
     },
     {
