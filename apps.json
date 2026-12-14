@@ -75,13 +75,13 @@
     },
     {
       "id": "clima",
-      "versione": "1.5.3",
-      "file": "apk/clima/MG4Clima-1.5.3.apk",
+      "versione": "1.5.4",
+      "file": "apk/clima/MG4Clima-1.5.4.apk",
       "dimensione": 580889,
-      "sha256": "22bd4f1044a17a66096736827291a4e69122deb5271ba9f962dea0f5108f2a5b",
-      "note": "Log giornaliero solo con l'orologio giusto (niente più 2019); aggiornamenti senza sha256 rifiutati.",
+      "sha256": "025347a67fc6a2b6a919dc2ad40e709b3056dc490f2fae82bc0e36126fced235",
+      "note": "Sbrinamento rapido: con il clima spento si accendono anche parabrezza e lunotto. Niente più falsi errori sul log giornaliero.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 148,
+      "codice_versione": 149,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -91,7 +91,7 @@
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "icona": "icone/clima.png",
-      "icona_da": "apk:22bd4f1044a17a66096736827291a4e69122deb5271ba9f962dea0f5108f2a5b",
+      "icona_da": "apk:025347a67fc6a2b6a919dc2ad40e709b3056dc490f2fae82bc0e36126fced235",
       "icona_sha": "1847de41956aabac"
     },
     {
@@ -195,13 +195,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.2.0",
-      "file": "apk/energy/MG4Energia-0.2.0.apk",
+      "versione": "0.2.1",
+      "file": "apk/energy/MG4Energia-0.2.1.apk",
       "dimensione": 284087,
-      "sha256": "d1e15c815b975fd8db02a8edba61c39b4db4c767ef6f4ed3cadbe8c61d827c61",
-      "note": "In Wi-Fi aggiornamenti e animazioni si scaricano da soli; con la connessione dati l'app chiede prima. Disinstalla rosso, che prima rimette tutto com'era.",
+      "sha256": "ad38a368d4e997e39f787ee6f1e9498173262b680a3e161575352de7aeef26cd",
+      "note": "Il Wi-Fi viene riconosciuto anche sulle auto dove risultava sempre come connessione dati.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 11,
+      "codice_versione": 12,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -211,7 +211,7 @@
       ],
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "icona": "icone/energy.png",
-      "icona_da": "apk:d1e15c815b975fd8db02a8edba61c39b4db4c767ef6f4ed3cadbe8c61d827c61",
+      "icona_da": "apk:ad38a368d4e997e39f787ee6f1e9498173262b680a3e161575352de7aeef26cd",
       "icona_sha": "e843dfe57e7da2b7"
     },
     {
@@ -282,13 +282,13 @@
     },
     {
       "id": "adb",
-      "versione": "0.1.0",
-      "file": "apk/adb/MG4ADB-0.1.0.apk",
+      "versione": "0.1.1",
+      "file": "apk/adb/MG4ADB-0.1.1.apk",
       "dimensione": 160991,
-      "sha256": "9070f1d2fe9c4c8a6baaf331c98b64380cec82b7b37b757fba2553eea5d6418f",
-      "note": "Versione ALPHA. Accende e spegne il debug ADB dell'auto via USB e via Wi-Fi con un interruttore; il Wi-Fi si accende solo con la leva in P. Lo stato viene riletto dopo ogni comando e il computer va confermato sullo schermo. Si comanda anche dal launcher, in Impostazioni → Sistema → Debug ADB.",
+      "sha256": "5d70026241d92bf6f332e9bb34ace076a526f8aecd939a71acb214221bbc9730",
+      "note": "Controllo funzioni: la verifica del collegamento con il launcher ora dà l'esito corretto. Registro: le richieste rifiutate indicano quale app le ha inviate.",
       "pacchetto": "com.mg4.adb",
-      "codice_versione": 1,
+      "codice_versione": 2,
       "nome": "MG4 ADB",
       "per": [
         "SWI68",
@@ -299,7 +299,7 @@
       "repo": "ernestomicco2026-cell/MG4-ADB",
       "alpha": true,
       "icona": "icone/adb.png",
-      "icona_da": "apk:9070f1d2fe9c4c8a6baaf331c98b64380cec82b7b37b757fba2553eea5d6418f",
+      "icona_da": "apk:5d70026241d92bf6f332e9bb34ace076a526f8aecd939a71acb214221bbc9730",
       "icona_sha": "b9d36040e45b28b6"
     },
     {
