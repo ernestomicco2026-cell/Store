@@ -7,3 +7,5 @@ app/res/values*/strings.xml
 tools/log-token.txt
 tools/log-relay.txt
 tools/apksig.jar
+# chiave di firma: sta solo nell'Occorrente, mai nel repository
+keys/platform.p12

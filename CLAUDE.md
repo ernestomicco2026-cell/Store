@@ -27,8 +27,10 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
   `tools/android.jar`, `tools/d8.jar`, `tools/apksig.jar`, `build/`, `app/res/values*/strings.xml` (generati).
 - Mai committarli, mai stamparli, mai scriverli in file del repository, nei messaggi o negli zip.
 - La chiave dei log si usa solo verso il ponte Cloudflare, mai verso api.github.com.
-- `keys/platform.p12` è nel repository: è la chiave platform comune delle app MG4 (pubblica, di test). Per questo
-  lo Store controlla dimensione e sha256 di ogni APK prima di installarlo: la firma da sola non basta.
+- `keys/platform.p12` **NON sta nel repository** (decisione di Ernesto del 16/12, vale per tutti i progetti MG4): sta solo
+  nell'Occorrente. Per compilare si copia da `ProgettiMG4/Launcher/SWI68/Occorrente/segreti/platform.p12` in `keys/`
+  (esclusa da git). Mai committarla, mai generarne una nuova: con una firma diversa l'app non si aggiorna più.
+- La chiave platform è di test e pubblica: per questo lo Store controlla dimensione e sha256 di ogni APK prima di installarlo: la firma da sola non basta.
 
 ## Testi, grafica, log
 - Testi in 8 lingue in `tools/i18n.py` (it, en, es, de, pt, fr, tr, pl), niente testi scritti nel codice.
