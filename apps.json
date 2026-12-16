@@ -3,74 +3,74 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.4.4",
-      "file": "apk/launcher-swi68/MG4Launcher-1.4.4.apk",
-      "dimensione": 3434108,
-      "sha256": "6feb78a8071809090f5ac5373aaab977b368f9794971d6f543007afe29cbcc0e",
-      "note": "Auto della home rifatta dal modello 3D, con i quattro cerchi e l'animazione di ricarica per ciascuno. Android Auto nel riquadro mappe tramite MG4 Link, attivabile in Impostazioni › Media e navigazione. Nuova sezione Suoni: click dei comandi e suono di blocco e sblocco, entrambi spenti di serie. Gesti più fluidi: pagine e tendina dall'alto seguono il dito. Profili automatici: ACC e TJA si applicano alla prima sosta in P; dai profili scelti a mano subito. Correzioni: retromarcia, tasto 360 e stabilità della home.",
+      "versione": "1.4.5",
+      "file": "apk/launcher-swi68/MG4Launcher-1.4.5.apk",
+      "dimensione": 3438204,
+      "sha256": "2bbca484d6a49a66d1d14e07763a61cf2a8188d8b00904d05d9aa2c536a12d32",
+      "note": "Animazione di ricarica: il pacchetto in uso non viene più sostituito o cancellato durante la carica. Suoni: la voce Blocco e sblocco compare solo se l'auto legge lo stato delle porte.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 68,
+      "codice_versione": 69,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:6feb78a8071809090f5ac5373aaab977b368f9794971d6f543007afe29cbcc0e",
+      "icona_da": "apk:2bbca484d6a49a66d1d14e07763a61cf2a8188d8b00904d05d9aa2c536a12d32",
       "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi69",
-      "versione": "0.7.4",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.7.4.apk",
-      "dimensione": 1854322,
-      "sha256": "8586088a78882da91ad727d12026144832054df815d9831d8e885626b7fbb58c",
-      "note": "Android Auto e CarPlay: con il telefono collegato il riquadro di destra mostra la musica. Assistenza alla guida: ACC e TJA selezionabili anche in marcia. Musica: avanzamento del brano corretto con Android Auto. Telecamera: migliore convivenza con le app 360 installate. Tema giorno/notte: cambio più rapido e più affidabile in galleria. Correzioni: stabilità migliorata.",
+      "versione": "0.7.5",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.7.5.apk",
+      "dimensione": 3449995,
+      "sha256": "55494df5964038c7b51c0bfeaa447879b35dabde798a2beff4a28e8a735fd90c",
+      "note": "Auto della home rifatta dal modello 3D con i quattro cerchi, ognuno con la sua animazione di ricarica. Android Auto nel riquadro mappe tramite MG4 Link. Nuova sezione Suoni: click dei comandi e suono di blocco e sblocco, spenti di serie. Gesti più fluidi. Profili automatici: ACC e TJA alla prima sosta in P. Correzioni: retromarcia, tasto 360 e stabilità.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 61,
+      "codice_versione": 62,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:8586088a78882da91ad727d12026144832054df815d9831d8e885626b7fbb58c",
+      "icona_da": "apk:55494df5964038c7b51c0bfeaa447879b35dabde798a2beff4a28e8a735fd90c",
       "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi132",
-      "versione": "0.6.4",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.6.4.apk",
-      "dimensione": 1907642,
-      "sha256": "b4901e2066a38b046d3af895f7011a8dda846d3440fe530f31dac87ae8b01cd5",
-      "note": "Android Auto e CarPlay: con il telefono collegato il riquadro di destra mostra la musica. ACC e TJA selezionabili anche in marcia. Musica: avanzamento del brano corretto con Android Auto. Telecamera: migliore convivenza con le app 360 installate e niente più home originale davanti dopo la retromarcia. Tema giorno/notte più rapido e più affidabile in galleria. Icona chiara per il tema giorno. Stabilità migliorata.",
+      "versione": "0.6.5",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.6.5.apk",
+      "dimensione": 3499219,
+      "sha256": "62638c7e01cebdfd6461f3e797515c9d4473a545be54d99bdcaba2353d7dda1b",
+      "note": "Auto della home con i 4 cerchi e animazione di ricarica per colore e cerchio. Profili automatici: ACC e TJA cambiano alla prima sosta in P. Tasto 360: niente ripiego, avviso se l'app scelta non si apre. Android Auto nel riquadro mappe tramite MG4 Link. Nuovi gesti e sezione Suoni. MG4 Store 0.4.4 incluso. Stabilità migliorata.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 59,
+      "codice_versione": 60,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:b4901e2066a38b046d3af895f7011a8dda846d3440fe530f31dac87ae8b01cd5",
+      "icona_da": "apk:62638c7e01cebdfd6461f3e797515c9d4473a545be54d99bdcaba2353d7dda1b",
       "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi133",
-      "versione": "0.6.3",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.6.3.apk",
-      "dimensione": 1850723,
-      "sha256": "94712d761a6c4659196038cb52056fcae859e07ffb36750a14f4a55176d9815c",
-      "note": "Android Auto e CarPlay: con il telefono collegato il riquadro di destra mostra la musica. Assistenza alla guida: ACC e TJA selezionabili anche in marcia. Musica: avanzamento del brano corretto con Android Auto. Telecamera: migliore convivenza con le app 360 installate. Tema giorno/notte: cambio più rapido e più affidabile in galleria. Icona chiara e scura. Correzioni: stabilità migliorata.",
+      "versione": "0.6.4",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-0.6.4.apk",
+      "dimensione": 3446396,
+      "sha256": "b68fd532dbdda389afd840909dfa6de3c42dec2363797fccd4a0438e420a33e7",
+      "note": "Auto della home rifatta dal modello 3D, con i quattro cerchi e l'animazione di ricarica per ciascuno. Android Auto nel riquadro mappe tramite MG4 Link. Nuova sezione Suoni (spenti di serie). Gesti più fluidi. Profili automatici: ACC e TJA alla prima sosta in P. Correzioni: retromarcia, tasto 360 e stabilità della home.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 61,
+      "codice_versione": 62,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:94712d761a6c4659196038cb52056fcae859e07ffb36750a14f4a55176d9815c",
+      "icona_da": "apk:b68fd532dbdda389afd840909dfa6de3c42dec2363797fccd4a0438e420a33e7",
       "icona_sha": "5173c926da657ac4"
     },
     {
@@ -216,13 +216,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.3",
-      "file": "apk/radio/MG4Radio-0.1.3.apk",
-      "dimensione": 206898,
-      "sha256": "2fee605c1f006b2d34ea11d7c6a55cb37aed06c40b7dc3a6949a1c608168e84a",
-      "note": "Versione ALPHA, molto acerba. Grafica nuova più piena: etichette sotto il nome, immagine DAB o icona del genere in alto a destra, striscia dei preferiti (o delle più ascoltate) in basso, Aggiorna fra i comandi. Avviso con la radio originale quando la radio rifiuta i comandi. Log giornaliero più chiaro.",
+      "versione": "0.1.4",
+      "file": "apk/radio/MG4Radio-0.1.4.apk",
+      "dimensione": 211069,
+      "sha256": "704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
+      "note": "Versione ALPHA, molto acerba. Cartella comune più robusta: se all'avvio non si può scrivere, MG4 Radio riprova da sola e poi unisce preferiti ed elenco DAB salvati nell'app. Icona per tema chiaro e scuro. Chiave comune delle app MG4 nel repository.",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 4,
+      "codice_versione": 5,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -233,8 +233,8 @@
       "repo": "ernestomicco2026-cell/MG4-Radio",
       "alpha": true,
       "icona": "icone/radio.png",
-      "icona_da": "apk:2fee605c1f006b2d34ea11d7c6a55cb37aed06c40b7dc3a6949a1c608168e84a",
-      "icona_sha": "1d4727473823571e"
+      "icona_da": "apk:704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
+      "icona_sha": "6f4ca0f9820aaf53"
     },
     {
       "id": "vista",
@@ -282,13 +282,13 @@
     },
     {
       "id": "adb",
-      "versione": "0.1.1",
-      "file": "apk/adb/MG4ADB-0.1.1.apk",
+      "versione": "0.1.2",
+      "file": "apk/adb/MG4ADB-0.1.2.apk",
       "dimensione": 160991,
-      "sha256": "5d70026241d92bf6f332e9bb34ace076a526f8aecd939a71acb214221bbc9730",
-      "note": "Controllo funzioni: la verifica del collegamento con il launcher ora dà l'esito corretto. Registro: le richieste rifiutate indicano quale app le ha inviate.",
+      "sha256": "06df0347504687a993ac786aa2c7c4405f7f189bcc6a5f8217ae4107cdf4b211",
+      "note": "Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota. Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile». Leva del cambio: i codici diversi da P, R, N e D non sono considerati validi e l'ADB via Wi-Fi resta spento. Controllo funzioni: con l'auto spenta la verifica del Wi-Fi non segnala più un errore.",
       "pacchetto": "com.mg4.adb",
-      "codice_versione": 2,
+      "codice_versione": 3,
       "nome": "MG4 ADB",
       "per": [
         "SWI68",
@@ -299,7 +299,7 @@
       "repo": "ernestomicco2026-cell/MG4-ADB",
       "alpha": true,
       "icona": "icone/adb.png",
-      "icona_da": "apk:5d70026241d92bf6f332e9bb34ace076a526f8aecd939a71acb214221bbc9730",
+      "icona_da": "apk:06df0347504687a993ac786aa2c7c4405f7f189bcc6a5f8217ae4107cdf4b211",
       "icona_sha": "b9d36040e45b28b6"
     },
     {
