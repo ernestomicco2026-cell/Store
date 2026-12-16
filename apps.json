@@ -3,20 +3,20 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.4.3",
-      "file": "apk/launcher-swi68/MG4Launcher-1.4.3.apk",
-      "dimensione": 1838354,
-      "sha256": "cf36a8aa0214402cccb6260469600a9bd1f98390616ce95136f154b3ef5dbf6b",
-      "note": "Android Auto e CarPlay: con il telefono collegato il riquadro di destra mostra la musica. Assistenza alla guida: ACC e TJA selezionabili anche in marcia. Musica: avanzamento del brano corretto con Android Auto. Telecamera: migliore convivenza con le app 360 installate. Tema giorno/notte: cambio più rapido e più affidabile in galleria. Correzioni: stabilità migliorata.",
+      "versione": "1.4.4",
+      "file": "apk/launcher-swi68/MG4Launcher-1.4.4.apk",
+      "dimensione": 3434108,
+      "sha256": "6feb78a8071809090f5ac5373aaab977b368f9794971d6f543007afe29cbcc0e",
+      "note": "Auto della home rifatta dal modello 3D, con i quattro cerchi e l'animazione di ricarica per ciascuno. Android Auto nel riquadro mappe tramite MG4 Link, attivabile in Impostazioni › Media e navigazione. Nuova sezione Suoni: click dei comandi e suono di blocco e sblocco, entrambi spenti di serie. Gesti più fluidi: pagine e tendina dall'alto seguono il dito. Profili automatici: ACC e TJA si applicano alla prima sosta in P; dai profili scelti a mano subito. Correzioni: retromarcia, tasto 360 e stabilità della home.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 67,
+      "codice_versione": 68,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:cf36a8aa0214402cccb6260469600a9bd1f98390616ce95136f154b3ef5dbf6b",
+      "icona_da": "apk:6feb78a8071809090f5ac5373aaab977b368f9794971d6f543007afe29cbcc0e",
       "icona_sha": "5173c926da657ac4"
     },
     {
