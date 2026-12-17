@@ -218,28 +218,6 @@
       "icona_sha": "6f4ca0f9820aaf53"
     },
     {
-      "id": "vista",
-      "versione": "0.0.8",
-      "file": "apk/vista/MG4-Vista-0.0.8.apk",
-      "dimensione": 2734508,
-      "sha256": "9904fb340e69f7fa533ac259772fae93c2445c774f1d60731debfe41de2765a7",
-      "note": "Versione ALPHA. Se l'aggiornamento da solo non riesce, passa da MG4 Store; prima di togliere o chiudere MG4 Vista dallo Store la retromarcia torna alla 360 originale. Protezione del motore più precisa, avviso di sicurezza e striscia ALPHA.",
-      "pacchetto": "com.mg4.cam360",
-      "codice_versione": 22,
-      "nome": "MG4 Vista",
-      "per": [
-        "SWI68",
-        "SWI69",
-        "SWI132",
-        "SWI133"
-      ],
-      "repo": "",
-      "alpha": true,
-      "icona": "icone/vista.png",
-      "icona_da": "apk:9904fb340e69f7fa533ac259772fae93c2445c774f1d60731debfe41de2765a7",
-      "icona_sha": "1c3527f222d9c4ba"
-    },
-    {
       "id": "studio-systemui",
       "versione": "0.1.1",
       "file": "apk/studio-systemui/MG4StudioSystemUI-0.1.1.apk",
