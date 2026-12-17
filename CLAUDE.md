@@ -78,3 +78,6 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
 - Solo l'ultima versione di ogni app. Niente APK di altri autori senza consenso. Radio Fix fuori.
 - La build da banco con il riconoscimento dell'auto sbloccato non si pubblica mai.
 - Etichette: `beta` (giallo), `alpha` (arancio, conferma prima di installare).
+
+## Licenza
+- Il codice è con licenza GNU GPL-3.0 (file `LICENSE`, paragrafo nel README): non toglierli. Il codice sorgente resta pubblico.

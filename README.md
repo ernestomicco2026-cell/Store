@@ -366,3 +366,11 @@ The project builds without Gradle, with the `build.sh` script (aapt2, javac, D8 
 You need Java (JDK 17 or later), Python 3, and `android.jar` (API 28) and `d8.jar` in the `tools/` folder.
 The key the store uses to talk to its server isn't in the repository: a copy built by someone else runs, but the
 catalog doesn't answer.
+
+---
+
+## Licenza / License
+
+**IT:** MG4 Store è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Le app distribuite dallo Store e la WebView mantengono ognuna la propria licenza.
+
+**EN:** MG4 Store is free software: the code in this repository is released under the [GNU GPL-3.0](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The apps distributed by the Store and the WebView each keep their own license.
