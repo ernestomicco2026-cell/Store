@@ -95,25 +95,6 @@
       "icona_sha": "1847de41956aabac"
     },
     {
-      "id": "voice",
-      "versione": "1.0.0-beta.20",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.20.apk",
-      "dimensione": 13767623,
-      "sha256": "c8138cb09c1d52094d8a7287f8c2b308ebdc285cd5d3a052d9c757934ad24cd4",
-      "note": "",
-      "pacchetto": "com.mg4.voice",
-      "codice_versione": 120,
-      "nome": "MG4 Voice",
-      "per": [
-        "SWI68"
-      ],
-      "repo": "ernestomicco2026-cell/Mg4-Voice",
-      "beta": true,
-      "icona": "icone/voice.png",
-      "icona_da": "apk:c8138cb09c1d52094d8a7287f8c2b308ebdc285cd5d3a052d9c757934ad24cd4",
-      "icona_sha": "b76a1fcddd321824"
-    },
-    {
       "id": "taskmanager",
       "versione": "1.5",
       "file": "apk/taskmanager/MG4-TaskManager-system.apk",
