@@ -21,38 +21,38 @@
     },
     {
       "id": "launcher-swi69",
-      "versione": "0.7.5",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-0.7.5.apk",
-      "dimensione": 3449995,
-      "sha256": "55494df5964038c7b51c0bfeaa447879b35dabde798a2beff4a28e8a735fd90c",
-      "note": "Auto della home rifatta dal modello 3D con i quattro cerchi, ognuno con la sua animazione di ricarica. Android Auto nel riquadro mappe tramite MG4 Link. Nuova sezione Suoni: click dei comandi e suono di blocco e sblocco, spenti di serie. Gesti più fluidi. Profili automatici: ACC e TJA alla prima sosta in P. Correzioni: retromarcia, tasto 360 e stabilità.",
+      "versione": "1.0.0",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.0.apk",
+      "dimensione": 3458187,
+      "sha256": "41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
+      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 62,
+      "codice_versione": 100,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:55494df5964038c7b51c0bfeaa447879b35dabde798a2beff4a28e8a735fd90c",
+      "icona_da": "apk:41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
       "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi132",
-      "versione": "0.6.5",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-0.6.5.apk",
-      "dimensione": 3499219,
-      "sha256": "62638c7e01cebdfd6461f3e797515c9d4473a545be54d99bdcaba2353d7dda1b",
-      "note": "Auto della home con i 4 cerchi e animazione di ricarica per colore e cerchio. Profili automatici: ACC e TJA cambiano alla prima sosta in P. Tasto 360: niente ripiego, avviso se l'app scelta non si apre. Android Auto nel riquadro mappe tramite MG4 Link. Nuovi gesti e sezione Suoni. MG4 Store 0.4.4 incluso. Stabilità migliorata.",
+      "versione": "1.0.0",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.0.apk",
+      "dimensione": 3507411,
+      "sha256": "c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
+      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 60,
+      "codice_versione": 100,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:62638c7e01cebdfd6461f3e797515c9d4473a545be54d99bdcaba2353d7dda1b",
+      "icona_da": "apk:c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
       "icona_sha": "5173c926da657ac4"
     },
     {
