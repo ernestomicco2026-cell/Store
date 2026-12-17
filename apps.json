@@ -75,13 +75,13 @@
     },
     {
       "id": "clima",
-      "versione": "1.5.4",
-      "file": "apk/clima/MG4Clima-1.5.4.apk",
-      "dimensione": 580889,
-      "sha256": "025347a67fc6a2b6a919dc2ad40e709b3056dc490f2fae82bc0e36126fced235",
-      "note": "Sbrinamento rapido: con il clima spento si accendono anche parabrezza e lunotto. Niente più falsi errori sul log giornaliero.",
+      "versione": "2.0.0",
+      "file": "apk/clima/MG4Clima-2.0.0.apk",
+      "dimensione": 584985,
+      "sha256": "a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
+      "note": "Riscritta la gestione dei tasti del volante e dell'apertura con Android Auto e CarPlay. Il funzionamento non cambia.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 149,
+      "codice_versione": 200,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -91,7 +91,7 @@
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "icona": "icone/clima.png",
-      "icona_da": "apk:025347a67fc6a2b6a919dc2ad40e709b3056dc490f2fae82bc0e36126fced235",
+      "icona_da": "apk:a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
       "icona_sha": "1847de41956aabac"
     },
     {
