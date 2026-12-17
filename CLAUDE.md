@@ -41,6 +41,8 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
   log) e il copione di MG4 Collaudo (`collaudo/<versione>.json`, nella cartella Occorrente).
 
 ## README
+- Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente
+  si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.
 - Changelog in italiano e in inglese (sezioni «Versioni» e «Changelog»).
 - Solo numeri di versione, niente date.
 
