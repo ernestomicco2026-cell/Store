@@ -3,20 +3,20 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "1.4.5",
-      "file": "apk/launcher-swi68/MG4Launcher-1.4.5.apk",
-      "dimensione": 3438204,
-      "sha256": "2bbca484d6a49a66d1d14e07763a61cf2a8188d8b00904d05d9aa2c536a12d32",
-      "note": "Animazione di ricarica: il pacchetto in uso non viene più sostituito o cancellato durante la carica. Suoni: la voce Blocco e sblocco compare solo se l'auto legge lo stato delle porte.",
+      "versione": "2.0.0",
+      "file": "apk/launcher-swi68/MG4Launcher-2.0.0.apk",
+      "dimensione": 3446396,
+      "sha256": "9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
+      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 69,
+      "codice_versione": 200,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:2bbca484d6a49a66d1d14e07763a61cf2a8188d8b00904d05d9aa2c536a12d32",
+      "icona_da": "apk:9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
       "icona_sha": "5173c926da657ac4"
     },
     {
