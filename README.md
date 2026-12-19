@@ -65,6 +65,7 @@ already there: the launcher installs it by itself.
 |---|---|---|---|
 | **MG4 Launcher** | Home in stile Tesla · Tesla-style home screen | SWI68, SWI69, SWI132, SWI133 (la versione giusta in automatico · the right version automatically) | [SWI68](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68) · [SWI69](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI69) · [SWI132](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI132) · [SWI133](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI133) |
 | **MG4 Clima** | Schermata del clima in stile Tesla · Tesla-style climate screen | SWI68, SWI69, SWI132, SWI133 | [HVAC-Clima-MG4](https://github.com/ernestomicco2026-cell/HVAC-Clima-MG4) |
+| **MG4 Voice** | Assistente vocale offline in italiano (beta) · offline Italian voice assistant (beta) | SWI68, SWI69, SWI132, SWI133 | [Mg4-Voice](https://github.com/ernestomicco2026-cell/Mg4-Voice) |
 | **MG4 Task Manager** | Elenco delle app aperte e chiusura con un tocco · open apps list and one-tap close | SWI68, SWI69, SWI132, SWI133 | [mg4-taskmanager](https://github.com/ernestomicco2026-cell/mg4-taskmanager) |
 | **MG4 Browser** (beta) | Browser con il motore web aggiornato (WebView 138) · browser with an up-to-date web engine (WebView 138) | SWI68, SWI69, SWI132, SWI133 | [MG4-Browser](https://github.com/ernestomicco2026-cell/MG4-Browser) |
 | **MG4 Games** (beta) | Giochi con il pad, ad auto ferma · games with a gamepad, while parked | SWI68, SWI69, SWI132, SWI133 | [Mg4-Games](https://github.com/ernestomicco2026-cell/Mg4-Games) |
