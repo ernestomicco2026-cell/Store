@@ -176,13 +176,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.2.2",
-      "file": "apk/energy/MG4Energia-0.2.2.apk",
-      "dimensione": 296455,
-      "sha256": "7fd7daa0c292b693678782c12dca6a77791715629d4b4f5b13fcfdfdf0decc86",
-      "note": "Animazione di ricarica con i cerchi dell'auto (16\" nero, 17\" Aero, 18\" Luxury, 18\" XPower). Orari della ricarica programmata confermati anche quando l'auto risponde in ritardo, e non più persi se cambiati durante un altro comando. Icona chiara con il tema giorno e scura con il tema notte.",
+      "versione": "0.2.3",
+      "file": "apk/energy/MG4Energia-0.2.3.apk",
+      "dimensione": 300551,
+      "sha256": "4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
+      "note": "Consumi: il consumo medio resta sempre visibile anche in marcia; è la media degli ultimi valori, la stessa del grafico.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 13,
+      "codice_versione": 14,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -192,7 +192,7 @@
       ],
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "icona": "icone/energy.png",
-      "icona_da": "apk:7fd7daa0c292b693678782c12dca6a77791715629d4b4f5b13fcfdfdf0decc86",
+      "icona_da": "apk:4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
       "icona_sha": "e843dfe57e7da2b7"
     },
     {
