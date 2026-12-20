@@ -17,7 +17,8 @@
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "icona": "icone/launcher-swi68.png",
       "icona_da": "apk:9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "launcher-swi69",
@@ -35,7 +36,8 @@
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "icona": "icone/launcher-swi69.png",
       "icona_da": "apk:41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "launcher-swi132",
@@ -53,7 +55,8 @@
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "icona": "icone/launcher-swi132.png",
       "icona_da": "apk:c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "launcher-swi133",
@@ -71,7 +74,8 @@
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "icona": "icone/launcher-swi133.png",
       "icona_da": "apk:f97297be4caf3f484cc69ff9c58f66dc66db304f6a9b81376307fb4db6ca847e",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "clima",
@@ -92,7 +96,8 @@
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "icona": "icone/clima.png",
       "icona_da": "apk:a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
-      "icona_sha": "1847de41956aabac"
+      "icona_sha": "1847de41956aabac",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "voice",
@@ -114,7 +119,8 @@
       "beta": true,
       "icona": "icone/voice.png",
       "icona_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
-      "icona_sha": "b76a1fcddd321824"
+      "icona_sha": "b76a1fcddd321824",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "taskmanager",
@@ -151,7 +157,8 @@
       "repo": "ernestomicco2026-cell/mg4-taskmanager",
       "icona": "icone/taskmanager.png",
       "icona_da": "apk:bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
-      "icona_sha": "93925c69ccf86e0e"
+      "icona_sha": "93925c69ccf86e0e",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "games",
@@ -173,7 +180,8 @@
       "beta": true,
       "icona": "icone/games.png",
       "icona_da": "apk:b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
-      "icona_sha": "a940ac70cc790003"
+      "icona_sha": "a940ac70cc790003",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "browser",
@@ -194,7 +202,9 @@
       "repo": "ernestomicco2026-cell/MG4-Browser",
       "icona": "icone/browser.png",
       "icona_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
-      "icona_sha": "93cff13a7941f247"
+      "icona_sha": "93cff13a7941f247",
+      "autore": "ernestomicco2026-cell",
+      "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment."
     },
     {
       "id": "energy",
@@ -215,7 +225,8 @@
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "icona": "icone/energy.png",
       "icona_da": "apk:4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
-      "icona_sha": "e843dfe57e7da2b7"
+      "icona_sha": "e843dfe57e7da2b7",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "radio",
@@ -237,7 +248,8 @@
       "alpha": true,
       "icona": "icone/radio.png",
       "icona_da": "apk:704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
-      "icona_sha": "6f4ca0f9820aaf53"
+      "icona_sha": "6f4ca0f9820aaf53",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "studio-systemui",
@@ -259,7 +271,8 @@
       "alpha": true,
       "icona": "icone/studio-systemui.png",
       "icona_da": "apk:53c25c190ed50475363edaa17df943402f6bbb49ea24ed5c3b1a9eba539d5bf9",
-      "icona_sha": "6f87668a7d00407b"
+      "icona_sha": "6f87668a7d00407b",
+      "autore": "ernestomicco2026-cell"
     },
     {
       "id": "adb",
@@ -281,17 +294,41 @@
       "alpha": true,
       "icona": "icone/adb.png",
       "icona_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
-      "icona_sha": "b9d36040e45b28b6"
+      "icona_sha": "b9d36040e45b28b6",
+      "autore": "ernestomicco2026-cell"
+    },
+    {
+      "id": "jamakr4-360",
+      "versione": "0.8.14",
+      "file": "apk/jamakr4-360/MG4-360-Camera-App-v0.8.14-release.apk",
+      "dimensione": 13289823,
+      "sha256": "4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
+      "note": "- New parking views: The main screen’s left panel now offers four wheel close-ups (Wheels) or two tall side-camera views (Sides). The selected view is saved. - New “Parking” settings section: Contains wheel alignment options and the existing safety-warning toggle. Previously saved settings are preserved. - Wheel-view alignment: Front and rear axle views can be aligned independently. Tile size, image centre and scale remain fixed. Both options are disabled by default. - Highlight missing areas: Optional diagonal hatching marks areas outside the camera image. These areas remain black by default. App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
+      "pacchetto": "com.drivehub.kamera",
+      "codice_versione": 43,
+      "nome": "MG4 360 Camera App",
+      "per": [
+        "SWI68",
+        "SWI133"
+      ],
+      "repo": "jamakr4/MG4-360-Camera-App",
+      "autore": "jamakr4",
+      "licenza": "GPL-3.0",
+      "certificato": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "avviso": "App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
+      "icona": "icone/jamakr4-360.png",
+      "icona_da": "apk:4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
+      "icona_sha": "4f56b3092d74088a"
     },
     {
       "id": "store",
-      "versione": "0.4.4",
-      "file": "apk/store/MG4Store-0.4.4.apk",
-      "dimensione": 141012,
-      "sha256": "a59fd243d87551aec6c160446f4a7aadd2c0e9e4ada9a9480bc15708267fbc5f",
-      "note": "Controllo di dimensione e sha256 prima di ogni installazione (APP-3 se diversi); togliendo MG4 Vista la telecamera originale torna a funzionare in retromarcia.",
+      "versione": "0.4.5",
+      "file": "apk/store/MG4Store-0.4.5.apk",
+      "dimensione": 173840,
+      "sha256": "2ef5567c9885d043e4f1a7900ebda8184fe6da9e3be529b14cb9c643c95627d2",
+      "note": "App divise per autore e prima app di un altro autore (MG4 360 Camera App di jamakr4, solo SWI68 e SWI133) con firma ricordata; tasti X e ingranaggio più grandi; voce Licenza nelle impostazioni.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 13,
+      "codice_versione": 14,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -300,8 +337,9 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Store",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/store.png",
-      "icona_da": "apk:a59fd243d87551aec6c160446f4a7aadd2c0e9e4ada9a9480bc15708267fbc5f",
+      "icona_da": "apk:2ef5567c9885d043e4f1a7900ebda8184fe6da9e3be529b14cb9c643c95627d2",
       "icona_sha": "fd2dcae8c798902e"
     }
   ]
