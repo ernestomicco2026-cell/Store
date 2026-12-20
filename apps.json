@@ -208,13 +208,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.2.4",
-      "file": "apk/energy/MG4Energia-0.2.4.apk",
+      "versione": "0.2.5",
+      "file": "apk/energy/MG4Energia-0.2.5.apk",
       "dimensione": 329283,
-      "sha256": "191ec54ff3744247d0ec93e6368698a245b3448f3386489cae515102d66b84b6",
-      "note": "Licenza: nuova voce in Sistema con il testo completo della licenza. Statistiche: la curva salvata si chiude con la X piccola tonda.",
+      "sha256": "d9adc12892fa13bc4a9250a31761e257c2b2dc6173e19efc4f06e5f7c6624daf",
+      "note": "Consumi: su SWI69 e SWI132 il consumo medio torna visibile. Licenza: il copyright indica l'account GitHub ernestomicco2026-cell.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 15,
+      "codice_versione": 16,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -225,7 +225,7 @@
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "autore": "ernestomicco2026-cell",
       "icona": "icone/energy.png",
-      "icona_da": "apk:191ec54ff3744247d0ec93e6368698a245b3448f3386489cae515102d66b84b6",
+      "icona_da": "apk:d9adc12892fa13bc4a9250a31761e257c2b2dc6173e19efc4f06e5f7c6624daf",
       "icona_sha": "e843dfe57e7da2b7"
     },
     {
