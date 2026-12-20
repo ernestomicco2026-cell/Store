@@ -93,14 +93,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.7.5",
+      "versione": "0.7.6",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Log: invio automatico solo in presenza di novità, al massimo uno al giorno. Pad Bluetooth: motivo dell'accoppiamento non riuscito e istruzioni per riprovare."
+      "note": "Solo ad auto ferma: su SWI69 e SWI132 marcia e velocità dal CarService; avviso chiaro se l'auto non dà dati. X e ingranaggio nel formato comune MG4, voce Licenza, icona chiara per il tema giorno."
     },
     {
       "id": "browser",
