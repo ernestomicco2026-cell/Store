@@ -118,29 +118,29 @@
     },
     {
       "id": "taskmanager",
-      "versione": "1.5",
+      "versione": "1.5.3",
       "file": "apk/taskmanager/MG4-TaskManager-system.apk",
-      "dimensione": 182262,
-      "sha256": "b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
-      "note": "<!-- lang:it --> ### 🇮🇹 Italiano - **8 lingue:** arrivano polacco e turco. Se la lingua dell'auto non c'è, l'app usa l'italiano - **Nuove Impostazioni** a pagina intera, come nelle altre app MG4: sezioni a sinistra, voci a destra - **Grafica MG4:** colori e tema giorno/notte del launcher MG4 - **App dell'auto sempre protette:** launcher, clima, radio, telefono, 360, CarPlay e Android Auto non si chiudono e non si disinstallano mai - **Aggiornamenti:** in Wi-Fi da soli; con la connessione dati dell'auto prima chiede, mostrando quanto pesano - **Log:** invio automatico dei dati tecnici per capir",
+      "dimensione": 305123,
+      "sha256": "bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
+      "note": "<!-- lang:it --> ### 🇮🇹 Italiano La 1.5.1 e la 1.5.2 non sono mai uscite: questa versione le contiene tutte e due. - **Le app 360 non si chiudono più:** MG4 Vista e le altre app che sostituiscono la telecamera restano aperte anche con «Chiudi tutto», così in retromarcia la telecamera si apre sempre. Protette anche le app MG4 che lavorano in sottofondo (Clima, Radio, ADB, Voice, Store, Games) - **Aggiornamenti più sicuri:** prima di installare, l'app controlla che il file scaricato sia proprio quello pubblicato; se non lo è, lo scarta - **Log:** ora partono davvero; se l'invio non riesce, l'app",
       "edizioni": [
         {
           "nome": "sistema",
           "file": "apk/taskmanager/MG4-TaskManager-system.apk",
-          "dimensione": 182262,
-          "sha256": "b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
+          "dimensione": 305123,
+          "sha256": "bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
           "certificato": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"
         },
         {
           "nome": "normale",
           "file": "apk/taskmanager/MG4-TaskManager.apk",
-          "dimensione": 182117,
-          "sha256": "a804711025c8ad3e36531b9459d97997b688c267f592b5ffd83856e9830ae451",
+          "dimensione": 304980,
+          "sha256": "137d5fde2fe0b6d3a1220fb8fe43ace80bfac830d18fe1c44abc341790d4fa5e",
           "certificato": "cc8234f82141be33f71db7898dc11349a97ccca1162392db3bc500a136876242"
         }
       ],
       "pacchetto": "it.mg4.taskmanager",
-      "codice_versione": 10500,
+      "codice_versione": 10503,
       "nome": "MG4 Task Manager",
       "per": [
         "SWI68",
@@ -150,8 +150,8 @@
       ],
       "repo": "ernestomicco2026-cell/mg4-taskmanager",
       "icona": "icone/taskmanager.png",
-      "icona_da": "apk:b63c61c4930b45069e0a248cd7626bc93e0cccd40bc02197dec7e311b17d79d6",
-      "icona_sha": "c8b10a1dc4460045"
+      "icona_da": "apk:bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
+      "icona_sha": "93925c69ccf86e0e"
     },
     {
       "id": "games",
