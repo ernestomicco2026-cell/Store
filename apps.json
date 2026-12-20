@@ -177,13 +177,13 @@
     },
     {
       "id": "browser",
-      "versione": "0.3.3",
-      "file": "apk/browser/MG4Browser-0.3.3.apk",
-      "dimensione": 260974,
-      "sha256": "2ef9d6da2e566b569d29ba2be462e2111fbde82efd19ea61c13afd4f3b749494",
-      "note": "I video si fermano in marcia anche dentro le pagine, con la velocità letta dall'auto; senza velocità l'auto vale in marcia. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
+      "versione": "0.3.4",
+      "file": "apk/browser/MG4Browser-0.3.4.apk",
+      "dimensione": 327159,
+      "sha256": "64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
+      "note": "Il download del motore web riprova anche gli errori 403 e 404; X uguale alle altre app MG4, voce Licenza in Sistema e icona chiara per il tema giorno. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
       "pacchetto": "com.mg4.browser",
-      "codice_versione": 6,
+      "codice_versione": 7,
       "nome": "MG4 Browser",
       "per": [
         "SWI68",
@@ -193,7 +193,7 @@
       ],
       "repo": "ernestomicco2026-cell/MG4-Browser",
       "icona": "icone/browser.png",
-      "icona_da": "apk:2ef9d6da2e566b569d29ba2be462e2111fbde82efd19ea61c13afd4f3b749494",
+      "icona_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
       "icona_sha": "93cff13a7941f247"
     },
     {
