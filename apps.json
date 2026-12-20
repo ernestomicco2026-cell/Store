@@ -79,13 +79,13 @@
     },
     {
       "id": "clima",
-      "versione": "2.0.0",
-      "file": "apk/clima/MG4Clima-2.0.0.apk",
-      "dimensione": 584985,
-      "sha256": "a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
-      "note": "Riscritta la gestione dei tasti del volante e dell'apertura con Android Auto e CarPlay. Il funzionamento non cambia.",
+      "versione": "2.0.1",
+      "file": "apk/clima/MG4Clima-2.0.1.apk",
+      "dimensione": 609778,
+      "sha256": "7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
+      "note": "Impostazioni: nuova voce Licenza; X e ingranaggio uguali alle altre app MG4; icona chiara con il tema giorno.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 200,
+      "codice_versione": 201,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -94,10 +94,10 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/clima.png",
-      "icona_da": "apk:a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
-      "icona_sha": "1847de41956aabac",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
+      "icona_sha": "1847de41956aabac"
     },
     {
       "id": "voice",
@@ -208,13 +208,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.2.3",
-      "file": "apk/energy/MG4Energia-0.2.3.apk",
-      "dimensione": 300551,
-      "sha256": "4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
-      "note": "Consumi: il consumo medio resta sempre visibile anche in marcia; è la media degli ultimi valori, la stessa del grafico.",
+      "versione": "0.2.4",
+      "file": "apk/energy/MG4Energia-0.2.4.apk",
+      "dimensione": 329283,
+      "sha256": "191ec54ff3744247d0ec93e6368698a245b3448f3386489cae515102d66b84b6",
+      "note": "Licenza: nuova voce in Sistema con il testo completo della licenza. Statistiche: la curva salvata si chiude con la X piccola tonda.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 14,
+      "codice_versione": 15,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -223,10 +223,10 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/MG4-Energy",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/energy.png",
-      "icona_da": "apk:4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
-      "icona_sha": "e843dfe57e7da2b7",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:191ec54ff3744247d0ec93e6368698a245b3448f3386489cae515102d66b84b6",
+      "icona_sha": "e843dfe57e7da2b7"
     },
     {
       "id": "radio",
