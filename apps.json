@@ -230,13 +230,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.4",
-      "file": "apk/radio/MG4Radio-0.1.4.apk",
-      "dimensione": 211069,
-      "sha256": "704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
-      "note": "Versione ALPHA, molto acerba. Cartella comune più robusta: se all'avvio non si può scrivere, MG4 Radio riprova da sola e poi unisce preferiti ed elenco DAB salvati nell'app. Icona per tema chiaro e scuro. Chiave comune delle app MG4 nel repository.",
+      "versione": "0.1.5",
+      "file": "apk/radio/MG4Radio-0.1.5.apk",
+      "dimensione": 239802,
+      "sha256": "f3bd27163e403015ddf8e867659c500714fa1226e0266d4fb6e12aec57138158",
+      "note": "Versione ALPHA, molto acerba. Controllo aggiornamenti senza internet: «rinviato» invece di errore. X e ingranaggio come in tutte le app MG4. Voce Licenza (GNU GPL-3.0 o successive) in Sistema. Icone chiara e scura secondo il tema.",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 5,
+      "codice_versione": 6,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -245,11 +245,11 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/MG4-Radio",
+      "autore": "ernestomicco2026-cell",
       "alpha": true,
       "icona": "icone/radio.png",
-      "icona_da": "apk:704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
-      "icona_sha": "6f4ca0f9820aaf53",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:f3bd27163e403015ddf8e867659c500714fa1226e0266d4fb6e12aec57138158",
+      "icona_sha": "8d592b630bc45a1c"
     },
     {
       "id": "studio-systemui",
