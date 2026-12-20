@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """Icone dello store: per ogni app produce icone/<id>.png (192x192).
 
 Ordine di ricerca:
@@ -37,6 +39,30 @@ def _icon_paths(aapt2, apk):
             seen.add(p)
             res.append(p)
     return res
+
+
+_DENSITA = {"xxxhdpi": 640, "xxhdpi": 480, "xhdpi": 320, "hdpi": 240, "mdpi": 160, "ldpi": 120}
+
+
+def _raster_alternatives(aapt2, apk, xml_path):
+    """0.4.5: immagini (png/webp) della stessa risorsa di un'icona XML, dalla densita' piu' alta.
+    Serve quando l'icona "adaptive" non si converte (es. APK con nomi delle risorse offuscati, come quello di
+    jamakr4: mipmap con res/Tx.xml in anydpi e res/cn.webp in xxxhdpi)."""
+    blocco, trovati = [], []
+    for riga in _run(aapt2, "dump", "resources", apk).splitlines():
+        if riga.strip().startswith("resource 0x"):
+            if any(("(file) " + xml_path) in r for r in blocco):
+                break
+            blocco = []
+        blocco.append(riga)
+    else:
+        if not any(("(file) " + xml_path) in r for r in blocco):
+            return []
+    for r in blocco:
+        m = re.search(r"\((\w+)(?:-v\d+)?\) \(file\) (\S+\.(?:png|webp))", r)
+        if m:
+            trovati.append((_DENSITA.get(m.group(1), 0), m.group(2)))
+    return [p for _, p in sorted(trovati, key=lambda x: -x[0])]
 
 
 class _Res:
@@ -270,6 +296,11 @@ def make(aapt2, apk, dest, repo_png=None):
                 svg = _drawable_svg(aapt2, apk, p, res)
                 if svg and _svg_to_png(svg, dest):
                     return True
+                # 0.4.5: l'XML non si converte: si prova l'immagine della stessa risorsa a densita' piu' alta
+                with zipfile.ZipFile(apk) as z:
+                    for alt in _raster_alternatives(aapt2, apk, p):
+                        if alt in z.namelist() and _raster_to_png(z.read(alt), dest):
+                            return True
             else:
                 with zipfile.ZipFile(apk) as z:
                     if p in z.namelist() and _raster_to_png(z.read(p), dest):

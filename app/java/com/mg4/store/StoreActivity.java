@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.store;
 
 import android.app.Activity;
@@ -80,6 +82,10 @@ public final class StoreActivity extends Activity {
     private FrameLayout refreshBtn;
     /** 0.3.3: X per chiudere, in alto a destra come in MG4 Clima. */
     private FrameLayout closeBtn;
+    /** 0.4.5: ingranaggio (TASTO GRANDE accanto alla X). */
+    private FrameLayout gearBtn;
+    /** 0.4.5 regola comune: tasti grandi a 40 px dal bordo in alto e da quello a destra (disegno 1920×720). */
+    static final int EDGE_PX = 40;
     private ScrollView gridScroll;
     private int gridScrollY;
     /** Pulsanti visibili di ogni app: la percentuale si aggiorna li', senza ridisegnare tutta la schermata. */
@@ -308,6 +314,7 @@ public final class StoreActivity extends Activity {
                     + " app · " + upd + " da aggiornare" : st == S_NOT_MG4 ? "auto non riconosciuta" : st == S_BLOCKED
                     ? "auto non abilitata · " + err : st == S_OFFLINE ? "senza rete · " + err : "errore · " + err)
                     + " · software " + Firmware.logModel(this));
+            if (st == S_READY) Diag.line("store.autori", Terzi.counts(list));   // 0.4.5: solo conteggi
             main.post(() -> {
                 state = fst;
                 items = fl;
@@ -377,6 +384,7 @@ public final class StoreActivity extends Activity {
             toast(L.s(R.string.edition_unknown));
             return;
         }
+        if (!thirdPartySigOk(it)) return;   // 0.4.5: app di altri autori, firma diversa da quella ricordata
         // 0.4.0: prima la conferma ALPHA (se serve), poi con i dati dell'auto la domanda con il peso
         confirmAlpha(it, () -> confirmData(it.useSize, it.id, () -> {
             if (installing) return;
@@ -397,6 +405,18 @@ public final class StoreActivity extends Activity {
         Diag.line("store.edizione", it.id + " · installata: " + inst + " · scelta: "
                 + (it.chosenEdition.isEmpty() ? "nessuna (firma diversa da tutte: disinstallare e reinstallare dallo Store)"
                 : it.chosenEdition + " (" + it.useFile.substring(it.useFile.lastIndexOf('/') + 1) + ")"));
+    }
+
+    /**
+     * 0.4.5: app di un altro autore: la firma del catalogo deve essere quella ricordata alla prima installazione.
+     * Se no, niente installazione (APP-4), riga di log e messaggio. Per le app di Ernesto e' sempre true.
+     */
+    private boolean thirdPartySigOk(Item it) {
+        String bad = Terzi.checkSignature(prefs, getPackageManager(), it);
+        if (bad == null) return true;
+        Diag.line("store.firma", it.id + " " + it.version + " · NON accettata · APP-4 · " + bad);
+        toast(L.s(R.string.sig_changed));
+        return false;
     }
 
     /** 0.4.2: dopo un rifiuto per firma la stessa versione non si ritenta da sola ("Aggiorna tutto"). */
@@ -420,8 +440,14 @@ public final class StoreActivity extends Activity {
         long bytes = 0;
         int skipped = 0;
         paused = null;   // un "Aggiorna tutto" nuovo sostituisce una coda rimasta in pausa
-        for (Item it : items) {
+        for (Item it : Terzi.sortedByAuthor(items)) {   // 0.4.5: per autore come la griglia (lo Store resta per ultimo)
             if (it.state != Item.UPDATE) continue;
+            // 0.4.5: app di altri autori con una firma diversa da quella ricordata: non si aggiorna
+            String badSig = Terzi.checkSignature(prefs, getPackageManager(), it);
+            if (badSig != null) {
+                Diag.line("store.firma", it.id + " " + it.version + " · NON accettata · APP-4 · " + badSig + " · saltata da Aggiorna tutto");
+                continue;
+            }
             // 0.4.0: un'app ALPHA si aggiorna da qui solo se la conferma e' gia' stata accettata
             if (it.alpha && !prefs.getBoolean(alphaKey(it), false)) {
                 skipped++;
@@ -562,6 +588,12 @@ public final class StoreActivity extends Activity {
      */
     private void installOne(final Item it, final boolean inQueue, final Done then) {
         logEdition(it);
+        String badSig = Terzi.checkSignature(prefs, getPackageManager(), it);   // 0.4.5 (anche per la coda ripresa)
+        if (badSig != null) {
+            Diag.line("store.firma", it.id + " " + it.version + " · NON accettata · APP-4 · " + badSig);
+            end(new Op(), it, inQueue, false, "APP-4", then);
+            return;
+        }
         setBusy(it, "0%");
         refreshViews();
         if (it.isSelf()) {
@@ -626,17 +658,23 @@ public final class StoreActivity extends Activity {
                 || code.contains("SIGNATURE"));
         if (sig) prefs.edit().putString(sigKey(it), it.version).apply();   // 0.4.2: non si ritenta da sola
         if (ok) prefs.edit().remove(sigKey(it)).apply();
+        if (ok && it.isThirdParty()) {   // 0.4.5: alla prima installazione si ricorda la firma
+            String c = Terzi.remember(prefs, getPackageManager(), it);
+            Diag.line("store.firma", it.id + " " + it.version + " · " + it.author + " · firma "
+                    + (c == null ? "non leggibile" : "ricordata " + c.substring(0, 12) + "…"));
+        }
         if (!ok && inQueue && netFail(code)) {
             // 0.4.2: dentro "Aggiorna tutto" la rete caduta non e' un fallimento dell'app: resta in coda
             Diag.line("store.installa", it.id + " " + it.version + " · interrotta · " + code + " " + netWhy(code)
                     + " · resta in coda");
         } else {
-            boolean app3 = "APP-3".equals(code);
+            boolean app3 = "APP-3".equals(code), app4 = "APP-4".equals(code);
             Diag.line("store.installa", it.id + " " + it.version + " · " + (ok ? "riuscita" : "NON riuscita · " + code
                     + (netFail(code) ? " " + netWhy(code) : "") + (sig ? " (firma diversa da quella installata)" : "")
-                    + (app3 ? " sha256/dimensione diversi" : "")));
+                    + (app3 ? " sha256/dimensione diversi" : "") + (app4 ? " firma diversa da quella ricordata" : "")));
             if (!ok) LogSend.auto(this, LogSend.INSTALL);
-            if (!ok) toast(app3 ? L.s(R.string.apk_mismatch) : L.s(sig ? R.string.edition_unknown : R.string.failed)
+            if (!ok) toast(app3 ? L.s(R.string.apk_mismatch) : app4 ? L.s(R.string.sig_changed)
+                    : L.s(sig ? R.string.edition_unknown : R.string.failed)
                     + (sig || code == null || code.isEmpty() ? "" : " · " + code));
         }
         refreshViews();
@@ -693,12 +731,11 @@ public final class StoreActivity extends Activity {
         root = new FrameLayout(this);
         root.setBackgroundColor(t.bg);
 
-        // 0.3.3: X per chiudere come in MG4 Clima: 72×72 a 60 px dal bordo in alto e da quello a destra (disegno
-        // 1920×720, densita' 1 sull'auto), riquadro CHIP con angoli 22 e icona SUB. L'intestazione si allinea alla X.
-        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        float s = Math.min(dm.widthPixels / 1920f, dm.heightPixels / 720f);
-        if (s <= 0) s = 1;
-        int xSize = Math.round(72 * s), xEdge = Math.round(60 * s), xGap = Math.round(16 * s);
+        // 0.4.5 regola comune: X per chiudere 72×72 a 40 px dal bordo in alto e da quello a destra (disegno 1920×720,
+        // densita' 1 sull'auto), riquadro CHIP con angoli 22 e icona SUB; ingranaggio e aggiorna uguali, a sinistra
+        // della X con 16 di spazio. L'intestazione si allinea ai tasti.
+        float s = designScale();
+        int xSize = Math.round(72 * s), xEdge = Math.round(EDGE_PX * s), xGap = Math.round(16 * s);
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -718,18 +755,6 @@ public final class StoreActivity extends Activity {
         subtitle.setPadding(0, dp(4), 0, 0);
         titles.addView(subtitle);
         head.addView(titles, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
-        LinearLayout buttons = new LinearLayout(this);
-        LinearLayout hb = new LinearLayout(this);
-        refreshBtn = (FrameLayout) iconButton(R.drawable.ic_refresh, v -> { if (!installing) load(); });
-        hb.addView(refreshBtn);
-        View gap = new View(this);
-        hb.addView(gap, new LinearLayout.LayoutParams(dp(12), 1));
-        View gear = iconButton(R.drawable.ic_gear, v -> showSettings());
-        gear.setContentDescription(L.s(R.string.settings));   // 0.3.3: per l'accessibilita' e per MG4 Collaudo
-        hb.addView(gear);
-        FrameLayout.LayoutParams hbp = new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL);
-        hbp.rightMargin = Math.max(0, xEdge + xSize + xGap - dp(22) - dp(6));   // aggiorna e impostazioni a sinistra della X
-        head.addView(hb, hbp);
         head.setMinimumHeight(dp(52));
         col.addView(head);
 
@@ -739,22 +764,24 @@ public final class StoreActivity extends Activity {
         col.addView(body, bp);
         root.addView(col, new FrameLayout.LayoutParams(-1, -1));
 
-        closeBtn = new FrameLayout(this);
-        GradientDrawable xbg = new GradientDrawable();
-        xbg.setColor(t.chip);
-        xbg.setCornerRadius(22 * s);
-        closeBtn.setBackground(new RippleDrawable(ColorStateList.valueOf(t.day ? 0x22000000 : 0x33FFFFFF), xbg, null));
+        closeBtn = bigButton(R.drawable.ic_close_x, 54, 40, v -> close("tasto X"));
         closeBtn.setContentDescription(L.s(R.string.close));
-        closeBtn.setOnClickListener(v -> close("tasto X"));
-        ImageView xi = new ImageView(this);
-        xi.setImageResource(R.drawable.ic_close_x);
-        xi.setColorFilter(t.sub, PorterDuff.Mode.SRC_IN);
-        xi.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        closeBtn.addView(xi, new FrameLayout.LayoutParams(Math.round(54 * s), Math.round(40 * s), Gravity.CENTER));
         FrameLayout.LayoutParams xp = new FrameLayout.LayoutParams(xSize, xSize, Gravity.TOP | Gravity.END);
         xp.topMargin = xEdge;
         xp.rightMargin = xEdge;
         root.addView(closeBtn, xp);
+        gearBtn = bigButton(R.drawable.ic_gear, 40, 40, v -> showSettings());
+        gearBtn.setContentDescription(L.s(R.string.settings));   // 0.3.3: per l'accessibilita' e per MG4 Collaudo
+        FrameLayout.LayoutParams gp = new FrameLayout.LayoutParams(xSize, xSize, Gravity.TOP | Gravity.END);
+        gp.topMargin = xEdge;
+        gp.rightMargin = xEdge + xSize + xGap;
+        root.addView(gearBtn, gp);
+        refreshBtn = bigButton(0, 40, 40, v -> { if (!installing) load(); });
+        refreshBtn.setContentDescription(L.s(R.string.retry));
+        FrameLayout.LayoutParams rp = new FrameLayout.LayoutParams(xSize, xSize, Gravity.TOP | Gravity.END);
+        rp.topMargin = xEdge;
+        rp.rightMargin = xEdge + 2 * (xSize + xGap);
+        root.addView(refreshBtn, rp);
 
         overlay = new FrameLayout(this);
         overlay.setBackgroundColor(t.shade);
@@ -818,16 +845,6 @@ public final class StoreActivity extends Activity {
 
         int widthDp = getResources().getConfiguration().screenWidthDp - 56;
         int cols = Math.max(2, Math.min(5, widthDp / 260));   // riquadri grandi, leggibili alla guida
-        GridLayout g = new GridLayout(this);
-        g.setColumnCount(cols);
-        g.setUseDefaultMargins(false);
-        for (Item it : shown) {
-            GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
-                    GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
-            lp.width = 0;
-            lp.setMargins(dp(6), dp(6), dp(6), dp(6));
-            g.addView(card(it), lp);
-        }
         ScrollView sv = new ScrollView(this);
         sv.setVerticalScrollBarEnabled(false);
         sv.setClipToPadding(false);
@@ -836,12 +853,62 @@ public final class StoreActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         if (cachedAt > 0) content.addView(offlineBar());
         else if (updates > 0) content.addView(updateBar(updates));
-        content.addView(g, new LinearLayout.LayoutParams(-1, -2));
+        // 0.4.5: una sezione per autore (profilo GitHub): in cima ernestomicco2026-cell, poi gli altri in ordine
+        // alfabetico, separati da una riga. Le sezioni senza app per questo modello d'auto non ci sono.
+        boolean first = true;
+        for (java.util.Map.Entry<String, List<Item>> sec : Terzi.byAuthor(shown).entrySet()) {
+            if (!first) {
+                View line = new View(this);
+                line.setBackgroundColor(t.track);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(1));
+                lp.setMargins(dp(6), dp(22), dp(6), dp(4));
+                content.addView(line, lp);
+            }
+            boolean mine = Terzi.ERNESTO.equals(sec.getKey());
+            int n = 0;
+            for (Item it : sec.getValue()) if (!it.isSelf()) n++;
+            content.addView(sectionHead(sec.getKey(), mine ? L.f(R.string.sec_eco_sub, n) : L.s(R.string.sec_other_sub)));
+            GridLayout g = new GridLayout(this);
+            g.setColumnCount(cols);
+            g.setUseDefaultMargins(false);
+            g.setTag("sezione:" + sec.getKey());
+            for (Item it : sec.getValue()) {
+                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+                        GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
+                lp.width = 0;
+                lp.setMargins(dp(6), dp(6), dp(6), dp(6));
+                g.addView(card(it), lp);
+            }
+            // riga incompleta: celle vuote, cosi' i riquadri hanno la stessa larghezza in tutte le sezioni
+            for (int k = sec.getValue().size(); k % cols != 0; k++) {
+                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+                        GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
+                lp.width = 0;
+                lp.height = 1;
+                lp.setMargins(dp(6), 0, dp(6), 0);
+                g.addView(new View(this), lp);
+            }
+            content.addView(g, new LinearLayout.LayoutParams(-1, -2));
+            first = false;
+        }
         sv.addView(content, new FrameLayout.LayoutParams(-1, -2));
         body.addView(sv, new FrameLayout.LayoutParams(-1, -1));
         gridScroll = sv;
         final int y = gridScrollY;
         if (y > 0) sv.post(() -> sv.scrollTo(0, y));   // la griglia resta dov'era
+    }
+
+    /** 0.4.5: titolo di una sezione della griglia: profilo GitHub e, sotto in piccolo, che cos'e'. */
+    private View sectionHead(String author, String sub) {
+        LinearLayout h = new LinearLayout(this);
+        h.setOrientation(LinearLayout.VERTICAL);
+        h.setPadding(dp(8), dp(14), dp(8), dp(4));
+        h.addView(text(author, 20, t.text, true));
+        TextView s = text(sub, 14, t.sub, false);
+        s.setPadding(0, dp(4), 0, 0);
+        h.addView(s);
+        h.setTag("intestazione:" + author);
+        return h;
     }
 
     /** Striscia sopra la griglia quando si mostra l'ultimo catalogo salvato. */
@@ -883,14 +950,17 @@ public final class StoreActivity extends Activity {
     private void updateRefreshButton() {
         if (refreshBtn == null) return;
         refreshBtn.removeAllViews();
+        int d = Math.round(40 * designScale());   // 0.4.5: disegno 40×40 colore sub, come l'ingranaggio
         if (refreshing) {
-            refreshBtn.addView(spinner(), new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
+            refreshBtn.addView(spinner(), new FrameLayout.LayoutParams(d, d, Gravity.CENTER));
         } else {
             ImageView iv = new ImageView(this);
             iv.setImageResource(R.drawable.ic_refresh);
-            iv.setColorFilter(t.text, PorterDuff.Mode.SRC_IN);
-            refreshBtn.addView(iv, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
+            iv.setColorFilter(t.sub, PorterDuff.Mode.SRC_IN);
+            iv.setTag(R.id.tag_color, t.sub);
+            refreshBtn.addView(iv, new FrameLayout.LayoutParams(d, d, Gravity.CENTER));
         }
+        refreshBtn.setTag(R.id.tag_button, R.drawable.ic_refresh);
     }
 
     private ProgressBar spinner() {
@@ -922,9 +992,19 @@ public final class StoreActivity extends Activity {
         iv.setImageResource(R.drawable.ic_refresh);
         iv.setColorFilter(t.text, PorterDuff.Mode.SRC_IN);
         bar.addView(iv, new LinearLayout.LayoutParams(dp(24), dp(24)));
-        TextView tx = text(L.f(R.string.updates_available, n), 16, t.text, true);
-        tx.setPadding(dp(14), 0, dp(14), 0);
-        bar.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+        // 0.4.5: sotto il numero, l'elenco delle app da aggiornare diviso per autore come la griglia
+        LinearLayout txc = new LinearLayout(this);
+        txc.setOrientation(LinearLayout.VERTICAL);
+        txc.setPadding(dp(14), 0, dp(14), 0);
+        txc.addView(text(L.f(R.string.updates_available, n), 16, t.text, true));
+        List<Item> upd = new ArrayList<>();
+        for (Item it : items) if (it.state == Item.UPDATE) upd.add(it);
+        TextView list = text(Terzi.updatesText(upd), 13, t.sub, false);
+        list.setPadding(0, dp(4), 0, 0);
+        list.setMaxLines(2);
+        list.setEllipsize(TextUtils.TruncateAt.END);
+        txc.addView(list);
+        bar.addView(txc, new LinearLayout.LayoutParams(0, -2, 1));
         TextView b = text(L.s(R.string.update_all), 15, installing ? t.sub : t.onText, true);
         b.setGravity(Gravity.CENTER);
         b.setPadding(dp(22), 0, dp(22), 0);
@@ -946,13 +1026,20 @@ public final class StoreActivity extends Activity {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setPadding(dp(22), dp(22), dp(22), dp(22));
-        c.setBackground(pressable(t.panel, 20));
+        c.setBackground(it.isThirdParty() ? framed(t.panel, 20) : pressable(t.panel, 20));   // 0.4.5: bordo sottile
         c.setOnClickListener(v -> showDetail(it));
 
         c.addView(iconBox(it, 80), new LinearLayout.LayoutParams(dp(80), dp(80)));
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, -2);
         np.topMargin = dp(16);
         c.addView(nameRow(it, 20), np);
+        if (it.isThirdParty()) {   // 0.4.5: sotto il nome, in piccolo, "di jamakr4"
+            TextView by = text(L.f(R.string.by_author, it.author), 14, t.sub, false);
+            by.setSingleLine(true);
+            by.setEllipsize(TextUtils.TruncateAt.END);
+            by.setPadding(0, dp(3), 0, 0);
+            c.addView(by);
+        }
         TextView ver = text(it.version, 15, t.sub, false);
         ver.setPadding(0, dp(4), 0, 0);
         ver.setSingleLine(true);
@@ -988,6 +1075,10 @@ public final class StoreActivity extends Activity {
     /** Conferma prima di togliere un'app: un tocco sbagliato durante la guida non deve cancellarla. */
     private void askUninstall(final Item it) {
         if (installing) return;
+        if (Terzi.warnBeforeUninstall(it)) {   // 0.4.5: MG4 360 Camera App di jamakr4
+            askUninstallCam(it);
+            return;
+        }
         detail = null;
         settingsOpen = false;
         overlay.removeAllViews();
@@ -1017,6 +1108,35 @@ public final class StoreActivity extends Activity {
         rp.topMargin = dp(24);
         p.addView(row, rp);
         openOverlay(p, 0.45f, -1);
+    }
+
+    /**
+     * 0.4.5: prima di togliere MG4 360 Camera App (com.drivehub.kamera) l'avvertenza di usare Parking → Restore OEM
+     * camera dentro l'app, con «Apri l'app» (la apre per farlo) e «Disinstalla comunque». Lo Store non tocca la
+     * telecamera originale e non accende ne' spegne ricevitori: avvisa e basta.
+     */
+    private void askUninstallCam(final Item it) {
+        detail = null;
+        settingsOpen = false;
+        overlay.removeAllViews();
+        LinearLayout p = sheet();
+        p.addView(text(L.f(R.string.uninstall_confirm, it.name), 21, t.text, true));
+        TextView body = text(L.s(R.string.cam360_restore), 16, t.sub, false);   // voce normale, senza triangolo
+        body.setLineSpacing(0, 1.25f);
+        body.setPadding(0, dp(12), 0, 0);
+        p.addView(body);
+        Diag.line("store.disinstalla", it.id + " · avvertenza Restore OEM camera mostrata");
+        p.addView(twoButtons(L.s(R.string.open_app), true, v -> {
+            closeOverlay();
+            Diag.line("store.disinstalla", it.id + " · avvertenza: Apri l'app");
+            Intent i = getPackageManager().getLaunchIntentForPackage(it.pkg);
+            if (i != null) startActivity(i);
+        }, L.s(R.string.uninstall_anyway), Theme.DANGER, 0xFFFFFFFF, v -> {
+            closeOverlay();
+            Diag.line("store.disinstalla", it.id + " · avvertenza: Disinstalla comunque");
+            uninstall(it);
+        }));
+        openOverlay(p, 0.5f, -1);
     }
 
     private void uninstall(final Item it) {
@@ -1056,6 +1176,7 @@ public final class StoreActivity extends Activity {
         it.refresh(getPackageManager());
         Diag.line("store.disinstalla", it.id + " · " + (ok ? "riuscita" : "NON riuscita · " + code));
         if (ok) prefs.edit().remove(alphaKey(it)).apply();   // 0.4.0: la scelta ALPHA si dimentica
+        if (ok) Terzi.forget(prefs, it);   // 0.4.5: firma delle app di altri autori dimenticata
         if (!ok) toast(L.s(R.string.uninstall_failed) + " · " + code);
         refreshViews();
         then.run();
@@ -1105,8 +1226,32 @@ public final class StoreActivity extends Activity {
             tt.addView(text(L.f(R.string.installed_ver, it.installedVersion), 14, t.sub, false));
         }
         top.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
-        top.addView(iconButton(R.drawable.ic_close, v -> closeOverlay()));
+        top.addView(smallClose(v -> closeOverlay()));   // 0.4.5: TASTO PICCOLO della regola comune
         p.addView(top);
+
+        if (it.isThirdParty()) {   // 0.4.5: autore, licenza, codice sorgente e una voce "Da sapere" (8 lingue)
+            LinearLayout info = new LinearLayout(this);
+            info.setOrientation(LinearLayout.VERTICAL);
+            info.setPadding(0, dp(12), 0, 0);
+            info.addView(infoLine(L.s(R.string.author_label), it.author));
+            if (!it.license.isEmpty()) info.addView(infoLine(L.s(R.string.license_label), it.license));
+            String src = Terzi.repoText(it);
+            if (!src.isEmpty()) {
+                TextView link = infoLine(L.s(R.string.source_label), src);
+                final Intent web = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://" + src));
+                if (web.resolveActivity(getPackageManager()) != null) link.setOnClickListener(v -> startActivity(web));
+                info.addView(link);
+            }
+            p.addView(info);
+            TextView kh = text(L.s(R.string.notes_label), 16, t.text, true);
+            kh.setPadding(0, dp(16), 0, dp(4));
+            p.addView(kh);
+            String know = L.f(R.string.third_notice, it.author, it.license.isEmpty() ? "?" : it.license)
+                    + (Terzi.warnBeforeUninstall(it) ? " " + L.s(R.string.cam360_only) + " " + L.s(R.string.cam360_restore) : "");
+            TextView kt = text(know, 15, t.sub, false);
+            kt.setLineSpacing(0, 1.25f);
+            p.addView(kt);
+        }
 
         if (it.alpha) {   // 0.4.0: riga di avviso piccola sopra le note
             LinearLayout an = new LinearLayout(this);
@@ -1124,7 +1269,9 @@ public final class StoreActivity extends Activity {
         hp.topMargin = dp(it.alpha ? 10 : 20);
         p.addView(h, hp);
         ScrollView sv = new ScrollView(this);
-        TextView notes = text(it.notes.isEmpty() ? L.s(R.string.no_notes) : it.notes, 15, t.sub, false);
+        // 0.4.5: per le app di altri autori l'avviso e' gia' nel riquadro (tradotto): non si ripete nelle note
+        String nt = it.isThirdParty() && !it.notice.isEmpty() ? it.notes.replace(it.notice, "").trim() : it.notes;
+        TextView notes = text(nt.isEmpty() ? L.s(R.string.no_notes) : nt, 15, t.sub, false);
         notes.setLineSpacing(0, 1.25f);
         sv.addView(notes);
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, 0, 1);
@@ -1140,6 +1287,8 @@ public final class StoreActivity extends Activity {
     // ---------------------------------------------------------------- 0.4.0: impostazioni sul modello comune
 
     private static final int SEC_UPDATES = 0, SEC_LOOK = 1, SEC_SYSTEM = 2;
+    /** 0.4.5: pagina della licenza, dentro Sistema (nel menu resta evidenziato Sistema). */
+    private static final int SEC_LICENSE = 3;
     /** Sezione aperta nelle impostazioni (resta la stessa riaprendole). */
     private int settingsSection = SEC_UPDATES;
     /** Impostazioni aperte (per ridisegnarle dopo un cambio di lingua o tema). */
@@ -1154,10 +1303,8 @@ public final class StoreActivity extends Activity {
         detail = null;
         settingsOpen = true;
         overlay.removeAllViews();
-        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        float s = Math.min(dm.widthPixels / 1920f, dm.heightPixels / 720f);
-        if (s <= 0) s = 1;
-        int xSize = Math.round(72 * s), xEdge = Math.round(60 * s);
+        float s = designScale();
+        int xEdge = Math.round(EDGE_PX * s);
 
         FrameLayout screen = new FrameLayout(this);
         screen.setBackgroundColor(t.bg);
@@ -1185,7 +1332,7 @@ public final class StoreActivity extends Activity {
         items.setOrientation(LinearLayout.VERTICAL);
         for (int i = 0; i < names.length; i++) {
             final int idx = i;
-            boolean on = i == settingsSection;
+            boolean on = i == settingsSection || (settingsSection == SEC_LICENSE && i == SEC_SYSTEM);
             FrameLayout item = new FrameLayout(this);
             item.setBackground(pressable(on ? t.chip : t.menu, 20));
             item.setContentDescription(L.s(names[i]));
@@ -1256,14 +1403,22 @@ public final class StoreActivity extends Activity {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(44), dp(34), dp(44), 0);
-        TextView head = oneLine(text(L.s(names[settingsSection]), 28, t.text, true));
-        head.setGravity(Gravity.CENTER_VERTICAL);
-        // la X sta a 60 px dai bordi dello schermo: il titolo occupa la stessa fascia e non ci va sotto
-        int headTop = Math.max(0, xEdge - dp(20) - dp(34));
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, xSize);
-        hp.topMargin = headTop;
-        hp.rightMargin = xSize + dp(16);
-        content.addView(head, hp);
+        // 0.4.5 regola comune: intestazione con il titolo e, a destra del titolo, la X piccola (cerchio 64)
+        LinearLayout headRow = new LinearLayout(this);
+        headRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView head = oneLine(text(L.s(settingsSection == SEC_LICENSE ? R.string.license_label : names[settingsSection]),
+                28, t.text, true));
+        headRow.addView(head, new LinearLayout.LayoutParams(0, -2, 1));
+        FrameLayout settingsClose = smallClose(v -> {
+            if (settingsSection == SEC_LICENSE) {   // dalla licenza si torna a Sistema
+                settingsSection = SEC_SYSTEM;
+                showSettings();
+            } else closeOverlay();
+        });
+        headRow.addView(settingsClose);
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
+        hp.topMargin = Math.max(0, xEdge - dp(20) - dp(34));
+        content.addView(headRow, hp);
         ScrollView sv = new ScrollView(this);
         sv.setVerticalScrollBarEnabled(false);
         sv.setClipToPadding(false);
@@ -1275,7 +1430,9 @@ public final class StoreActivity extends Activity {
         card.addView(content, new LinearLayout.LayoutParams(0, -1, 1));
 
         checkBox = null;
-        if (settingsSection == SEC_UPDATES) {
+        if (settingsSection == SEC_LICENSE) {
+            licenseContent(col);
+        } else if (settingsSection == SEC_UPDATES) {
             LinearLayout c1 = settingsCard();
             c1.addView(settingsRow(L.s(R.string.data_ask), L.s(R.string.data_ask_sub),
                     toggle(prefs.getBoolean("data_ask", true), on -> {
@@ -1345,6 +1502,17 @@ public final class StoreActivity extends Activity {
             checkBox.setPadding(dp(28), 0, dp(28), dp(14));
             c1.addView(checkBox);
             col.addView(c1, new LinearLayout.LayoutParams(-1, -2));
+            // 0.4.5: Licenza (GNU GPL-3.0 o successive), sopra Disinstalla
+            LinearLayout cl = settingsCard();
+            cl.addView(settingsRow(L.s(R.string.license_label), L.s(R.string.license_sub),
+                    rowButton(L.s(R.string.license_label), t.panel, t.text, v -> {
+                        Diag.line("store.impostazioni", "licenza aperta");
+                        settingsSection = SEC_LICENSE;
+                        showSettings();
+                    }), true));
+            LinearLayout.LayoutParams clp2 = new LinearLayout.LayoutParams(-1, -2);
+            clp2.topMargin = dp(20);
+            col.addView(cl, clp2);
             // Disinstalla in rosso, in fondo a Sistema
             LinearLayout c2 = settingsCard();
             c2.addView(settingsRow(L.s(R.string.uninstall_store), L.s(R.string.uninstall_store_sub),
@@ -1354,26 +1522,81 @@ public final class StoreActivity extends Activity {
             col.addView(c2, c2p);
         }
 
-        // X per chiudere: stesso punto e stessa misura della schermata principale (come MG4 Clima)
-        FrameLayout x = new FrameLayout(this);
-        GradientDrawable xbg = new GradientDrawable();
-        xbg.setColor(t.chip);
-        xbg.setCornerRadius(22 * s);
-        x.setBackground(new RippleDrawable(ColorStateList.valueOf(t.day ? 0x22000000 : 0x33FFFFFF), xbg, null));
-        x.setContentDescription(L.s(R.string.close));
-        x.setOnClickListener(v -> closeOverlay());
-        ImageView xi = new ImageView(this);
-        xi.setImageResource(R.drawable.ic_close_x);
-        xi.setColorFilter(t.sub, PorterDuff.Mode.SRC_IN);
-        x.addView(xi, new FrameLayout.LayoutParams(Math.round(54 * s), Math.round(40 * s), Gravity.CENTER));
-        FrameLayout.LayoutParams xp = new FrameLayout.LayoutParams(xSize, xSize, Gravity.TOP | Gravity.END);
-        xp.topMargin = xEdge;
-        xp.rightMargin = xEdge;
-        screen.addView(x, xp);
-
         overlay.addView(screen, new FrameLayout.LayoutParams(-1, -1));
         overlay.setVisibility(View.VISIBLE);
         showChecks();   // dopo l'aggancio alla finestra
+    }
+
+    /**
+     * 0.4.5 regola comune: pagina Licenza (senza internet). Copyright, software libero GNU GPL-3.0 o successive,
+     * nessuna garanzia, indirizzo del codice sorgente (solo testo), tasto per il testo completo (assets/LICENSE,
+     * in inglese come l'originale) e parti di terzi.
+     */
+    private void licenseContent(LinearLayout col) {
+        LinearLayout c = settingsCard();
+        c.setPadding(dp(28), dp(24), dp(28), dp(24));
+        c.addView(text(L.f(R.string.license_copyright, L.s(R.string.app_name)), 19, t.text, true));
+        TextView free = text(L.s(R.string.license_free), 16, t.sub, false);
+        free.setLineSpacing(0, 1.25f);
+        free.setPadding(0, dp(12), 0, 0);
+        c.addView(free);
+        TextView nw = text(L.s(R.string.license_nowarranty), 16, t.sub, false);
+        nw.setPadding(0, dp(8), 0, 0);
+        c.addView(nw);
+        TextView src = text(L.s(R.string.source_label) + ": " + Licenza.SOURCE, 16, t.text, false);
+        src.setPadding(0, dp(12), 0, 0);
+        c.addView(src);
+        TextView read = rowButton(L.s(R.string.license_read), t.panel, t.text, v -> showLicenseText());
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-2, dp(60));
+        rp.topMargin = dp(18);
+        c.addView(read, rp);
+        col.addView(c, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.topMargin = dp(26);
+        col.addView(settingsLabel(L.s(R.string.license_third_head)), lp);
+        LinearLayout c3 = settingsCard();
+        c3.setPadding(dp(28), dp(20), dp(28), dp(20));
+        TextView tp = text(L.s(R.string.license_no_third), 16, t.sub, false);
+        tp.setLineSpacing(0, 1.25f);
+        c3.addView(tp);
+        TextView mk = text(L.s(R.string.license_marks), 16, t.sub, false);
+        mk.setPadding(0, dp(8), 0, 0);
+        c3.addView(mk);
+        LinearLayout.LayoutParams c3p = new LinearLayout.LayoutParams(-1, -2);
+        c3p.topMargin = dp(12);
+        col.addView(c3, c3p);
+    }
+
+    /** 0.4.5: testo completo della licenza (assets/LICENSE), schermata scorrevole con la X piccola. */
+    private void showLicenseText() {
+        String txt = Licenza.read(this);
+        Diag.line("store.licenza", "testo completo " + (txt.isEmpty() ? "NON leggibile" : "aperto · " + txt.length() + " caratteri"));
+        FrameLayout screen = new FrameLayout(this);
+        screen.setBackgroundColor(t.bg);
+        screen.setClickable(true);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(rounded(t.panel, 28));
+        card.setPadding(dp(44), dp(24), dp(36), 0);
+        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-1, -1);
+        clp.setMargins(dp(20), dp(20), dp(20), dp(20));
+        screen.addView(card, clp);
+        LinearLayout headRow = new LinearLayout(this);
+        headRow.setGravity(Gravity.CENTER_VERTICAL);
+        headRow.addView(oneLine(text("GNU General Public License v3", 26, t.text, true)), new LinearLayout.LayoutParams(0, -2, 1));
+        headRow.addView(smallClose(v -> showSettings()));
+        card.addView(headRow);
+        ScrollView sv = new ScrollView(this);
+        sv.setPadding(0, dp(14), 0, dp(24));
+        sv.setClipToPadding(false);
+        TextView body = text(txt.isEmpty() ? Licenza.SPDX : txt, 15, t.sub, false);
+        body.setTypeface(Typeface.MONOSPACE);
+        body.setLineSpacing(0, 1.15f);
+        sv.addView(body);
+        card.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
+        overlay.removeAllViews();
+        overlay.addView(screen, new FrameLayout.LayoutParams(-1, -1));
+        overlay.setVisibility(View.VISIBLE);
     }
 
     private LinearLayout settingsCard() {
@@ -1420,7 +1643,7 @@ public final class StoreActivity extends Activity {
     private TextView rowButton(String label, int bg, int fg, View.OnClickListener l) {
         TextView b = text(label, 18, fg, true);
         b.setGravity(Gravity.CENTER);
-        b.setSingleLine(true);
+        b.setMaxLines(1);   // 0.4.5: come setSingleLine, ma disegnato anche negli screenshot Robolectric
         b.setPadding(dp(26), 0, dp(26), 0);
         b.setBackground(pressable(bg, 16));
         b.setOnClickListener(l);
@@ -1598,6 +1821,11 @@ public final class StoreActivity extends Activity {
      * Bordo e fondo nel giallo BETA della palette (fondo al 10%), testi nei colori del tema.
      */
     private View alphaWarning() {
+        return warningBox(L.s(R.string.alpha_warn_title), L.s(R.string.alpha_warn_text));
+    }
+
+    /** Riquadro giallo con il triangolo (0.4.3), usato anche per l'avvertenza delle app di altri autori (0.4.5). */
+    private View warningBox(String title, String body) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.HORIZONTAL);
         box.setGravity(Gravity.CENTER_VERTICAL);
@@ -1611,8 +1839,8 @@ public final class StoreActivity extends Activity {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(16), 0, 0, 0);
-        col.addView(text(L.s(R.string.alpha_warn_title), 16, t.text, true));
-        TextView ws = text(L.s(R.string.alpha_warn_text), 14, t.sub, false);
+        col.addView(text(title, 16, t.text, true));
+        TextView ws = text(body, 14, t.sub, false);
         ws.setLineSpacing(0, 1.25f);
         ws.setPadding(0, dp(5), 0, 0);
         col.addView(ws);
@@ -1685,6 +1913,9 @@ public final class StoreActivity extends Activity {
         showChecks();
         Diag.line("controllo", (auto ? "automatico (prima apertura della " + BuildInfo.VERSION + ")" : "a mano") + " · inizio");
         final List<Controlli.Esito> all = new ArrayList<>(Controlli.onScreen(this, closeBtn, t, prefs));
+        all.add(Controlli.tasti(this, closeBtn, gearBtn, refreshBtn, smallClose(v -> { }), t, designScale()));   // 0.4.5
+        all.add(Controlli.terzi(prefs, getPackageManager(), items));   // 0.4.5
+        all.add(Controlli.licenza(this));   // 0.4.5
         final List<Item> catalogCopy = new ArrayList<>(items);
         try {
             net.execute(() -> {
@@ -1821,15 +2052,67 @@ public final class StoreActivity extends Activity {
         return f;
     }
 
-    private View iconButton(int res, View.OnClickListener l) {
+    /** 0.4.5: riga "Etichetta: valore" della scheda (autore, licenza, codice sorgente). */
+    private TextView infoLine(String label, String value) {
+        TextView v = text(label + ": " + value, 14, t.sub, false);
+        v.setPadding(0, dp(3), 0, dp(3));
+        v.setSingleLine(true);
+        v.setEllipsize(TextUtils.TruncateAt.END);
+        return v;
+    }
+
+    /** Scala del disegno 1920×720 (densita' 1 sull'auto): le misure della regola comune sono in px di quello schermo. */
+    private float designScale() {
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        float s = Math.min(dm.widthPixels / 1920f, dm.heightPixels / 720f);
+        return s <= 0 ? 1 : s;
+    }
+
+    /**
+     * 0.4.5 regola comune, TASTO GRANDE: riquadro 72×72, angoli 22, fondo chip, disegno al centro colore sub
+     * (X 54×40, ingranaggio e aggiorna 40×40). Zona di tocco = il riquadro.
+     */
+    private FrameLayout bigButton(int res, int wPx, int hPx, View.OnClickListener l) {
+        float s = designScale();
         FrameLayout f = new FrameLayout(this);
-        f.setBackground(pressable(t.panel, 14));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(t.chip);
+        bg.setCornerRadius(22 * s);
+        f.setBackground(new RippleDrawable(ColorStateList.valueOf(t.day ? 0x22000000 : 0x33FFFFFF), bg, null));
+        f.setOnClickListener(l);
+        if (res != 0) {
+            ImageView iv = new ImageView(this);
+            iv.setImageResource(res);
+            iv.setColorFilter(t.sub, PorterDuff.Mode.SRC_IN);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            iv.setTag(R.id.tag_color, t.sub);
+            f.addView(iv, new FrameLayout.LayoutParams(Math.round(wPx * s), Math.round(hPx * s), Gravity.CENTER));
+        }
+        f.setTag(R.id.tag_button, res);
+        return f;
+    }
+
+    /**
+     * 0.4.5 regola comune, TASTO PICCOLO (X di schede, impostazioni e finestre sopra la schermata): cerchio 64, fondo
+     * chip, ic_close del launcher (viewport 24, tratto 1.8) da 30 al centro, colore text.
+     */
+    private FrameLayout smallClose(View.OnClickListener l) {
+        float s = designScale();
+        FrameLayout f = new FrameLayout(this);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setShape(GradientDrawable.OVAL);
+        bg.setColor(t.chip);
+        f.setBackground(new RippleDrawable(ColorStateList.valueOf(t.day ? 0x22000000 : 0x33FFFFFF), bg, null));
+        f.setContentDescription(L.s(R.string.close));
         f.setOnClickListener(l);
         ImageView iv = new ImageView(this);
-        iv.setImageResource(res);
+        iv.setImageResource(R.drawable.ic_close);
         iv.setColorFilter(t.text, PorterDuff.Mode.SRC_IN);
-        f.addView(iv, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-        f.setLayoutParams(new LinearLayout.LayoutParams(dp(52), dp(52)));
+        iv.setTag(R.id.tag_color, t.text);
+        f.addView(iv, new FrameLayout.LayoutParams(Math.round(30 * s), Math.round(30 * s), Gravity.CENTER));
+        int d = Math.round(64 * s);
+        f.setLayoutParams(new LinearLayout.LayoutParams(d, d));
+        f.setTag(R.id.tag_button, R.drawable.ic_close);
         return f;
     }
 
@@ -1877,6 +2160,14 @@ public final class StoreActivity extends Activity {
         d.setColor(color);
         d.setCornerRadius(dp(rDp));
         return d;
+    }
+
+    /** 0.4.5: come pressable, con un bordo sottile colore "track" (riquadri delle app di altri autori). */
+    private RippleDrawable framed(int color, float rDp) {
+        GradientDrawable g = rounded(color, rDp);
+        g.setStroke(dp(2), t.track);
+        int ripple = t.day ? 0x22000000 : 0x33FFFFFF;
+        return new RippleDrawable(ColorStateList.valueOf(ripple), g, rounded(0xFFFFFFFF, rDp));
     }
 
     private RippleDrawable pressable(int color, float rDp) {

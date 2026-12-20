@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.store;
 
 import android.content.pm.PackageInfo;
@@ -27,6 +29,15 @@ public final class Item {
      */
     public final boolean alpha;
     public final int iconRes;
+    /**
+     * 0.4.5: profilo GitHub dell'autore (sezione nella griglia). Dal catalogo ("autore"); per i cataloghi vecchi il
+     * proprietario del repository; le voci senza repository sono di Ernesto.
+     */
+    public final String author;
+    /** 0.4.5: repository GitHub ("proprietario/nome", vuoto se non c'e'), licenza e certificato di firma dal catalogo. */
+    public final String repo, license, cert;
+    /** 0.4.5: avviso fisso del catalogo (gia' anche dentro le note, per gli Store vecchi). */
+    public final String notice;
 
     /**
      * 0.4.2: edizioni della stessa versione con firme diverse (es. Task Manager "sistema" e "normale"). Vuoto per le
@@ -78,6 +89,13 @@ public final class Item {
         iconSha = o.optString("icona_sha");
         beta = o.optBoolean("beta", false);
         alpha = o.optBoolean("alpha", false);
+        repo = o.optString("repo");
+        String a = o.optString("autore");
+        if (a.isEmpty()) a = repo.contains("/") ? repo.substring(0, repo.indexOf('/')) : Terzi.ERNESTO;
+        author = a;
+        license = o.optString("licenza");
+        notice = o.optString("avviso");
+        cert = o.optString("certificato").toLowerCase(java.util.Locale.ROOT);
         JSONArray ed = o.optJSONArray("edizioni");
         for (int i = 0; ed != null && i < ed.length(); i++) {
             JSONObject e = ed.optJSONObject(i);
@@ -195,6 +213,11 @@ public final class Item {
         } catch (Throwable e) {
             return null;
         }
+    }
+
+    /** 0.4.5: app di un altro autore (non dell'ecosistema di Ernesto): bordo sottile, firma ricordata, scheda con licenza. */
+    public boolean isThirdParty() {
+        return !Terzi.ERNESTO.equalsIgnoreCase(author);
     }
 
     /** E' lo Store stesso? Si aggiorna per ultimo e compare solo quando c'e' una versione nuova. */

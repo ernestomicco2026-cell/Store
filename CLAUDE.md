@@ -56,6 +56,10 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
   nei launcher.
 - Aggiornare la cartella `ProgettiMG4/Store/Occorrente` (HANDOFF, consegne, sorgenti senza chiavi, prompt, collaudo).
 - Alla fine: controllo del codice (`javac -Xlint:all`, rilettura delle modifiche) con la tabella degli errori.
+- Prove: `python3 tools/prova_aggiorna.py`, `python3 tools/prova_spdx.py`, `python3 tools/i18n.py` (controllo dei
+  testi, 0 problemi) e, dopo `./build.sh`, `prove/robolectric/esegui.sh` (scrive le schermate in `screenshots/`).
+- Regola comune X e ingranaggio: tasti grandi 72×72 a 40 px dai bordi (verifica.tasti); X piccola (cerchio 64) in
+  schede, impostazioni e finestre sopra.
 
 ## Come compilare
 ```bash
@@ -76,8 +80,14 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
 
 ## Regole del catalogo
 - Solo l'ultima versione di ogni app. Niente APK di altri autori senza consenso. Radio Fix fuori.
+- App di altri autori (0.4.5): voce con `autore` (o il proprietario del repo), `licenza`, `avviso`; per le Release
+  `solo_stabili` se si vogliono solo le versioni stabili con l'impronta sha256 di GitHub. Nello Store hanno una sezione
+  per autore, bordo sottile, firma ricordata alla prima installazione (APP-4 se cambia). Oggi: MG4 360 Camera App di
+  jamakr4 (com.drivehub.kamera, solo SWI68 e SWI133, consenso dato a Ernesto). Si distribuisce solo l'APK delle sue
+  Release, senza modificarlo. Vietato aprire, copiare o tradurre codice di MG4Dash, MG4 Link o MG4 Control.
 - La build da banco con il riconoscimento dell'auto sbloccato non si pubblica mai.
 - Etichette: `beta` (giallo), `alpha` (arancio, conferma prima di installare).
 
 ## Licenza
-- Il codice è con licenza GNU GPL-3.0 (file `LICENSE`, paragrafo nel README): non toglierli. Il codice sorgente resta pubblico.
+- Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima
+  ai file di codice): non toglierli. Il codice sorgente resta pubblico.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 # Compila lo Store MG4 senza Gradle: testi -> aapt2 -> javac -> D8 -> firma (stessa chiave platform del launcher).
 # Uso: ./build.sh
 # tools/app-key.txt (chiave del Worker "store", non inclusa nel repository): senza, l'APK compila lo stesso ma
@@ -101,9 +103,13 @@ python3 "$T/i18n.py"
 
 echo "==> risorse (aapt2)"
 "$T/aapt2" compile --dir "$APP/res" -o "$OUT/res/compiled.zip"
+# 0.4.5: il testo completo della licenza (copia di LICENSE) va dentro l'APK, in assets/
+mkdir -p "$OUT/assets"
+cp "$ROOT/LICENSE" "$OUT/assets/LICENSE"
 "$T/aapt2" link -I "$ANDROID_JAR" --manifest "$APP/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 28 \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+  -A "$OUT/assets" \
   --java "$OUT/gen" -o "$OUT/base.apk" "$OUT/res/compiled.zip"
 
 echo "==> chiavi (Store e ponte dei log) e versione"

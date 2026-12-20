@@ -1,7 +1,7 @@
 {
-  "version": "0.4.4",
-  "apk": "releases/MG4Store-0.4.4.apk",
-  "size": 141012,
-  "sha256": "a59fd243d87551aec6c160446f4a7aadd2c0e9e4ada9a9480bc15708267fbc5f",
-  "notes": "Controllo di dimensione e sha256 prima di ogni installazione (APP-3 se diversi); togliendo MG4 Vista la telecamera originale torna a funzionare in retromarcia."
+  "version": "0.4.5",
+  "apk": "releases/MG4Store-0.4.5.apk",
+  "size": 173840,
+  "sha256": "2ef5567c9885d043e4f1a7900ebda8184fe6da9e3be529b14cb9c643c95627d2",
+  "notes": "App divise per autore e prima app di un altro autore (MG4 360 Camera App di jamakr4, solo SWI68 e SWI133) con firma ricordata; tasti X e ingranaggio più grandi; voce Licenza nelle impostazioni."
 }

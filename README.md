@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.4.4.apk"><img alt="Scarica / Download 0.4.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.4.5.apk"><img alt="Scarica / Download 0.4.5" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.5-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -30,6 +30,18 @@
 
 <table>
 <tr>
+<td width="50%" valign="top"><img src="screenshots/autori-giorno.png" alt="Griglia divisa per autore, tema giorno" width="100%"><br>
+<sub><b>App divise per autore</b>: in cima l'ecosistema, sotto gli altri autori · <i><b>Apps by author</b>: the ecosystem first, other authors below</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/autori-notte.png" alt="Griglia divisa per autore, tema notte" width="100%"><br>
+<sub><b>Tema notte</b> · <i><b>Night theme</b></i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/terzi.png" alt="Scheda di un'app di un altro autore: autore, licenza, codice sorgente e avvertenza" width="100%"><br>
+<sub><b>App di un altro autore</b>: autore, licenza, codice sorgente · <i><b>App by another author</b>: author, license, source code</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-notte.png" alt="Impostazioni, Sistema, con la voce Licenza" width="100%"><br>
+<sub><b>Sistema</b>: log, controllo funzioni, licenza · <i><b>System</b>: logs, function check, license</i></sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="screenshots/dettaglio.png" alt="Dettaglio di un'app con le novità della versione (simulazione)" width="100%"><br>
 <sub><b>Dettaglio</b>: versione, dimensione, versione installata e novità · <i><b>Details</b>: version, size, installed version and what's new</i></sub></td>
 <td width="50%" valign="top"><img src="screenshots/impostazioni.png" alt="Impostazioni: Aggiornamenti, Aspetto e lingua, Sistema (simulazione)" width="100%"><br>
@@ -43,7 +55,7 @@
 </tr>
 </table>
 
-<sub>Simulazioni della grafica: versioni e app sono di esempio · Design mock-ups: versions and apps are examples.</sub>
+<sub>Le prime quattro sono schermate vere dell'app (prova Robolectric a 1920×720), le altre simulazioni della grafica · The first four are real app screens (Robolectric test at 1920×720), the others design mock-ups.</sub>
 
 ---
 
@@ -72,6 +84,7 @@ already there: the launcher installs it by itself.
 | **MG4 Energia** | Ricarica, programmazione e consumi · charging, schedule and consumption | SWI68, SWI69, SWI132, SWI133 | [MG4-Energy](https://github.com/ernestomicco2026-cell/MG4-Energy) |
 | **MG4 Radio** | Radio FM e DAB · FM and DAB radio | SWI68, SWI69, SWI132, SWI133 | [MG4-Radio](https://github.com/ernestomicco2026-cell/MG4-Radio) |
 | **MG4 ADB** | Accende e spegne l'ADB · turns ADB on and off | SWI68, SWI69, SWI132, SWI133 | [MG4-ADB](https://github.com/ernestomicco2026-cell/MG4-ADB) |
+| **MG4 360 Camera App** · di **jamakr4** / by **jamakr4** | Telecamera 360° (app di un altro autore, licenza GPL-3.0, non fa parte dell'ecosistema) · 360° camera (app by another author, GPL-3.0 license, not part of the ecosystem) | solo / only SWI68, SWI133 | [jamakr4/MG4-360-Camera-App](https://github.com/jamakr4/MG4-360-Camera-App) |
 
 Lo store prende sempre l'ultima versione pubblicata nel repository di ogni app, di solito entro un'ora dall'uscita.
 The store always offers the latest version published in each app's repository, usually within an hour of release.
@@ -121,7 +134,7 @@ cartella [`releases/`](releases/). Si installa come una normale app, in due modi
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.4.4.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.4.5.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -134,7 +147,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.4.4.apk
+adb install -r -f MG4Store-0.4.5.apk
 ```
 
 ### Aggiornamenti
@@ -201,12 +214,15 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.4.4
-- **Controllo dell'APK prima di installare**: lo store confronta dimensione e sha256 di ogni app scaricata (Store
-  compreso) con quelli del catalogo. Se non sono uguali non la installa e mostra il codice **APP-3**.
-- **MG4 Vista tolta dallo store**: prima di disinstallarla lo store fa rimettere a posto la telecamera originale,
-  così in retromarcia si apre di nuovo anche senza il launcher.
-- Compilazione più semplice: gli strumenti mancanti si scaricano da soli, con controllo.
+#### 0.4.5
+- **App divise per autore**: la griglia si divide in sezioni, una per profilo GitHub. In cima le app dell'ecosistema
+  (ernestomicco2026-cell), sotto, separate da una riga, quelle di altri autori, con un bordo sottile. Anche l'elenco
+  degli aggiornamenti è diviso per autore.
+- **Prima app di un altro autore**: MG4 360 Camera App di jamakr4 (licenza GPL-3.0), solo per SWI68 e SWI133. Lo store
+  ricorda la sua firma alla prima installazione e la aggiorna solo se resta la stessa. Prima di disinstallarla ricorda
+  di usare Parking → Restore OEM camera dentro l'app.
+- **Tasti X e ingranaggio** uguali a quelli delle altre app MG4; X piccola nelle schede e nelle impostazioni.
+- **Licenza** in Impostazioni → Sistema: GNU GPL-3.0 o successive, con il testo completo.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -221,6 +237,9 @@ Il progetto si compila senza Gradle, con lo script `build.sh` (aapt2, javac, D8 
 Servono Java (JDK 17 o successivo), Python 3, e `android.jar` (API 28) e `d8.jar` nella cartella `tools/`.
 La chiave che lo store usa per parlare con il server non è nel repository: una copia compilata da altri funziona,
 ma il catalogo non risponde.
+
+Prove: `python3 tools/prova_aggiorna.py` (catalogo e Release), `python3 tools/prova_spdx.py` (riga di licenza nei file)
+e, dopo `./build.sh`, `prove/robolectric/esegui.sh` (griglia per autore, giorno e notte, e schermate del README).
 
 ---
 
@@ -267,7 +286,7 @@ the APK from the [`releases/`](releases/) folder. It installs like a normal app,
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.4.4.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.4.5.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -280,7 +299,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.4.4.apk
+adb install -r -f MG4Store-0.4.5.apk
 ```
 
 ### Updates
@@ -347,12 +366,15 @@ Even just **€2** is a precious help to keep developing and testing new version
 
 ### Changelog
 
-#### 0.4.4
-- **APK check before installing**: the store compares size and sha256 of every downloaded app (Store included)
-  with the catalogue. If they don't match it doesn't install it and shows code **APP-3**.
-- **MG4 Vista removed from the store**: before uninstalling it, the store restores the original camera, so it opens
-  again in reverse even without the launcher.
-- Simpler build: missing tools are downloaded automatically, with checks.
+#### 0.4.5
+- **Apps by author**: the grid is split into sections, one per GitHub profile. The ecosystem apps
+  (ernestomicco2026-cell) come first; below, after a line, those by other authors, with a thin border. The list of
+  updates is split by author too.
+- **First app by another author**: MG4 360 Camera App by jamakr4 (GPL-3.0 license), only for SWI68 and SWI133. The
+  store remembers its signature at the first install and updates it only if it stays the same. Before uninstalling it,
+  it reminds you to use Parking → Restore OEM camera inside the app.
+- **X and gear buttons** the same as in the other MG4 apps; small X in the details and settings.
+- **License** in Settings → System: GNU GPL-3.0 or later, with the full text.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -368,10 +390,13 @@ You need Java (JDK 17 or later), Python 3, and `android.jar` (API 28) and `d8.ja
 The key the store uses to talk to its server isn't in the repository: a copy built by someone else runs, but the
 catalog doesn't answer.
 
+Tests: `python3 tools/prova_aggiorna.py` (catalogue and Releases), `python3 tools/prova_spdx.py` (license line in the
+files) and, after `./build.sh`, `prove/robolectric/esegui.sh` (grid by author, day and night, and the README screens).
+
 ---
 
 ## Licenza / License
 
-**IT:** MG4 Store è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Le app distribuite dallo Store e la WebView mantengono ognuna la propria licenza.
+**IT:** MG4 Store è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Le app distribuite dallo Store e la WebView mantengono ognuna la propria licenza.
 
-**EN:** MG4 Store is free software: the code in this repository is released under the [GNU GPL-3.0](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The apps distributed by the Store and the WebView each keep their own license.
+**EN:** MG4 Store is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The apps distributed by the Store and the WebView each keep their own license.

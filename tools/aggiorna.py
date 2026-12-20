@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """Aggiorna lo store: legge fonti.json, controlla l'ultima versione di ogni app
 nei repository GitHub e copia gli APK nuovi in apk/<id>/, poi riscrive apps.json.
 Se un'app da' errore resta la versione precedente e si passa alla successiva."""
@@ -8,6 +10,23 @@ import glob, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, u
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 0.4.5: proprietario delle app dell'ecosistema; le voci senza repository valgono come sue
+ERNESTO = "ernestomicco2026-cell"
+
+
+def autore(a):
+    """0.4.5: autore della voce = campo "autore" di fonti.json, altrimenti il proprietario del repository,
+    altrimenti (voci senza repository: locale, cartella senza repo) Ernesto."""
+    if a.get("autore"):
+        return a["autore"]
+    repo = a.get("repo") or ""
+    return repo.split("/")[0] if "/" in repo else ERNESTO
+
+
+def impronta_github(asset):
+    """0.4.5: sha256 che GitHub calcola per il file della Release (campo digest "sha256:<hex>"), oppure ""."""
+    d = (asset.get("digest") or "").strip().lower()
+    return d[7:] if d.startswith("sha256:") and len(d) == 71 else ""
 
 
 def richiesta(url, accept="application/vnd.github+json"):
@@ -164,12 +183,18 @@ def da_release(a):
     for rel in api_json(f"/repos/{a['repo']}/releases?per_page=20"):
         if rel.get("draft"):
             continue
+        if a.get("solo_stabili") and rel.get("prerelease"):   # 0.4.5: le pre-release non entrano
+            continue
         for asset in rel.get("assets", []):
             if rx.search(asset["name"]):
                 m = re.search(r"\d[\w.\-]*", rel["tag_name"])
                 info = {"versione": m.group(0) if m else rel["tag_name"], "nome_file": asset["name"],
                         "note": note_brevi(rel.get("body")),
+                        "impronta": impronta_github(asset),
                         "scarica": lambda u=asset["url"]: richiesta(u, "application/octet-stream")}
+                # 0.4.5: con solo_stabili l'impronta di GitHub e' obbligatoria (si confronta dopo lo scaricamento)
+                if a.get("solo_stabili") and not info["impronta"]:
+                    raise RuntimeError(f"{rel['tag_name']}: GitHub non da' l'impronta sha256 del file, versione non accettata")
                 # 0.4.2: app con piu' edizioni (es. Task Manager normale e di sistema, firme diverse): tutte dalla
                 # stessa Release. La prima edizione e' quella principale (campi file/dimensione/sha256 di sempre).
                 if a.get("edizioni"):
@@ -279,6 +304,10 @@ def main():
                 os.makedirs(cartella, exist_ok=True)
                 for vecchio_file in os.listdir(cartella):   # tiene solo l'ultima versione
                     os.remove(os.path.join(cartella, vecchio_file))
+                sha = hashlib.sha256(dati).hexdigest()
+                if info.get("impronta") and sha != info["impronta"]:   # 0.4.5: file diverso da quello di GitHub
+                    raise RuntimeError(f"{info['versione']}: sha256 {sha[:12]}… diverso dall'impronta di GitHub "
+                                       f"{info['impronta'][:12]}…, versione non accettata")
                 open(file_abs, "wb").write(dati)
                 voce = {"id": a["id"], "versione": info["versione"], "file": file_rel,
                         "dimensione": len(dati), "sha256": hashlib.sha256(dati).hexdigest(),
@@ -290,6 +319,25 @@ def main():
             if not a.get("edizioni"):
                 voce.pop("edizioni", None)   # edizioni tolte da fonti.json: si torna al solo file principale
             voce.update({"nome": a["nome"], "per": a.get("per", []), "repo": a["repo"]})
+            # 0.4.5: autore (sezione nello Store) e, per le app di altri autori, licenza e certificato di firma:
+            # lo Store ricorda la firma alla prima installazione e aggiorna solo se resta la stessa
+            voce["autore"] = autore(a)
+            if a.get("licenza"):
+                voce["licenza"] = a["licenza"]
+            else:
+                voce.pop("licenza", None)
+            if voce["autore"] != ERNESTO and not voce.get("certificato"):
+                cert = certificato(file_abs)
+                if not cert:
+                    raise RuntimeError("app di un altro autore: certificato di firma non leggibile")
+                voce["certificato"] = cert
+            if a.get("avviso") and a["avviso"] not in (voce.get("note") or ""):   # (per il tipo json lo fa gia' da_json)
+                voce["note"] = ((voce.get("note") or "") + " " + a["avviso"]).strip()
+            # 0.4.5: l'avviso anche a parte, cosi' lo Store che lo mostra gia' tradotto non lo ripete nelle note
+            if a.get("avviso"):
+                voce["avviso"] = a["avviso"]
+            else:
+                voce.pop("avviso", None)
             if a.get("beta"):
                 voce["beta"] = True      # etichetta BETA nello Store
             else:

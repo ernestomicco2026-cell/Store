@@ -9,3 +9,6 @@ tools/log-relay.txt
 tools/apksig.jar
 # chiave di firma: sta solo nell'Occorrente, mai nel repository
 keys/platform.p12
+# prove Robolectric: librerie scaricate e risultati
+prove/robolectric/lib/
+prove/robolectric/target/

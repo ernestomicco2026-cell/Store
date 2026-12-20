@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.store;
 
 import android.app.Activity;
@@ -194,6 +196,114 @@ final class Controlli {
         boolean inside = pos[0] >= 0 && pos[1] >= 0 && right >= 0;
         boolean square = Math.abs(x.getWidth() - x.getHeight()) <= 1;
         return new Esito("x", R.string.chk_close, inside && square && bottomFree >= BOTTOM_FREE_PX ? OK : FAIL, d);
+    }
+
+    /**
+     * 0.4.5 verifica.tasti (regola comune X e ingranaggio): X, ingranaggio e aggiorna sono TASTI GRANDI 72×72 a 40 px
+     * dall'alto, X a 40 dal bordo destro, ognuno 16 a sinistra del precedente, disegno giusto (X 54×40, gli altri
+     * 40×40) colore sub; la X piccola e' un cerchio 64 con ic_close 30 colore text. Misure in px del disegno 1920×720.
+     */
+    static Esito tasti(Activity a, View x, View gear, View refresh, View small, Theme t, float s) {
+        try {
+            StringBuilder bad = new StringBuilder();
+            View root = a.getWindow().getDecorView();
+            int w = root.getWidth();
+            int size = Math.round(72 * s), edge = Math.round(StoreActivity.EDGE_PX * s), gap = Math.round(16 * s);
+            View[] v = {x, gear, refresh};
+            String[] n = {"X", "ingranaggio", "aggiorna"};
+            int[] res = {R.drawable.ic_close_x, R.drawable.ic_gear, R.drawable.ic_refresh};
+            int[] iw = {54, 40, 40}, ih = {40, 40, 40};
+            int expectRight = edge;
+            for (int i = 0; i < v.length; i++) {
+                if (v[i] == null || !v[i].isShown() || v[i].getWidth() == 0) {
+                    bad.append(n[i]).append(" non visibile; ");
+                    continue;
+                }
+                int[] pos = new int[2];
+                v[i].getLocationOnScreen(pos);
+                int right = w - pos[0] - v[i].getWidth();
+                if (Math.abs(v[i].getWidth() - size) > 1 || Math.abs(v[i].getHeight() - size) > 1)
+                    bad.append(n[i]).append(" misura ").append(v[i].getWidth()).append("×").append(v[i].getHeight()).append("; ");
+                if (Math.abs(pos[1] - edge) > 1) bad.append(n[i]).append(" dall'alto ").append(pos[1]).append("; ");
+                if (Math.abs(right - expectRight) > 1) bad.append(n[i]).append(" da destra ").append(right).append(" invece di ").append(expectRight).append("; ");
+                expectRight += size + gap;
+                Object tag = v[i].getTag(R.id.tag_button);
+                if (!(tag instanceof Integer) || (Integer) tag != res[i]) bad.append(n[i]).append(" disegno sbagliato; ");
+                View icon = ((android.view.ViewGroup) v[i]).getChildCount() > 0 ? ((android.view.ViewGroup) v[i]).getChildAt(0) : null;
+                boolean spinning = i == 2 && icon instanceof android.widget.ProgressBar;   // aggiorna mentre ricarica
+                if (icon == null) bad.append(n[i]).append(" senza disegno; ");
+                else if (!spinning) {
+                    if (Math.abs(icon.getWidth() - Math.round(iw[i] * s)) > 1 || Math.abs(icon.getHeight() - Math.round(ih[i] * s)) > 1)
+                        bad.append(n[i]).append(" disegno ").append(icon.getWidth()).append("×").append(icon.getHeight()).append("; ");
+                    Object col = icon.getTag(R.id.tag_color);
+                    if (!(col instanceof Integer) || (Integer) col != t.sub) bad.append(n[i]).append(" colore non sub; ");
+                }
+            }
+            // X piccola (schede, impostazioni, licenza): cerchio 64, ic_close 30 colore text
+            if (small == null || small.getLayoutParams() == null || Math.abs(small.getLayoutParams().width - Math.round(64 * s)) > 1)
+                bad.append("X piccola misura; ");
+            else {
+                View si = ((android.view.ViewGroup) small).getChildAt(0);
+                Object st = small.getTag(R.id.tag_button), sc = si.getTag(R.id.tag_color);
+                if (!(st instanceof Integer) || (Integer) st != R.drawable.ic_close) bad.append("X piccola disegno; ");
+                if (Math.abs(si.getLayoutParams().width - Math.round(30 * s)) > 1) bad.append("X piccola icona; ");
+                if (!(sc instanceof Integer) || (Integer) sc != t.text) bad.append("X piccola colore non text; ");
+            }
+            String d = "X, ingranaggio, aggiorna 72×72 a " + StoreActivity.EDGE_PX + " px, 16 tra uno e l'altro · X piccola 64";
+            return bad.length() == 0 ? new Esito("verifica.tasti", R.string.chk_buttons, OK, d)
+                    : new Esito("verifica.tasti", R.string.chk_buttons, FAIL, bad.toString().trim());
+        } catch (Throwable e) {
+            return new Esito("verifica.tasti", R.string.chk_buttons, FAIL, "errore " + e.getClass().getSimpleName());
+        }
+    }
+
+    /**
+     * 0.4.5 verifica.terzi: sezioni per autore (solo conteggi), firma ricordata delle app di altri autori installate e
+     * avvertenza di disinstallazione presente per MG4 360 Camera App. ✗ se un'app di altri autori non ha il
+     * certificato nel catalogo o l'avvertenza manca.
+     */
+    static Esito terzi(SharedPreferences p, android.content.pm.PackageManager pm, List<Item> catalog) {
+        try {
+            List<Item> list = catalog == null ? new ArrayList<Item>() : catalog;
+            String sections = Terzi.counts(list);
+            StringBuilder d = new StringBuilder("sezioni: ").append(sections);
+            boolean fail = false;
+            int others = 0;
+            for (Item it : list) {
+                if (!it.isThirdParty()) continue;
+                others++;
+                d.append(" · ").append(it.id).append(" (").append(it.author).append(")");
+                if (it.cert.length() != 64) {
+                    d.append(" certificato MANCANTE nel catalogo");
+                    fail = true;
+                }
+                String rem = it.pkg.isEmpty() ? null : p.getString(Terzi.sigKey(it.pkg), null);
+                boolean installed = !it.pkg.isEmpty() && Item.info(pm, it.pkg) != null;
+                d.append(installed ? (rem == null ? " installata, firma non ancora ricordata"
+                        : rem.equals(it.cert) ? " firma ricordata uguale" : " firma ricordata DIVERSA") : " non installata");
+                if (Terzi.warnBeforeUninstall(it)) {
+                    boolean warn = !L.s(R.string.cam360_restore).isEmpty() && !L.s(R.string.uninstall_anyway).isEmpty()
+                            && !L.s(R.string.open_app).isEmpty();
+                    d.append(warn ? " · avvertenza di disinstallazione presente" : " · avvertenza di disinstallazione MANCANTE");
+                    if (!warn) fail = true;
+                }
+            }
+            if (others == 0) return new Esito("verifica.terzi", R.string.chk_third, NA, d + " · nessuna app di altri autori per questa auto");
+            return new Esito("verifica.terzi", R.string.chk_third, fail ? FAIL : OK, d.toString());
+        } catch (Throwable e) {
+            return new Esito("verifica.terzi", R.string.chk_third, FAIL, "errore " + e.getClass().getSimpleName());
+        }
+    }
+
+    /** 0.4.5 verifica.licenza: il testo della licenza nell'APK si apre (GNU GPL v3) e la voce Licenza c'e'. */
+    static Esito licenza(Context c) {
+        String txt = Licenza.read(c);
+        boolean text = txt.contains("GNU GENERAL PUBLIC LICENSE") || txt.contains("GNU General Public License");
+        boolean entry = !L.s(R.string.license_label).isEmpty() && !L.s(R.string.license_sub).isEmpty()
+                && !L.s(R.string.license_read).isEmpty();
+        String d = "testo nell'APK " + (text ? "ok (" + txt.length() + " caratteri)" : "NON leggibile") + " · voce Licenza "
+                + (entry ? "presente" : "MANCANTE") + " · " + Licenza.SPDX;
+        return new Esito("verifica.licenza", R.string.license_label, text && entry ? OK : FAIL, d);
     }
 
     /** Ritorno all'app di prima: si deve poter leggere l'elenco delle app aperte (senza, solo finish()). */

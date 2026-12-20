@@ -1,5 +1,5 @@
 {
-  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. alpha = true: etichetta ALPHA e conferma prima di installare (vale piu' di beta). nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione. edizioni = (facoltativo, solo tipo release) elenco di {nome, file}: piu' APK della stessa versione con firme diverse; la prima e' quella principale e lo Store sceglie quella con la stessa firma dell'app installata.",
+  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. alpha = true: etichetta ALPHA e conferma prima di installare (vale piu' di beta). nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione. edizioni = (facoltativo, solo tipo release) elenco di {nome, file}: piu' APK della stessa versione con firme diverse; la prima e' quella principale e lo Store sceglie quella con la stessa firma dell'app installata. solo_stabili = (facoltativo, solo tipo release) salta pre-release e bozze, e accetta la versione solo se GitHub da' l'impronta sha256 del file e coincide. autore = (facoltativo) profilo GitHub da mostrare come sezione nello Store; senza, il proprietario del repo; voci senza repo = ernestomicco2026-cell. licenza = (facoltativo) licenza mostrata nella scheda delle app di altri autori.",
   "app": [
     {
       "id": "launcher-swi68",
@@ -167,6 +167,21 @@
         "SWI132",
         "SWI133"
       ]
+    },
+    {
+      "id": "jamakr4-360",
+      "nome": "MG4 360 Camera App",
+      "autore": "jamakr4",
+      "licenza": "GPL-3.0",
+      "repo": "jamakr4/MG4-360-Camera-App",
+      "tipo": "release",
+      "file": "^MG4-360-Camera-App-v(.+)-release\\.apk$",
+      "solo_stabili": true,
+      "per": [
+        "SWI68",
+        "SWI133"
+      ],
+      "avviso": "App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta."
     },
     {
       "id": "store",

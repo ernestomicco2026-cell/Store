@@ -10,4 +10,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowActionBar">false</item>
     </style>
+    <!-- 0.4.5: etichetta dei tasti della regola comune (disegno usato), letta da verifica.tasti -->
+    <item name="tag_button" type="id"/>
+    <item name="tag_color" type="id"/>
 </resources>

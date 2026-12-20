@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.store;
 
 import android.app.Notification;
@@ -83,9 +85,11 @@ public final class UpdateJob extends JobService {
         }
         List<String> names = new ArrayList<>();
         List<String> keys = new ArrayList<>();
+        List<Item> upd = new ArrayList<>();
         for (Item it : Item.parse(cat, fw, c.getPackageManager())) {
             if (it.state == Item.UPDATE) {
                 names.add(it.name);
+                upd.add(it);
                 keys.add(it.id + ":" + it.version);
             }
         }
@@ -98,11 +102,11 @@ public final class UpdateJob extends JobService {
         Collections.sort(keys);
         String key = String.join(",", keys);
         if (key.equals(p.getString("notified", ""))) return;   // gia' avvisato per queste versioni
-        notify(c, p, names);
+        notify(c, p, names, Terzi.updatesText(upd));   // 0.4.5: elenco diviso per autore
         p.edit().putString("notified", key).apply();
     }
 
-    private static void notify(Context c, SharedPreferences p, List<String> names) {
+    private static void notify(Context c, SharedPreferences p, List<String> names, String byAuthor) {
         L.init(c, p.getString("lang", L.AUTO));
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
@@ -113,7 +117,8 @@ public final class UpdateJob extends JobService {
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_download)
                 .setContentTitle(L.f(R.string.updates_available, names.size()))
-                .setContentText(String.join(", ", names))
+                .setContentText(byAuthor)
+                .setStyle(new Notification.BigTextStyle().bigText(byAuthor))
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build();

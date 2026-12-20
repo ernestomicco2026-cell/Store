@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """Genera app/res/values*/strings.xml con i testi dello Store in 8 lingue.
 Ogni voce: chiave -> (it, en, es, de, pt, fr, tr, pl). L'inglese e' la lingua di riserva (cartella values/).
 Uso: python3 tools/i18n.py   (lo lancia anche build.sh)
@@ -106,6 +108,30 @@ S = {
     "apk_mismatch": ("Il file scaricato non è quello dello Store: non l'ho installato (APP-3)", "The downloaded file is not the one in the Store: it was not installed (APP-3)", "El archivo descargado no es el de la tienda: no se ha instalado (APP-3)", "Die heruntergeladene Datei ist nicht die aus dem Store: nicht installiert (APP-3)", "O ficheiro descarregado não é o da loja: não foi instalado (APP-3)", "Le fichier téléchargé n'est pas celui de la boutique : non installé (APP-3)", "İndirilen dosya mağazadaki dosya değil: yüklenmedi (APP-3)", "Pobrany plik nie jest plikiem ze sklepu: nie zainstalowano (APP-3)"),
     "chk_install": ("Controllo dell'APK prima di installare", "APK check before installing", "Control del APK antes de instalar", "APK-Prüfung vor der Installation", "Verificação do APK antes de instalar", "Vérification de l'APK avant l'installation", "Yüklemeden önce APK kontrolü", "Sprawdzenie APK przed instalacją"),
     "chk_cam_hold": ("Telecamera originale dopo aver tolto MG4 Vista", "Original camera after removing MG4 Vista", "Cámara original tras quitar MG4 Vista", "Originalkamera nach Entfernen von MG4 Vista", "Câmara original depois de remover o MG4 Vista", "Caméra d'origine après la suppression de MG4 Vista", "MG4 Vista kaldırıldıktan sonra orijinal kamera", "Oryginalna kamera po usunięciu MG4 Vista"),
+    # 0.4.5: app divise per autore, app di altri autori, regole comuni X/ingranaggio e licenza GPL (ordine: it, en, es, de, pt, fr, tr, pl)
+    "by_author": ("di %1$s", "by %1$s", "de %1$s", "von %1$s", "de %1$s", "par %1$s", "%1$s tarafından", "autor: %1$s"),
+    "sec_eco_sub": ("le app dell'ecosistema · %1$d", "ecosystem apps · %1$d", "las apps del ecosistema · %1$d", "Apps des Ökosystems · %1$d", "as apps do ecossistema · %1$d", "les applis de l'écosystème · %1$d", "ekosistem uygulamaları · %1$d", "aplikacje ekosystemu · %1$d"),
+    "sec_other_sub": ("altri autori · non fa parte dell'ecosistema", "other authors · not part of the ecosystem", "otros autores · no forma parte del ecosistema", "andere Autoren · nicht Teil des Ökosystems", "outros autores · não faz parte do ecossistema", "autres auteurs · ne fait pas partie de l'écosystème", "diğer geliştiriciler · ekosistemin parçası değil", "inni autorzy · nie należy do ekosystemu"),
+    "third_notice": ("App di %1$s, licenza %2$s: non fa parte dell'ecosistema di ernestomicco2026-cell.", "App by %1$s, %2$s license: not part of the ernestomicco2026-cell ecosystem.", "App de %1$s, licencia %2$s: no forma parte del ecosistema de ernestomicco2026-cell.", "App von %1$s, Lizenz %2$s: nicht Teil des Ökosystems von ernestomicco2026-cell.", "App de %1$s, licença %2$s: não faz parte do ecossistema de ernestomicco2026-cell.", "Appli de %1$s, licence %2$s : ne fait pas partie de l'écosystème de ernestomicco2026-cell.", "%1$s uygulaması, %2$s lisansı: ernestomicco2026-cell ekosisteminin parçası değil.", "Aplikacja %1$s, licencja %2$s: nie należy do ekosystemu ernestomicco2026-cell."),
+    "notes_label": ("Da sapere", "Good to know", "Para saber", "Gut zu wissen", "A saber", "À savoir", "Bilmeniz gerekenler", "Warto wiedzieć"),
+    "cam360_only": ("Solo per auto con telecamere 360°.", "Only for cars with 360° cameras.", "Solo para coches con cámaras 360°.", "Nur für Autos mit 360°-Kameras.", "Só para carros com câmaras 360°.", "Uniquement pour les voitures avec caméras 360°.", "Yalnızca 360° kameralı araçlar için.", "Tylko dla aut z kamerami 360°."),
+    "cam360_restore": ("Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.", "Before uninstalling it, use Parking → Restore OEM camera inside the app, otherwise the original camera may stay off.", "Antes de desinstalarla usa Parking → Restore OEM camera dentro de la app; si no, la cámara original puede quedarse apagada.", "Vor dem Deinstallieren in der App Parking → Restore OEM camera verwenden, sonst kann die Originalkamera ausgeschaltet bleiben.", "Antes de a desinstalar usa Parking → Restore OEM camera dentro da app; caso contrário, a câmara original pode ficar desligada.", "Avant de la désinstaller, utilisez Parking → Restore OEM camera dans l'appli, sinon la caméra d'origine peut rester éteinte.", "Kaldırmadan önce uygulamanın içinde Parking → Restore OEM camera'yı kullanın, yoksa orijinal kamera kapalı kalabilir.", "Przed odinstalowaniem użyj w aplikacji Parking → Restore OEM camera, inaczej oryginalna kamera może pozostać wyłączona."),
+    "open_app": ("Apri l'app", "Open the app", "Abrir la app", "App öffnen", "Abrir a app", "Ouvrir l'appli", "Uygulamayı aç", "Otwórz aplikację"),
+    "uninstall_anyway": ("Disinstalla comunque", "Uninstall anyway", "Desinstalar igualmente", "Trotzdem deinstallieren", "Desinstalar mesmo assim", "Désinstaller quand même", "Yine de kaldır", "Odinstaluj mimo to"),
+    "author_label": ("Autore", "Author", "Autor", "Autor", "Autor", "Auteur", "Geliştirici", "Autor"),
+    "license_label": ("Licenza", "License", "Licencia", "Lizenz", "Licença", "Licence", "Lisans", "Licencja"),
+    "source_label": ("Codice sorgente", "Source code", "Código fuente", "Quellcode", "Código-fonte", "Code source", "Kaynak kodu", "Kod źródłowy"),
+    "sig_changed": ("La firma della nuova versione è diversa da quella dell'app installata: non l'ho aggiornata (APP-4)", "The new version is signed differently from the installed app: it was not updated (APP-4)", "La firma de la nueva versión es distinta de la de la app instalada: no se ha actualizado (APP-4)", "Die neue Version ist anders signiert als die installierte App: nicht aktualisiert (APP-4)", "A assinatura da nova versão é diferente da app instalada: não foi atualizada (APP-4)", "La nouvelle version n'a pas la même signature que l'appli installée : non mise à jour (APP-4)", "Yeni sürümün imzası yüklü uygulamanınkinden farklı: güncellenmedi (APP-4)", "Nowa wersja ma inny podpis niż zainstalowana aplikacja: nie zaktualizowano (APP-4)"),
+    "chk_third": ("App di altri autori", "Apps by other authors", "Apps de otros autores", "Apps anderer Autoren", "Apps de outros autores", "Applis d'autres auteurs", "Diğer geliştiricilerin uygulamaları", "Aplikacje innych autorów"),
+    "chk_buttons": ("Tasti X e ingranaggio", "X and gear buttons", "Botones X y engranaje", "X- und Zahnradtaste", "Botões X e engrenagem", "Boutons X et engrenage", "X ve dişli düğmeleri", "Przyciski X i koło zębate"),
+    "license_sub": ("GNU GPL-3.0 o successive", "GNU GPL-3.0 or later", "GNU GPL-3.0 o posterior", "GNU GPL-3.0 oder später", "GNU GPL-3.0 ou posterior", "GNU GPL-3.0 ou ultérieure", "GNU GPL-3.0 veya sonrası", "GNU GPL-3.0 lub nowsza"),
+    "license_copyright": ("%1$s © 2026 ernestomicco2026-cell e gli autori dei contributi", "%1$s © 2026 ernestomicco2026-cell and the contributors", "%1$s © 2026 ernestomicco2026-cell y los autores de las contribuciones", "%1$s © 2026 ernestomicco2026-cell und die Autoren der Beiträge", "%1$s © 2026 ernestomicco2026-cell e os autores das contribuições", "%1$s © 2026 ernestomicco2026-cell et les auteurs des contributions", "%1$s © 2026 ernestomicco2026-cell ve katkıda bulunanlar", "%1$s © 2026 ernestomicco2026-cell i autorzy wkładów"),
+    "license_free": ("È software libero con licenza GNU GPL-3.0 o successive: si può usare, studiare, modificare e ridistribuire con la stessa licenza.", "It is free software under the GNU GPL-3.0 or later: you can use, study, modify and redistribute it under the same license.", "Es software libre con licencia GNU GPL-3.0 o posterior: se puede usar, estudiar, modificar y redistribuir con la misma licencia.", "Es ist freie Software unter der GNU GPL-3.0 oder später: Sie darf unter derselben Lizenz genutzt, untersucht, verändert und weitergegeben werden.", "É software livre com licença GNU GPL-3.0 ou posterior: pode ser usado, estudado, modificado e redistribuído com a mesma licença.", "C'est un logiciel libre sous licence GNU GPL-3.0 ou ultérieure : on peut l'utiliser, l'étudier, le modifier et le redistribuer sous la même licence.", "GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanılabilir, incelenebilir, değiştirilebilir ve yeniden dağıtılabilir.", "To wolne oprogramowanie na licencji GNU GPL-3.0 lub nowszej: można je używać, badać, zmieniać i rozpowszechniać na tej samej licencji."),
+    "license_nowarranty": ("È fornita senza alcuna garanzia.", "It comes with no warranty of any kind.", "Se ofrece sin ninguna garantía.", "Sie wird ohne jede Gewährleistung bereitgestellt.", "É fornecida sem qualquer garantia.", "Elle est fournie sans aucune garantie.", "Hiçbir garanti olmaksızın sunulur.", "Jest dostarczana bez żadnej gwarancji."),
+    "license_read": ("Leggi la licenza completa", "Read the full license", "Leer la licencia completa", "Vollständige Lizenz lesen", "Ler a licença completa", "Lire la licence complète", "Lisansın tamamını oku", "Przeczytaj pełną licencję"),
+    "license_third_head": ("Parti di terzi", "Third-party parts", "Partes de terceros", "Teile von Dritten", "Partes de terceiros", "Parties tierces", "Üçüncü taraf bölümler", "Części stron trzecich"),
+    "license_no_third": ("Nessuna libreria di terzi dentro l'app. Le app distribuite dallo Store mantengono ognuna la propria licenza.", "No third-party libraries inside the app. The apps distributed by the Store each keep their own license.", "Ninguna biblioteca de terceros dentro de la app. Las apps distribuidas por la tienda mantienen cada una su propia licencia.", "Keine Bibliotheken von Dritten in der App. Die vom Store verteilten Apps behalten jeweils ihre eigene Lizenz.", "Nenhuma biblioteca de terceiros dentro da app. As apps distribuídas pela loja mantêm cada uma a sua própria licença.", "Aucune bibliothèque tierce dans l'appli. Les applis distribuées par la boutique gardent chacune leur propre licence.", "Uygulamanın içinde üçüncü taraf kitaplık yok. Mağazanın dağıttığı uygulamaların her biri kendi lisansını korur.", "Brak bibliotek stron trzecich w aplikacji. Aplikacje rozpowszechniane przez sklep zachowują własne licencje."),
+    "license_marks": ("Marchi e loghi di MG e SAIC restano dei loro proprietari.", "MG and SAIC trademarks and logos belong to their owners.", "Las marcas y logotipos de MG y SAIC pertenecen a sus propietarios.", "Marken und Logos von MG und SAIC gehören ihren Eigentümern.", "As marcas e logótipos da MG e da SAIC pertencem aos seus proprietários.", "Les marques et logos MG et SAIC appartiennent à leurs propriétaires.", "MG ve SAIC markaları ve logoları sahiplerine aittir.", "Znaki towarowe i logo MG oraz SAIC należą do ich właścicieli."),
     "store_new": ("Nuova versione dello Store", "New version of the Store", "Nueva versión de la tienda", "Neue Store-Version", "Nova versão da loja", "Nouvelle version de la boutique", "Mağazanın yeni sürümü", "Nowa wersja sklepu"),
 }
 
@@ -124,6 +150,36 @@ def main():
                     f.write('    <string name="%s" formatted="%s">%s</string>\n' % (k, "true" if "%1$" in v[i] else "false", t))
                 f.write("</resources>\n")
     print("testi generati:", len(S), "voci x", len(LANGS), "lingue")
+    problemi = controlla()
+    print("controllo dei testi:", len(problemi), "problemi")
+    for p in problemi:
+        print("  -", p)
+    if problemi:
+        raise SystemExit(1)
+
+
+def controlla():
+    """0.4.5: controllo dei testi. Ogni voce ha 8 testi non vuoti, gli stessi segnaposto (%1$s, %2$d...) in
+    tutte le lingue, niente spazi doppi o ai bordi, e le voci non-italiane non sono copie dell'italiano
+    (salvo nomi propri e sigle uguali in tutte le lingue)."""
+    import re
+    uguali_ok = {"app_name", "license_sub_short"}
+    problemi = []
+    for k, v in S.items():
+        if len(v) != 8:
+            problemi.append(f"{k}: {len(v)} lingue invece di 8")
+            continue
+        segn = [sorted(re.findall(r"%\d\$[sd]", t)) for t in v]
+        for i, t in enumerate(v):
+            if not t.strip():
+                problemi.append(f"{k} [{LANGS[i]}]: vuoto")
+            if t != t.strip() or "  " in t:
+                problemi.append(f"{k} [{LANGS[i]}]: spazi in piu'")
+            if segn[i] != segn[0]:
+                problemi.append(f"{k} [{LANGS[i]}]: segnaposto {segn[i]} invece di {segn[0]}")
+        if k not in uguali_ok and len(v[0]) > 24 and all(t == v[0] for t in v[1:]):
+            problemi.append(f"{k}: stesso testo in tutte le lingue")
+    return problemi
 
 
 if __name__ == "__main__":
