@@ -162,13 +162,13 @@
     },
     {
       "id": "games",
-      "versione": "0.7.5",
-      "file": "apk/games/MG4Games-0.7.5.apk",
-      "dimensione": 6382432,
-      "sha256": "b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
-      "note": "Log: invio automatico solo in presenza di novità, al massimo uno al giorno. Pad Bluetooth: motivo dell'accoppiamento non riuscito e istruzioni per riprovare.",
+      "versione": "0.7.6",
+      "file": "apk/games/MG4Games-0.7.6.apk",
+      "dimensione": 6438360,
+      "sha256": "e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
+      "note": "Solo ad auto ferma: su SWI69 e SWI132 marcia e velocità dal CarService; avviso chiaro se l'auto non dà dati. X e ingranaggio nel formato comune MG4, voce Licenza, icona chiara per il tema giorno.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 39,
+      "codice_versione": 40,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -177,11 +177,11 @@
         "SWI133"
       ],
       "repo": "",
+      "autore": "ernestomicco2026-cell",
       "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
-      "icona_sha": "a940ac70cc790003",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
+      "icona_sha": "a940ac70cc790003"
     },
     {
       "id": "browser",
