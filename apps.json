@@ -3,79 +3,79 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "2.0.0",
-      "file": "apk/launcher-swi68/MG4Launcher-2.0.0.apk",
-      "dimensione": 3446396,
-      "sha256": "9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
-      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
+      "versione": "2.0.1",
+      "file": "apk/launcher-swi68/MG4Launcher-2.0.1.apk",
+      "dimensione": 3520184,
+      "sha256": "b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
+      "note": "Icone delle app MG4 chiare o scure secondo il tema e scorciatoie della barra alla stessa misura dei tasti; con la barra grande restano Radio e Impostazioni. Nuova opzione «Margini ridotti». Radio: un tocco sul riquadro apre MG4 Radio e i preferiti scorrono con il dito. MG4 Energia si apre direttamente. Menu Guida: scegli quali tasti vedere. Nuova voce Licenza in Sistema.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 200,
+      "codice_versione": 201,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
-      "icona_sha": "5173c926da657ac4",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi69",
-      "versione": "1.0.0",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.0.apk",
-      "dimensione": 3458187,
-      "sha256": "41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
-      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
+      "versione": "1.0.1",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.1.apk",
+      "dimensione": 3523783,
+      "sha256": "2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
+      "note": "Le app MG4 mostrano l'icona chiara di giorno e scura di notte. Nuova opzione Margini ridotti. Un tocco sul riquadro della radio apre MG4 Radio, se installata; i preferiti scorrono senza cambiare stazione. MG4 Energia si apre direttamente se sostituisce l'app originale. Nuova voce Licenza in Sistema e correzioni.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 100,
+      "codice_versione": 101,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
-      "icona_sha": "5173c926da657ac4",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi132",
-      "versione": "1.0.0",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.0.apk",
-      "dimensione": 3507411,
-      "sha256": "c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
-      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
+      "versione": "1.0.1",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.1.apk",
+      "dimensione": 3573007,
+      "sha256": "18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
+      "note": "Nuova opzione «Margini ridotti» in Aspetto e lingua. Con la Radio attiva, un tocco sul riquadro multimediale apre MG4 Radio. MG4 Energia si apre direttamente quando sostituisce l'app Energia originale. Icone delle app MG4 adattate al tema chiaro e scuro. Voce Licenza in Sistema e correzioni varie.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 100,
+      "codice_versione": 101,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
-      "icona_sha": "5173c926da657ac4",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "launcher-swi133",
-      "versione": "1.0.0",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.0.apk",
-      "dimensione": 3454588,
-      "sha256": "f97297be4caf3f484cc69ff9c58f66dc66db304f6a9b81376307fb4db6ca847e",
-      "note": "Corretto un possibile blocco all'accensione quando è installato anche un altro launcher. Se scegli un altro launcher, la scelta viene rispettata. Accensione con la retromarcia inserita: il launcher si toglie da davanti alla telecamera. Migliorata la protezione in caso di chiusure ripetute.",
+      "versione": "1.0.1",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.1.apk",
+      "dimensione": 3524280,
+      "sha256": "c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
+      "note": "Icone col tema per le app MG4, scorciatoie della barra alla stessa misura dei tasti, Radio anche con la barra grande e nuova opzione «Margini ridotti». Un tocco sul riquadro radio apre MG4 Radio e i preferiti scorrono con il dito. MG4 Energia si apre direttamente. Voce Licenza in Sistema e diagnostica più precisa.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 100,
+      "codice_versione": 101,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
+      "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:f97297be4caf3f484cc69ff9c58f66dc66db304f6a9b81376307fb4db6ca847e",
-      "icona_sha": "5173c926da657ac4",
-      "autore": "ernestomicco2026-cell"
+      "icona_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
+      "icona_sha": "5173c926da657ac4"
     },
     {
       "id": "clima",
