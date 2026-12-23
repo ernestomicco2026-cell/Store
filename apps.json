@@ -208,13 +208,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.2.5",
-      "file": "apk/energy/MG4Energia-0.2.5.apk",
-      "dimensione": 329283,
-      "sha256": "d9adc12892fa13bc4a9250a31761e257c2b2dc6173e19efc4f06e5f7c6624daf",
-      "note": "Consumi: su SWI69 e SWI132 il consumo medio torna visibile. Licenza: il copyright indica l'account GitHub ernestomicco2026-cell.",
+      "versione": "0.2.6",
+      "file": "apk/energy/MG4Energia-0.2.6.apk",
+      "dimensione": 386697,
+      "sha256": "d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
+      "note": "ABRP: dati dal vivo (Impostazioni → Collegamenti). Ricariche ad auto spenta con stima invece di «parziale». Consumi giusti sulla SWI132. Tasto «Sblocca connettore». Modalità officina; «Disinstalla» funziona anche sulla SWI133.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 16,
+      "codice_versione": 17,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -225,7 +225,7 @@
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "autore": "ernestomicco2026-cell",
       "icona": "icone/energy.png",
-      "icona_da": "apk:d9adc12892fa13bc4a9250a31761e257c2b2dc6173e19efc4f06e5f7c6624daf",
+      "icona_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
       "icona_sha": "e843dfe57e7da2b7"
     },
     {
