@@ -166,6 +166,11 @@ else:
         aggiorna.aggiorna_icona_giorno(v3, {"id": "terzi", "repo": "jamakr4/MG4-360-Camera-App"}, con_meta[0])
         controlla("app di altri autori: icona come è (nessuna chiara)", not any(k.startswith("icona_giorno") for k in v3),
                   json.dumps(v3))
+        # caso sfuggito alla prima pubblicazione: icona di sempre gia' fatta con lo stesso APK → la chiara va fatta lo stesso
+        src = open(aggiorna.__file__, encoding="utf-8").read()
+        corpo = src[src.index("def aggiorna_icona("):src.index("def aggiorna_icona_giorno(")]
+        controlla("icona chiara chiamata dal giro principale, non dentro aggiorna_icona",
+                  "aggiorna_icona_giorno(" not in corpo and src.count("            aggiorna_icona_giorno(voce, a, file_abs)") == 1)
         # pulizia: le icone delle app tolte si cancellano, le chiare delle app rimaste no
         os.makedirs(os.path.join(tmp2, "apk"), exist_ok=True)
         for n in ("clima.png", "tolta.png", "tolta-giorno.png"):

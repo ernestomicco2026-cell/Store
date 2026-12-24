@@ -148,7 +148,6 @@ def aggiorna_icona(voce, a, file_abs):
                 voce.pop(k, None)
     except Exception as e:
         print(f"ICONA  {a['id']}: non riuscita ({e})", file=sys.stderr)
-    aggiorna_icona_giorno(voce, a, file_abs)
 
 
 def aggiorna_icona_giorno(voce, a, file_abs):
@@ -386,6 +385,8 @@ def main():
                 print(f"NASCOSTA {a['id']}")
                 continue
             aggiorna_icona(voce, a, file_abs)
+            # 0.4.6: a parte, cosi' parte anche quando l'icona di sempre non cambia (APK gia' presenti)
+            aggiorna_icona_giorno(voce, a, file_abs)
             if a.get("richiede"):
                 voce["richiede"] = a["richiede"]
             else:
