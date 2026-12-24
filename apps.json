@@ -18,7 +18,10 @@
       "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi68.png",
       "icona_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi68-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1"
     },
     {
       "id": "launcher-swi69",
@@ -37,7 +40,10 @@
       "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi69.png",
       "icona_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi69-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc"
     },
     {
       "id": "launcher-swi132",
@@ -56,7 +62,10 @@
       "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi132.png",
       "icona_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi132-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65"
     },
     {
       "id": "launcher-swi133",
@@ -75,7 +84,10 @@
       "autore": "ernestomicco2026-cell",
       "icona": "icone/launcher-swi133.png",
       "icona_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
-      "icona_sha": "5173c926da657ac4"
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi133-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b"
     },
     {
       "id": "clima",
@@ -97,7 +109,10 @@
       "autore": "ernestomicco2026-cell",
       "icona": "icone/clima.png",
       "icona_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
-      "icona_sha": "1847de41956aabac"
+      "icona_sha": "1847de41956aabac",
+      "icona_giorno": "icone/clima-giorno.png",
+      "icona_giorno_sha": "6051fd8f016cf2a5",
+      "icona_giorno_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096"
     },
     {
       "id": "voice",
@@ -120,7 +135,8 @@
       "icona": "icone/voice.png",
       "icona_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
       "icona_sha": "b76a1fcddd321824",
-      "autore": "ernestomicco2026-cell"
+      "autore": "ernestomicco2026-cell",
+      "icona_giorno_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44"
     },
     {
       "id": "taskmanager",
@@ -158,7 +174,10 @@
       "icona": "icone/taskmanager.png",
       "icona_da": "apk:bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
       "icona_sha": "93925c69ccf86e0e",
-      "autore": "ernestomicco2026-cell"
+      "autore": "ernestomicco2026-cell",
+      "icona_giorno": "icone/taskmanager-giorno.png",
+      "icona_giorno_sha": "a4e87cdb8f5a4ff9",
+      "icona_giorno_da": "apk:bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322"
     },
     {
       "id": "games",
@@ -181,7 +200,10 @@
       "beta": true,
       "icona": "icone/games.png",
       "icona_da": "apk:e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
-      "icona_sha": "a940ac70cc790003"
+      "icona_sha": "a940ac70cc790003",
+      "icona_giorno": "icone/games-giorno.png",
+      "icona_giorno_sha": "e4795abba8517660",
+      "icona_giorno_da": "apk:e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f"
     },
     {
       "id": "browser",
@@ -204,7 +226,10 @@
       "icona_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
       "icona_sha": "93cff13a7941f247",
       "autore": "ernestomicco2026-cell",
-      "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment."
+      "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
+      "icona_giorno": "icone/browser-giorno.png",
+      "icona_giorno_sha": "bc734dd3731db09d",
+      "icona_giorno_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4"
     },
     {
       "id": "energy",
@@ -226,7 +251,10 @@
       "autore": "ernestomicco2026-cell",
       "icona": "icone/energy.png",
       "icona_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
-      "icona_sha": "e843dfe57e7da2b7"
+      "icona_sha": "e843dfe57e7da2b7",
+      "icona_giorno": "icone/energy-giorno.png",
+      "icona_giorno_sha": "34a6b6fbfc6c93c8",
+      "icona_giorno_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff"
     },
     {
       "id": "radio",
@@ -275,7 +303,8 @@
       "icona": "icone/studio-systemui.png",
       "icona_da": "apk:53c25c190ed50475363edaa17df943402f6bbb49ea24ed5c3b1a9eba539d5bf9",
       "icona_sha": "6f87668a7d00407b",
-      "autore": "ernestomicco2026-cell"
+      "autore": "ernestomicco2026-cell",
+      "icona_giorno_da": "apk:53c25c190ed50475363edaa17df943402f6bbb49ea24ed5c3b1a9eba539d5bf9"
     },
     {
       "id": "adb",
@@ -298,7 +327,10 @@
       "icona": "icone/adb.png",
       "icona_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
       "icona_sha": "b9d36040e45b28b6",
-      "autore": "ernestomicco2026-cell"
+      "autore": "ernestomicco2026-cell",
+      "icona_giorno": "icone/adb-giorno.png",
+      "icona_giorno_sha": "e89ecf4db6cb5527",
+      "icona_giorno_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5"
     },
     {
       "id": "jamakr4-360",
