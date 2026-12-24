@@ -230,13 +230,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.6",
-      "file": "apk/radio/MG4Radio-0.1.6.apk",
-      "dimensione": 239802,
-      "sha256": "35b367b0f323d61e346c287197b10b2ed8667f8db3939c502077e0ce0b76ff87",
-      "note": "Versione ALPHA, molto acerba. Copyright con il nome dell'account (ernestomicco2026-cell). Voce Licenza mai vuota: testi sempre pronti, con ripiego su inglese e italiano.",
+      "versione": "0.1.7",
+      "file": "apk/radio/MG4Radio-0.1.7.apk",
+      "dimensione": 264378,
+      "sha256": "0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b",
+      "note": "ALPHA. Loghi più precisi, niente partenza da sola all'accensione, disinstallazione come MG4 Store, modalità officina, finestra Novità.",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 7,
+      "codice_versione": 8,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -248,8 +248,11 @@
       "autore": "ernestomicco2026-cell",
       "alpha": true,
       "icona": "icone/radio.png",
-      "icona_da": "apk:35b367b0f323d61e346c287197b10b2ed8667f8db3939c502077e0ce0b76ff87",
-      "icona_sha": "8d592b630bc45a1c"
+      "icona_da": "apk:0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b",
+      "icona_sha": "8d592b630bc45a1c",
+      "icona_giorno": "icone/radio-giorno.png",
+      "icona_giorno_sha": "6f4ca0f9820aaf53",
+      "icona_giorno_da": "apk:0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b"
     },
     {
       "id": "studio-systemui",
@@ -303,7 +306,7 @@
       "file": "apk/jamakr4-360/MG4-360-Camera-App-v0.8.14-release.apk",
       "dimensione": 13289823,
       "sha256": "4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
-      "note": "- New parking views: The main screen’s left panel now offers four wheel close-ups (Wheels) or two tall side-camera views (Sides). The selected view is saved. - New “Parking” settings section: Contains wheel alignment options and the existing safety-warning toggle. Previously saved settings are preserved. - Wheel-view alignment: Front and rear axle views can be aligned independently. Tile size, image centre and scale remain fixed. Both options are disabled by default. - Highlight missing areas: Optional diagonal hatching marks areas outside the camera image. These areas remain black by default. App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
+      "note": "- New parking views: The main screen’s left panel now offers four wheel close-ups (Wheels) or two tall side-camera views (Sides). The selected view is saved. - New “Parking” settings section: Contains wheel alignment options and the existing safety-warning toggle. Previously saved settings are preserved. - Wheel-view alignment: Front and rear axle views can be aligned independently. Tile size, image centre and scale remain fixed. Both options are disabled by default. - Highlight missing areas: Optional diagonal hatching marks areas outside the camera image. These areas remain black by default. App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta. App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
       "pacchetto": "com.drivehub.kamera",
       "codice_versione": 43,
       "nome": "MG4 360 Camera App",
@@ -315,20 +318,20 @@
       "autore": "jamakr4",
       "licenza": "GPL-3.0",
       "certificato": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
-      "avviso": "App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
+      "avviso": "App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
       "icona": "icone/jamakr4-360.png",
       "icona_da": "apk:4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
       "icona_sha": "4f56b3092d74088a"
     },
     {
       "id": "store",
-      "versione": "0.4.5",
-      "file": "apk/store/MG4Store-0.4.5.apk",
-      "dimensione": 173840,
-      "sha256": "2ef5567c9885d043e4f1a7900ebda8184fe6da9e3be529b14cb9c643c95627d2",
-      "note": "App divise per autore e prima app di un altro autore (MG4 360 Camera App di jamakr4, solo SWI68 e SWI133) con firma ricordata; tasti X e ingranaggio più grandi; voce Licenza nelle impostazioni.",
+      "versione": "0.4.6",
+      "file": "apk/store/MG4Store-0.4.6.apk",
+      "dimensione": 198497,
+      "sha256": "81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6",
+      "note": "Modalità officina per tutte le app (Impostazioni → Sistema, 1/3/7 giorni); icone chiare e scure in base al tema; finestra delle novità dopo l'aggiornamento.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 14,
+      "codice_versione": 15,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -339,8 +342,11 @@
       "repo": "ernestomicco2026-cell/Store",
       "autore": "ernestomicco2026-cell",
       "icona": "icone/store.png",
-      "icona_da": "apk:2ef5567c9885d043e4f1a7900ebda8184fe6da9e3be529b14cb9c643c95627d2",
-      "icona_sha": "fd2dcae8c798902e"
+      "icona_da": "apk:81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6",
+      "icona_sha": "fd2dcae8c798902e",
+      "icona_giorno": "icone/store-giorno.png",
+      "icona_giorno_sha": "b0cd5b0fea49f27e",
+      "icona_giorno_da": "apk:81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6"
     }
   ]
 }
