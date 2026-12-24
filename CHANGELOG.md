@@ -4,6 +4,16 @@
 
 ## Italiano
 
+#### 0.4.5
+- **App divise per autore**: la griglia si divide in sezioni, una per profilo GitHub. In cima le app dell'ecosistema
+  (ernestomicco2026-cell), sotto, separate da una riga, quelle di altri autori, con un bordo sottile. Anche l'elenco
+  degli aggiornamenti è diviso per autore.
+- **Prima app di un altro autore**: MG4 360 Camera App di jamakr4 (licenza GPL-3.0), solo per SWI68 e SWI133. Lo store
+  ricorda la sua firma alla prima installazione e la aggiorna solo se resta la stessa. Prima di disinstallarla ricorda
+  di usare Parking → Restore OEM camera dentro l'app.
+- **Tasti X e ingranaggio** uguali a quelli delle altre app MG4; X piccola nelle schede e nelle impostazioni.
+- **Licenza** in Impostazioni → Sistema: GNU GPL-3.0 o successive, con il testo completo.
+
 #### 0.4.4
 - **Controllo dell'APK prima di installare**: lo store confronta dimensione e sha256 di ogni app scaricata (Store
   compreso) con quelli del catalogo. Se non sono uguali non la installa e mostra il codice **APP-3**.
@@ -83,6 +93,16 @@
 - 8 lingue, tema giorno e notte.
 
 ## English
+
+#### 0.4.5
+- **Apps by author**: the grid is split into sections, one per GitHub profile. The ecosystem apps
+  (ernestomicco2026-cell) come first; below, after a line, those by other authors, with a thin border. The list of
+  updates is split by author too.
+- **First app by another author**: MG4 360 Camera App by jamakr4 (GPL-3.0 license), only for SWI68 and SWI133. The
+  store remembers its signature at the first install and updates it only if it stays the same. Before uninstalling it,
+  it reminds you to use Parking → Restore OEM camera inside the app.
+- **X and gear buttons** the same as in the other MG4 apps; small X in the details and settings.
+- **License** in Settings → System: GNU GPL-3.0 or later, with the full text.
 
 #### 0.4.4
 - **APK check before installing**: the store compares size and sha256 of every downloaded app (Store included)

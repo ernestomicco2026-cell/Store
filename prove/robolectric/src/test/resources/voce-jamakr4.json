@@ -4,7 +4,7 @@
  "file": "apk/jamakr4-360/MG4-360-Camera-App-v0.8.14-release.apk",
  "dimensione": 13289823,
  "sha256": "4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
- "note": "App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
+ "note": "App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
  "pacchetto": "com.drivehub.kamera",
  "codice_versione": 43,
  "nome": "MG4 360 Camera App",
@@ -19,5 +19,5 @@
  "icona": "icone/jamakr4-360.png",
  "icona_da": "apk:4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
  "icona_sha": "272eb066e86d5261",
- "avviso": "App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta."
+ "avviso": "App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta."
 }

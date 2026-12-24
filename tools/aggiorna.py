@@ -148,6 +148,41 @@ def aggiorna_icona(voce, a, file_abs):
                 voce.pop(k, None)
     except Exception as e:
         print(f"ICONA  {a['id']}: non riuscita ({e})", file=sys.stderr)
+    aggiorna_icona_giorno(voce, a, file_abs)
+
+
+def aggiorna_icona_giorno(voce, a, file_abs):
+    """0.4.6: icone/<id>-giorno.png dall'icona chiara dichiarata nell'APK (meta-data mg4.icona_giorno). Si rifa' solo
+    se cambia l'APK; le voci che non l'hanno ancora la ricevono al primo giro. Mai per le app di altri autori (le loro
+    icone restano come sono). Se non riesce la voce resta senza icona_giorno: il catalogo si aggiorna lo stesso."""
+    chiavi = ("icona_giorno", "icona_giorno_da", "icona_giorno_sha")
+    try:
+        import icone
+        rel = f"icone/{a['id']}-giorno.png"
+        dest = os.path.join(RADICE, rel)
+        if autore(a) != ERNESTO:
+            for k in chiavi:
+                voce.pop(k, None)
+            if os.path.exists(dest):
+                os.remove(dest)
+            return
+        origine = "apk:" + voce.get("sha256", "")
+        if voce.get("icona_giorno_da") == origine and (voce.get("icona_giorno") != rel or os.path.exists(dest)):
+            return   # stesso APK: gia' fatta (o gia' visto che non ha il meta-data)
+        if os.path.exists(dest):
+            os.remove(dest)
+        if icone.make_giorno(AAPT2, file_abs, dest):
+            voce["icona_giorno"] = rel
+            voce["icona_giorno_sha"] = hashlib.sha256(open(dest, "rb").read()).hexdigest()[:16]
+            print(f"ICONA  {a['id']} chiara (meta-data)")
+        else:
+            voce.pop("icona_giorno", None)
+            voce.pop("icona_giorno_sha", None)
+        voce["icona_giorno_da"] = origine
+    except Exception as e:
+        for k in chiavi:
+            voce.pop(k, None)
+        print(f"ICONA  {a['id']} chiara: non riuscita ({e})", file=sys.stderr)
 
 
 # ---------- le tre fonti ----------
@@ -374,7 +409,10 @@ def main():
     # toglie le icone delle app eliminate
     cart_icone = os.path.join(RADICE, "icone")
     for f in (os.listdir(cart_icone) if os.path.isdir(cart_icone) else []):
-        if f[:-4] not in ids:
+        nome = f[:-4]
+        if nome.endswith("-giorno"):   # 0.4.6: icona chiara della stessa app
+            nome = nome[:-len("-giorno")]
+        if nome not in ids:
             os.remove(os.path.join(cart_icone, f))
 
     testo = json.dumps({"versione_catalogo": 1, "apps": nuovo}, ensure_ascii=False, indent=2) + "\n"

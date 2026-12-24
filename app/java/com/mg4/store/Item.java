@@ -20,6 +20,12 @@ public final class Item {
     public final String icon, iconSha;
     /** Icona scaricata, oppure null (si usa il simbolo predefinito). */
     public android.graphics.Bitmap bmp;
+    /**
+     * 0.4.6 icone tema: versione chiara nel catalogo (icone/<id>-giorno.png, dal meta-data mg4.icona_giorno dell'APK) e
+     * sua impronta; vuote se l'app non la dichiara. bmpDay = scaricata, oppure null (col tema chiaro si usa bmp).
+     */
+    public final String iconDay, iconDaySha;
+    public android.graphics.Bitmap bmpDay;
     public final long size, code;
     /** App in prova: nella griglia e nel dettaglio compare l'etichetta BETA accanto al nome. */
     public final boolean beta;
@@ -87,6 +93,8 @@ public final class Item {
         iconRes = icon(id);
         icon = o.optString("icona");
         iconSha = o.optString("icona_sha");
+        iconDay = o.optString("icona_giorno");
+        iconDaySha = o.optString("icona_giorno_sha");
         beta = o.optBoolean("beta", false);
         alpha = o.optBoolean("alpha", false);
         repo = o.optString("repo");
@@ -215,7 +223,7 @@ public final class Item {
         }
     }
 
-    /** 0.4.5: app di un altro autore (non dell'ecosistema di Ernesto): bordo sottile, firma ricordata, scheda con licenza. */
+    /** 0.4.5: app di un altro autore (non delle app di ernestomicco2026-cell): bordo sottile, firma ricordata, scheda con licenza. */
     public boolean isThirdParty() {
         return !Terzi.ERNESTO.equalsIgnoreCase(author);
     }

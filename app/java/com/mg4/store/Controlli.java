@@ -306,6 +306,77 @@ final class Controlli {
         return new Esito("verifica.licenza", R.string.license_label, text && entry ? OK : FAIL, d);
     }
 
+    /**
+     * 0.4.6 verifica.officina: stato dell'officina comune (spenta / attiva fino a ...), permesso di scrivere la chiave,
+     * app MG4 che la seguono e quelle che non la conoscono ancora (solo nomi dei pacchetti). ✗ se manca il permesso o
+     * se la chiave contiene un'ora passata non pulita.
+     */
+    static Esito officina(Context c, List<Item> catalog) {
+        String raw = Officina.grezzo(c);
+        long now = System.currentTimeMillis();
+        boolean perm = Officina.puoScrivere(c);
+        boolean dirty = OfficinaRegole.daPulire(raw, now);
+        StringBuilder segue = new StringBuilder(), no = new StringBuilder();
+        for (Officina.App a : Officina.app(c, Officina.pacchettiDiErnesto(catalog))) {
+            StringBuilder b = a.segue ? segue : no;
+            if (b.length() > 0) b.append(", ");
+            b.append(a.pkg);
+        }
+        String stato = OfficinaRegole.attiva(raw, now) ? "attiva fino a " + Officina.dataLog(OfficinaRegole.leggi(raw))
+                : dirty ? "ora passata NON pulita (" + raw + ")" : "spenta";
+        String d = stato + " · permesso WRITE_SECURE_SETTINGS " + (perm ? "sì" : "NO") + " · la seguono: "
+                + (segue.length() == 0 ? "nessuna" : segue) + " · non la conoscono: " + (no.length() == 0 ? "nessuna" : no);
+        return new Esito("verifica.officina", R.string.chk_officina, perm && !dirty ? OK : FAIL, d);
+    }
+
+    /**
+     * 0.4.6 verifica.icone: tema in uso, app MG4 installate con la variante giusta, quante senza meta-data, icone chiare
+     * del catalogo e misure. ✗ se un'app con il meta-data mg4.icona_giorno resta nella variante sbagliata o se la sua
+     * icona non si legge.
+     */
+    static Esito icone(Context c, List<Item> catalog, boolean day) {
+        android.content.pm.PackageManager pm = c.getPackageManager();
+        int mg4Inst = 0, conMeta = 0, senzaMeta = 0, sbagliate = 0, catChiare = 0, catScaricate = 0;
+        StringBuilder bad = new StringBuilder();
+        for (Item it : catalog) {
+            boolean mg4 = OfficinaRegole.appMg4(it.pkg, !it.isThirdParty());
+            boolean inst = it.state != Item.INSTALL && !it.pkg.isEmpty();
+            if (mg4 && !it.iconDay.isEmpty()) {
+                catChiare++;
+                if (it.bmpDay != null) catScaricate++;
+            }
+            if (!(inst && mg4)) continue;
+            mg4Inst++;
+            boolean meta = Icons.hasDay(pm, it.pkg);
+            if (meta) conMeta++;
+            else senzaMeta++;
+            int scelta = IconaScelta.scegli(day, true, true, meta, it.bmpDay != null, it.bmp != null);
+            boolean letta = Icons.installed(pm, it.pkg, scelta == IconaScelta.APP_GIORNO) != null;
+            if (!IconaScelta.varianteGiusta(scelta, day, true, true, meta) || (meta && !letta)) {
+                sbagliate++;
+                if (bad.length() > 0) bad.append(", ");
+                bad.append(it.pkg);
+            }
+        }
+        String d = "tema " + (day ? "chiaro" : "scuro") + " · app MG4 installate: " + mg4Inst + " (con meta-data " + conMeta
+                + ", senza " + senzaMeta + ") · variante sbagliata: " + sbagliate + (bad.length() > 0 ? " (" + bad + ")" : "")
+                + " · catalogo con icona chiara: " + catChiare + " (scaricate " + catScaricate + ") · misure: griglia 80, scheda 64";
+        return new Esito("verifica.icone", R.string.chk_icons, sbagliate == 0 ? OK : FAIL, d);
+    }
+
+    /**
+     * 0.4.6 verifica.novita: mostrata / già vista / rimandata e motivo, lingua, numero di voci (dallo stato salvato
+     * dall'ultima volta). ✗ se le novità di questa versione non hanno da 2 a 5 voci.
+     */
+    static Esito novita(SharedPreferences p) {
+        int n = StoreActivity.newsFor(BuildInfo.VERSION).length;
+        String stato = p.getString("novita_stato", "non ancora decisa");
+        boolean vista = p.getInt("novita_vista", 0) >= BuildInfo.CODE;
+        String d = (vista && stato.startsWith("mostrata") ? "già vista · " : "") + stato + " · voci per la "
+                + BuildInfo.VERSION + ": " + n;
+        return new Esito("verifica.novita", R.string.chk_news, n == 0 || (n >= 2 && n <= 5) ? OK : FAIL, d);
+    }
+
     /** Ritorno all'app di prima: si deve poter leggere l'elenco delle app aperte (senza, solo finish()). */
     private static Esito back(Activity a) {
         int n = Ritorno.tasksVisible(a);

@@ -111,6 +111,7 @@ public final class StoreActivity extends Activity {
                 + " (" + Ritorno.via() + ")");
         UpdateJob.schedule(this);
         UpdateJob.clear(this);
+        Officina.pulisciScaduta(this, "apertura dello Store");   // 0.4.6
         build();
         load();
         watchNetwork();
@@ -213,7 +214,10 @@ public final class StoreActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) goFullscreen();
+        if (hasFocus) {
+            goFullscreen();
+            main.postDelayed(() -> maybeShowNews("finestra davanti"), 1200);   // 0.4.6
+        }
     }
 
     private void goFullscreen() {
@@ -230,7 +234,8 @@ public final class StoreActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (overlay.getVisibility() == View.VISIBLE) closeOverlay();
+        if (newsView != null) closeNews();   // 0.4.6
+        else if (overlay.getVisibility() == View.VISIBLE) closeOverlay();
         else close("tasto indietro");
     }
 
@@ -328,7 +333,8 @@ public final class StoreActivity extends Activity {
                 updateRefreshButton();
                 showBody();
             });
-            if (!fl.isEmpty() && Icons.load(this, api, fl)) main.post(this::refreshViews);
+            final boolean dayNow = t != null ? t.day : Theme.resolve(this, prefs).day;   // 0.4.6: prima il tema in uso
+            if (!fl.isEmpty() && Icons.load(this, api, fl, dayNow)) main.post(this::refreshViews);
         });
     }
 
@@ -794,6 +800,15 @@ public final class StoreActivity extends Activity {
         showBody();
         if (settingsOpen) showSettings();
         else if (detail != null) showDetail(detail);
+        if (newsView != null) {   // 0.4.6: cambio di tema o lingua con le novita' aperte: si ridisegnano sopra
+            newsView = null;
+            int[] ids = newsFor(BuildInfo.VERSION);
+            if (newsItems != null && ids.length == newsItems.length) {   // novita' vere: di nuovo nella lingua scelta
+                for (int i = 0; i < ids.length; i++) newsItems[i] = L.s(ids[i]);
+                newsTitle = L.f(R.string.news_title, BuildInfo.VERSION);
+            }
+            showNews(newsTitle, newsItems);
+        }
     }
 
     private void showBody() {
@@ -1485,6 +1500,7 @@ public final class StoreActivity extends Activity {
             lgp.topMargin = dp(7);
             col.addView(lg, lgp);
         } else {
+            officinaCard(col);   // 0.4.6: modalita' officina per tutte le app
             LinearLayout c1 = settingsCard();
             c1.addView(settingsRow(L.s(R.string.log_auto), L.s(R.string.log_auto_sub),
                     toggle(LogSend.autoEnabled(this), on -> {
@@ -1501,7 +1517,9 @@ public final class StoreActivity extends Activity {
             checkBox.setOrientation(LinearLayout.VERTICAL);
             checkBox.setPadding(dp(28), 0, dp(28), dp(14));
             c1.addView(checkBox);
-            col.addView(c1, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout.LayoutParams c1p = new LinearLayout.LayoutParams(-1, -2);
+            c1p.topMargin = dp(20);
+            col.addView(c1, c1p);
             // 0.4.5: Licenza (GNU GPL-3.0 o successive), sopra Disinstalla
             LinearLayout cl = settingsCard();
             cl.addView(settingsRow(L.s(R.string.license_label), L.s(R.string.license_sub),
@@ -1655,7 +1673,7 @@ public final class StoreActivity extends Activity {
     private TextView choice(String label, boolean on, View.OnClickListener l) {
         TextView b = text(label, 18, on ? t.panel : t.text, true);
         b.setGravity(Gravity.CENTER);
-        b.setSingleLine(true);
+        b.setMaxLines(1);   // 0.4.6: come setSingleLine, ma disegnato anche negli screenshot Robolectric
         b.setEllipsize(TextUtils.TruncateAt.END);
         b.setPadding(dp(22), 0, dp(22), 0);
         b.setBackground(on ? rounded(t.text, 16) : pressable(t.chip, 16));
@@ -1704,6 +1722,275 @@ public final class StoreActivity extends Activity {
             cv.drawRoundRect(r, h / 2, h / 2, p);
             p.setColor(on ? t.panel : t.sub);
             cv.drawCircle(on ? w - pad - d / 2 : pad + d / 2, h / 2, d / 2, p);
+        }
+    }
+
+    // ---------------------------------------------------------------- 0.4.6: modalita' officina per tutte le app
+
+    /** Scelta in giorni nel riquadro dell'officina comune (come il launcher: 1, 3 o 7, predefinita 3). */
+    private int officinaDays = 3;
+
+    /**
+     * Riquadro "Modalita' officina per tutte le app" in Impostazioni → Sistema: scelta 1/3/7 giorni e Attiva (con
+     * conferma), oppure "Attiva fino al ..." e Termina; sotto, le app MG4 installate con "la segue" o "da attivare
+     * nell'app". Senza il permesso WRITE_SECURE_SETTINGS si spiega che lo Store non la puo' attivare.
+     */
+    private void officinaCard(LinearLayout col) {
+        LinearLayout c = settingsCard();
+        String title = L.s(R.string.officina_all);
+        if (!Officina.puoScrivere(this)) {
+            c.addView(settingsRow(title, L.s(R.string.officina_no_perm), null, false));
+        } else if (Officina.attiva(this)) {
+            String until = Officina.dataTesto(Officina.fine(this), L.resolve(prefs.getString("lang", L.AUTO)));
+            c.addView(settingsRow(title, L.f(R.string.officina_until, until),
+                    rowButton(L.s(R.string.officina_end), t.panel, t.text, v -> {
+                        if (!Officina.termina(this)) toast(L.s(R.string.officina_no_perm));
+                        showSettings();
+                    }), false));
+        } else {
+            LinearLayout r = settingsRow(title, L.s(R.string.officina_all_sub), null, true);
+            c.addView(r);
+            LinearLayout ch = new LinearLayout(this);
+            ch.setGravity(Gravity.CENTER_VERTICAL);
+            ch.setPadding(dp(28), 0, dp(28), dp(20));
+            int[] names = {R.string.officina_1d, R.string.officina_3d, R.string.officina_7d};
+            for (int i = 0; i < OfficinaRegole.GIORNI.length; i++) {
+                final int d = OfficinaRegole.GIORNI[i];
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(60));
+                lp.rightMargin = dp(10);
+                TextView b = choice(L.s(names[i]), officinaDays == d, v -> {
+                    officinaDays = d;
+                    showSettings();
+                });
+                if (officinaDays != d) b.setBackground(pressable(t.panel, 16));   // sul fondo chip del riquadro
+                ch.addView(b, lp);
+            }
+            ch.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            TextView go = rowButton(L.s(R.string.officina_activate), t.text, t.panel, v -> confirmOfficina(officinaDays));
+            ch.addView(go);
+            LinearLayout sepBox = new LinearLayout(this);   // riga sottile sotto le scelte, come tra le voci
+            sepBox.setOrientation(LinearLayout.VERTICAL);
+            sepBox.addView(ch);
+            View line = new View(this);
+            line.setBackgroundColor(t.track);
+            sepBox.addView(line, new LinearLayout.LayoutParams(-1, dp(1)));
+            c.addView(sepBox);
+        }
+        // elenco delle app MG4 installate e se seguono l'officina comune
+        List<Officina.App> apps = Officina.app(this, Officina.pacchettiDiErnesto(items));
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(dp(28), dp(16), dp(28), dp(18));
+        list.addView(text(L.s(R.string.officina_apps), 16, t.sub, true));
+        if (apps.isEmpty()) {
+            TextView none = text(L.s(R.string.officina_no_apps), 16, t.sub, false);
+            none.setPadding(0, dp(10), 0, 0);
+            list.addView(none);
+        }
+        for (Officina.App a : apps) {
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(0, dp(10), 0, 0);
+            TextView n = oneLine(text(a.name, 18, t.text, false));
+            r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
+            View dot = new View(this);
+            dot.setBackground(rounded(a.segue ? t.ok : t.sub, 4));
+            LinearLayout.LayoutParams dp8 = new LinearLayout.LayoutParams(dp(8), dp(8));
+            dp8.rightMargin = dp(10);
+            r.addView(dot, dp8);
+            r.addView(oneLine(text(L.s(a.segue ? R.string.officina_follows : R.string.officina_manual), 16,
+                    a.segue ? t.text : t.sub, false)));
+            list.addView(r);
+        }
+        c.addView(list);
+        col.addView(c, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    /** Conferma prima di attivare l'officina comune: dice cosa succede e fino a quando. */
+    private void confirmOfficina(final int days) {
+        settingsOpen = false;
+        overlay.removeAllViews();
+        long until = OfficinaRegole.fineDopo(System.currentTimeMillis(), days);
+        String when = Officina.dataTesto(until, L.resolve(prefs.getString("lang", L.AUTO)));
+        LinearLayout p = sheet();
+        p.addView(text(L.s(R.string.officina_confirm_title), 21, t.text, true));
+        TextView sub = text(L.f(R.string.officina_confirm_text, when), 15, t.sub, false);
+        sub.setLineSpacing(0, 1.25f);
+        sub.setPadding(0, dp(10), 0, 0);
+        p.addView(sub);
+        p.addView(twoButtons(L.s(R.string.cancel), true, v -> showSettings(),
+                L.s(R.string.officina_activate), t.chip, t.text, v -> {
+                    if (!Officina.attiva(this, days)) toast(L.s(R.string.officina_no_perm));
+                    UpdateJob.clear(this);
+                    showSettings();
+                }));
+        openOverlay(p, 0.5f, -1);
+    }
+
+    // ---------------------------------------------------------------- 0.4.6: finestra delle novita'
+
+    /** Finestra delle novita' aperta (sopra tutto), oppure null; titolo e voci per ridisegnarla dopo un cambio di tema. */
+    private FrameLayout newsView;
+    private String newsTitle;
+    private String[] newsItems;
+    /** Ultimo motivo di rinvio scritto nel log (per non ripeterlo a ogni tentativo). */
+    private String newsLastWait = "";
+
+    /** Voci delle novita' per versione (2-5, brevi, nella lingua dello Store); vuoto = nessuna finestra. */
+    static int[] newsFor(String version) {
+        if ("0.4.6".equals(version)) return new int[]{R.string.news_046_1, R.string.news_046_2, R.string.news_046_3};
+        return new int[0];
+    }
+
+    /**
+     * Finestra delle novita' (regola comune, modello Confirm.notice() del launcher): solo la prima volta che lo Store
+     * si apre dopo un aggiornamento, una volta per versione; mai sopra una chiamata, un'altra finestra (telecamera,
+     * conferme) o durante l'officina comune: si rimanda al prossimo tentativo.
+     */
+    private void maybeShowNews(String when) {
+        if (isFinishing() || newsView != null || root == null) return;
+        int seen = prefs.getInt("novita_vista", 0);
+        boolean updated = false;
+        try {
+            android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            updated = pi.lastUpdateTime > pi.firstInstallTime;
+        } catch (Throwable ignored) {
+        }
+        int[] ids = newsFor(BuildInfo.VERSION);
+        String wait = newsWaitReason();
+        int d = NovitaRegole.decidi(BuildInfo.CODE, seen, updated, wait);
+        if (d == NovitaRegole.GIA_VISTA) return;
+        if (d == NovitaRegole.PRIMA_INSTALLAZIONE || ids.length == 0) {
+            prefs.edit().putInt("novita_vista", BuildInfo.CODE).putString("novita_stato",
+                    ids.length == 0 ? "nessuna novità per questa versione" : "prima installazione: non mostrata").apply();
+            return;
+        }
+        if (d == NovitaRegole.RIMANDA) {
+            if (!wait.equals(newsLastWait)) {
+                newsLastWait = wait;
+                Diag.line("store.novita", "rimandata · " + wait);
+                prefs.edit().putString("novita_stato", "rimandata (" + wait + ")").apply();
+            }
+            return;
+        }
+        String lang = L.resolve(prefs.getString("lang", L.AUTO));
+        String[] items = new String[ids.length];
+        for (int i = 0; i < ids.length; i++) items[i] = L.s(ids[i]);
+        showNews(L.f(R.string.news_title, BuildInfo.VERSION), items);
+        String st = "mostrata · " + lang + " · " + ids.length + " voci · " + when;
+        Diag.line("store.novita", st);
+        prefs.edit().putInt("novita_vista", BuildInfo.CODE).putString("novita_stato", st).apply();
+    }
+
+    /** "" se le novita' si possono mostrare adesso, altrimenti il motivo del rinvio. */
+    private String newsWaitReason() {
+        try {
+            android.media.AudioManager am = (android.media.AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            int m = am == null ? 0 : am.getMode();
+            if (m == android.media.AudioManager.MODE_IN_CALL || m == android.media.AudioManager.MODE_IN_COMMUNICATION
+                    || m == android.media.AudioManager.MODE_RINGTONE) return "chiamata";
+        } catch (Throwable ignored) {
+        }
+        if (!hasWindowFocus()) return "lo Store non e' davanti (telecamera o un'altra app)";
+        if (overlay != null && overlay.getVisibility() == View.VISIBLE) return "un'altra finestra dello Store e' aperta";
+        if (Officina.attiva(this)) return "officina comune attiva";
+        return "";
+    }
+
+    /**
+     * Riquadro delle novita': schermo scurito (nero 40% di giorno, 70% di notte, tocchi dietro bloccati), riquadro
+     * largo 1000 al centro (fondo panel, angoli 28, margini 44/36/30), titolo 32 text, elenco con punti tondi da 8,
+     * testo 20 text, interlinea 1,1, 12 tra le voci, che scorre se e' lungo; un solo tasto OK in basso a destra (alto 60).
+     */
+    void showNews(String title, String[] items) {
+        newsTitle = title;
+        newsItems = items;
+        FrameLayout dim = new FrameLayout(this);
+        dim.setBackgroundColor(t.day ? 0x66000000 : 0xB3000000);
+        dim.setClickable(true);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(rounded(t.panel, 28));
+        card.setPadding(dp(44), dp(36), dp(44), dp(30));
+        card.setClickable(true);
+        card.addView(text(title, 32, t.text, true));
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        for (String it : items) {
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.TOP);
+            View dot = new View(this);
+            dot.setBackground(rounded(t.text, 4));
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
+            dl.topMargin = dp(10);
+            dl.rightMargin = dp(16);
+            r.addView(dot, dl);
+            TextView tv = text(it, 20, t.text, false);
+            tv.setLineSpacing(0, 1.1f);
+            r.addView(tv, new LinearLayout.LayoutParams(0, -2, 1));
+            LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+            rl.topMargin = dp(12);
+            list.addView(r, rl);
+        }
+        ScrollView sv = new ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.addView(list);
+        LinearLayout.LayoutParams svp = new LinearLayout.LayoutParams(-1, -2);
+        svp.topMargin = dp(12);
+        card.addView(sv, svp);
+        LinearLayout btns = new LinearLayout(this);
+        btns.setGravity(Gravity.END);
+        TextView ok = text(L.s(R.string.ok), 20, t.panel, true);
+        ok.setGravity(Gravity.CENTER);
+        ok.setMaxLines(1);
+        ok.setPadding(dp(28), 0, dp(28), 0);
+        ok.setBackground(pressable(t.text, 16));
+        ok.setOnClickListener(v -> closeNews());
+        btns.addView(ok, new LinearLayout.LayoutParams(-2, dp(60)));
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, -2);
+        bp.topMargin = dp(26);
+        card.addView(btns, bp);
+        // altezza secondo il contenuto, ma mai oltre lo schermo (almeno 30 sopra e sotto): l'elenco scorre dentro
+        NewsFrame fit = new NewsFrame(this, card, dp(30));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(1000), -2, Gravity.CENTER);
+        lp.topMargin = dp(30);
+        lp.bottomMargin = dp(30);
+        dim.addView(fit, lp);
+        root.addView(dim, new FrameLayout.LayoutParams(-1, -1));
+        newsView = dim;
+    }
+
+    private void closeNews() {
+        if (newsView != null && newsView.getParent() != null) ((ViewGroup) newsView.getParent()).removeView(newsView);
+        newsView = null;
+    }
+
+    /** Contenitore che lascia al riquadro la sua altezza naturale, ma al massimo lo schermo meno i margini. */
+    private static final class NewsFrame extends FrameLayout {
+        private final int margin;
+
+        NewsFrame(Context c, View card, int margin) {
+            super(c);
+            this.margin = margin;
+            addView(card, new FrameLayout.LayoutParams(-1, -2));
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            int max = getResources().getDisplayMetrics().heightPixels - 2 * margin;
+            LinearLayout card = (LinearLayout) getChildAt(0);
+            View sv = card.getChildAt(1);   // elenco che scorre
+            LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) sv.getLayoutParams();
+            // prima l'altezza naturale (elenco intero)
+            p.height = -2;
+            p.weight = 0;
+            card.measure(w, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+            if (card.getMeasuredHeight() > max) {   // troppo alto: l'elenco prende lo spazio che resta e scorre
+                p.height = 0;
+                p.weight = 1;
+                card.measure(w, MeasureSpec.makeMeasureSpec(max, MeasureSpec.EXACTLY));
+            }
+            setMeasuredDimension(card.getMeasuredWidth(), card.getMeasuredHeight());
         }
     }
 
@@ -1916,6 +2203,9 @@ public final class StoreActivity extends Activity {
         all.add(Controlli.tasti(this, closeBtn, gearBtn, refreshBtn, smallClose(v -> { }), t, designScale()));   // 0.4.5
         all.add(Controlli.terzi(prefs, getPackageManager(), items));   // 0.4.5
         all.add(Controlli.licenza(this));   // 0.4.5
+        all.add(Controlli.officina(this, items));   // 0.4.6
+        all.add(Controlli.icone(this, items, t.day));   // 0.4.6
+        all.add(Controlli.novita(prefs));   // 0.4.6
         final List<Item> catalogCopy = new ArrayList<>(items);
         try {
             net.execute(() -> {
@@ -2031,14 +2321,43 @@ public final class StoreActivity extends Activity {
         return new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
     }
 
-    /** Icona vera dell'app se scaricata, altrimenti il simbolo predefinito. */
+    /**
+     * Icona vera dell'app, altrimenti il simbolo predefinito. 0.4.6 regola comune delle icone tema ({@link IconaScelta}):
+     * app MG4 installate con l'icona dell'app (chiara dal meta-data mg4.icona_giorno col tema chiaro, android:icon col
+     * tema scuro); le altre con l'immagine del catalogo (chiara, se c'e', col tema chiaro). Stessa misura per tutte.
+     */
     private View iconBox(Item it, int sizeDp) {
-        if (it.bmp == null) return iconBox(it.iconRes, sizeDp);
+        int scelta = iconChoice(it);
         // le icone hanno gia' il loro sfondo arrotondato (come sul launcher): si mostrano cosi' come sono
         ImageView iv = new ImageView(this);
-        iv.setImageBitmap(it.bmp);
         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        iv.setTag(R.id.tag_icon, scelta);
+        if (scelta == IconaScelta.APP_GIORNO || scelta == IconaScelta.APP_ICONA) {
+            android.graphics.drawable.Drawable d = Icons.installed(getPackageManager(), it.pkg, scelta == IconaScelta.APP_GIORNO);
+            if (d != null) {
+                iv.setImageDrawable(d);
+                return iv;
+            }
+            scelta = IconaScelta.scegli(t.day, false, isMg4(it), false, it.bmpDay != null, it.bmp != null);
+        }
+        if (scelta == IconaScelta.CATALOGO_GIORNO) iv.setImageBitmap(it.bmpDay);
+        else if (scelta == IconaScelta.CATALOGO) iv.setImageBitmap(it.bmp);
+        else if (it.isSelf()) iv.setImageResource(t.day ? R.drawable.ic_launcher_giorno : R.drawable.ic_launcher);
+        else return iconBox(it.iconRes, sizeDp);
         return iv;
+    }
+
+    /** 0.4.6: app MG4 (com.mg4.*, it.mg4.* o di ernestomicco2026-cell nel catalogo): per le icone tema. */
+    private static boolean isMg4(Item it) {
+        return OfficinaRegole.appMg4(it.pkg, !it.isThirdParty());
+    }
+
+    /** 0.4.6: quale icona mostrare per l'app con il tema in uso. */
+    private int iconChoice(Item it) {
+        boolean inst = it.state != Item.INSTALL && !it.pkg.isEmpty();
+        boolean mg4 = isMg4(it);
+        boolean meta = inst && mg4 && t.day && Icons.hasDay(getPackageManager(), it.pkg);
+        return IconaScelta.scegli(t.day, inst, mg4, meta, it.bmpDay != null, it.bmp != null);
     }
 
     private View iconBox(int res, int sizeDp) {

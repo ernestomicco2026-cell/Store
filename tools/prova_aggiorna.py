@@ -6,6 +6,8 @@
 Casi: Release stabile presa, pre-release saltata (solo_stabili), impronta giusta, impronta sbagliata,
 impronta assente (con solo_stabili: rifiutata; senza solo_stabili: accettata come prima), bozza saltata,
 autore dal proprietario del repo / dal campo "autore" / Ernesto per le voci senza repo.
+0.4.6: icona chiara dal meta-data mg4.icona_giorno (APK con e senza meta-data, app di altri autori, stesso APK non
+rifatto, pulizia delle icone delle app tolte senza cancellare le chiare). Usa gli APK veri di apk/ e tools/aapt2.
 
 Uso: python3 tools/prova_aggiorna.py   (finisce con "prova_aggiorna: N casi, 0 errori" e codice 0)
 """
@@ -129,6 +131,60 @@ try:
     controlla("main: impronta giusta, voce con autore e certificato", ok, json.dumps(cat)[:160])
 finally:
     shutil.rmtree(tmp)
+
+
+# ---------------------------------------------------------------- 0.4.6: icona chiara dal meta-data
+print("prova_aggiorna (0.4.6, icona chiara dal meta-data mg4.icona_giorno)")
+import glob
+RADICE_VERA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AAPT2 = os.path.join(RADICE_VERA, "tools", "aapt2")
+con_meta = sorted(glob.glob(os.path.join(RADICE_VERA, "apk", "clima", "*.apk")))
+senza_meta = sorted(glob.glob(os.path.join(RADICE_VERA, "apk", "voice", "*.apk"))) or \
+    sorted(glob.glob(os.path.join(RADICE_VERA, "apk", "studio-systemui", "*.apk")))
+if not (os.path.exists(AAPT2) and con_meta and senza_meta):
+    controlla("APK di prova e aapt2 presenti", False, "servono apk/clima, apk/voice e tools/aapt2")
+else:
+    import importlib
+    importlib.reload(aggiorna)   # toglie le sostituzioni dei casi sopra (aggiorna_icona finta)
+    tmp2 = tempfile.mkdtemp()
+    try:
+        aggiorna.RADICE = tmp2
+        aggiorna.AAPT2 = AAPT2
+        voce = {"sha256": "a" * 64}
+        aggiorna.aggiorna_icona_giorno(voce, {"id": "clima", "repo": "ernestomicco2026-cell/HVAC-Clima-MG4"}, con_meta[0])
+        f = os.path.join(tmp2, "icone", "clima-giorno.png")
+        controlla("APK con meta-data: icona chiara fatta", voce.get("icona_giorno") == "icone/clima-giorno.png"
+                  and os.path.getsize(f) > 0 and len(voce.get("icona_giorno_sha", "")) == 16, json.dumps(voce)[:120])
+        prima = os.path.getmtime(f)
+        aggiorna.aggiorna_icona_giorno(voce, {"id": "clima", "repo": "ernestomicco2026-cell/HVAC-Clima-MG4"}, con_meta[0])
+        controlla("stesso APK: non rifatta", os.path.getmtime(f) == prima)
+        v2 = {"sha256": "b" * 64}
+        aggiorna.aggiorna_icona_giorno(v2, {"id": "voice", "repo": "ernestomicco2026-cell/Mg4-Voice"}, senza_meta[0])
+        controlla("APK senza meta-data: nessuna icona chiara, catalogo aggiornato lo stesso",
+                  "icona_giorno" not in v2 and v2.get("icona_giorno_da") == "apk:" + "b" * 64, json.dumps(v2))
+        v3 = {"sha256": "c" * 64, "icona_giorno": "icone/terzi-giorno.png"}
+        aggiorna.aggiorna_icona_giorno(v3, {"id": "terzi", "repo": "jamakr4/MG4-360-Camera-App"}, con_meta[0])
+        controlla("app di altri autori: icona come è (nessuna chiara)", not any(k.startswith("icona_giorno") for k in v3),
+                  json.dumps(v3))
+        # pulizia: le icone delle app tolte si cancellano, le chiare delle app rimaste no
+        os.makedirs(os.path.join(tmp2, "apk"), exist_ok=True)
+        for n in ("clima.png", "tolta.png", "tolta-giorno.png"):
+            open(os.path.join(tmp2, "icone", n), "wb").write(b"x")
+        json.dump({"apps": []}, open(os.path.join(tmp2, "apps.json"), "w"))
+        fonti_finte = [{"id": "clima", "nome": "Clima", "repo": "x/y", "tipo": "json", "per": ["SWI68"]}]
+        def senza_rete(*a, **k):
+            raise RuntimeError("prova senza rete")
+        aggiorna.richiesta = aggiorna.api_json = aggiorna.contenuto = senza_rete
+        json.dump({"app": fonti_finte}, open(os.path.join(tmp2, "fonti.json"), "w"))
+        try:
+            aggiorna.main()
+        except SystemExit:
+            pass
+        rimaste = sorted(os.listdir(os.path.join(tmp2, "icone")))
+        controlla("pulizia: tolte le icone dell'app eliminata, restano clima e clima-giorno",
+                  rimaste == ["clima-giorno.png", "clima.png"], str(rimaste))
+    finally:
+        shutil.rmtree(tmp2)
 
 print(f"prova_aggiorna: {casi} casi, {len(errori)} errori")
 sys.exit(1 if errori else 0)

@@ -38,7 +38,7 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
 - Log solo tramite il ponte Cloudflare (cartelle `STORE-<modello>/<id>/<data>/` del repository `mg4-launcher-logs`),
   nessun dato personale, date con `Locale.US`; le prove non vanno nelle cartelle vere senza ok.
 - Ogni novità o correzione ha la sua verifica nel Controllo funzioni (`Controlli.java`, riga `verifica.<nome>` nei
-  log) e il copione di MG4 Collaudo (`collaudo/<versione>.json`, nella cartella Occorrente).
+  log). Dalla 0.4.6 il copione di MG4 Collaudo non serve più (decisione di Ernesto).
 
 ## README
 - Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente
@@ -57,7 +57,8 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
 - Aggiornare la cartella `ProgettiMG4/Store/Occorrente` (HANDOFF, consegne, sorgenti senza chiavi, prompt, collaudo).
 - Alla fine: controllo del codice (`javac -Xlint:all`, rilettura delle modifiche) con la tabella degli errori.
 - Prove: `python3 tools/prova_aggiorna.py`, `python3 tools/prova_spdx.py`, `python3 tools/i18n.py` (controllo dei
-  testi, 0 problemi) e, dopo `./build.sh`, `prove/robolectric/esegui.sh` (scrive le schermate in `screenshots/`).
+  testi, 0 problemi), `prove/logica/esegui.sh` (regole senza Android) e, dopo `./build.sh`,
+  `prove/robolectric/esegui.sh` (scrive le schermate in `screenshots/`).
 - Regola comune X e ingranaggio: tasti grandi 72×72 a 40 px dai bordi (verifica.tasti); X piccola (cerchio 64) in
   schede, impostazioni e finestre sopra.
 
@@ -87,6 +88,15 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
   Release, senza modificarlo. Vietato aprire, copiare o tradurre codice di MG4Dash, MG4 Link o MG4 Control.
 - La build da banco con il riconoscimento dell'auto sbloccato non si pubblica mai.
 - Etichette: `beta` (giallo), `alpha` (arancio, conferma prima di installare).
+
+## Regole comuni arrivate con la 0.4.6
+- Officina comune: lo Store è l'unica app che scrive Settings.Global «mg4_officina_fino» (ms UTC come testo; vuota, «0»
+  o passata = spenta) con WRITE_SECURE_SETTINGS. Le app che la seguono hanno il meta-data «mg4.officina_comune» = «1».
+  Durante l'officina comune niente controllo automatico né notifiche; all'avvio dell'auto una chiave scaduta torna «0».
+- Icone tema: app MG4 installate con l'icona del meta-data «mg4.icona_giorno» col tema chiaro e android:icon col tema
+  scuro; dal catalogo il campo «icona_giorno» (l'azione la estrae dall'APK). Icone di altri autori come sono.
+- Novità: finestra sul modello Confirm.notice() del launcher, una volta per versione dopo un aggiornamento, 2-5 voci
+  (`StoreActivity.newsFor`), testi in `tools/i18n.py`.
 
 ## Licenza
 - Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima

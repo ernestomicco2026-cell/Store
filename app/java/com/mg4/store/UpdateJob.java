@@ -23,7 +23,7 @@ import java.util.List;
 
 /**
  * Controllo in background, ogni 6 ore con la rete: se ci sono aggiornamenti per le app installate
- * mostra una notifica (una volta sola per lo stesso gruppo di versioni).
+ * mostra una notifica (una volta sola per lo stesso gruppo di versioni). 0.4.6: sospeso durante l'officina comune.
  */
 public final class UpdateJob extends JobService {
     private static final int JOB_ID = 6801;
@@ -73,6 +73,16 @@ public final class UpdateJob extends JobService {
 
     private static void check(Context c) throws Exception {
         if (!Firmware.isMg4()) return;
+        // 0.4.6: officina comune attiva = niente controllo automatico e niente notifiche fino alla scadenza (a mano si
+        // aggiorna ancora); alla scadenza la chiave torna a «0» e il controllo riprende da solo
+        Diag.init(c);
+        Officina.pulisciScaduta(c, "controllo in background");
+        if (Officina.attiva(c)) {
+            Diag.line("officina.comune", "controllo automatico degli aggiornamenti sospeso · fino a "
+                    + Officina.dataLog(Officina.fine(c)));
+            clear(c);
+            return;
+        }
         String fw = Firmware.kind(c);
         Api api = new Api(c);
         JSONObject cat;

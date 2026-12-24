@@ -8,6 +8,10 @@ Ordine di ricerca:
   2. icona dentro l'APK: se e' un'immagine (png/webp) la copia, se e' un disegno vettoriale
      (VectorDrawable, anche dentro un'icona "adaptive") lo converte in SVG e poi in PNG.
 Se non si trova niente l'app mostra il suo simbolo predefinito.
+
+0.4.6: make_giorno() fa icone/<id>-giorno.png dall'icona chiara che l'app dichiara nel suo manifest con il meta-data
+«mg4.icona_giorno» (regola comune delle icone tema). Se l'APK non ha il meta-data non fa niente: lo Store usa l'icona
+di sempre anche col tema chiaro.
 """
 import os, re, shutil, subprocess, tempfile, zipfile
 
@@ -277,6 +281,81 @@ def _raster_to_png(data, dest):
         open(src, "wb").write(data)
         subprocess.run(["convert", src, "-resize", "%dx%d" % (SIZE, SIZE), dest], capture_output=True, timeout=60)
     return os.path.exists(dest) and os.path.getsize(dest) > 0
+
+
+# ---------------------------------------------------------------- 0.4.6: icona chiara dal meta-data
+
+META_GIORNO = "mg4.icona_giorno"
+
+
+def giorno_ref(aapt2, apk):
+    """Riferimento (@0x7f...) del meta-data mg4.icona_giorno nel manifest dell'APK, oppure None."""
+    righe = _run(aapt2, "dump", "xmltree", "--file", "AndroidManifest.xml", apk).splitlines()
+    for i, r in enumerate(righe):
+        if r.strip().startswith("E: meta-data"):
+            ind = len(r) - len(r.lstrip())
+            nome = ref = None
+            for a in righe[i + 1:]:
+                if (len(a) - len(a.lstrip())) <= ind:
+                    break
+                m = re.search(r":name\(0x[0-9a-f]+\)=\"([^\"]*)\"", a)
+                if m:
+                    nome = m.group(1)
+                m = re.search(r":resource\(0x[0-9a-f]+\)=(@0x[0-9a-f]+)", a)
+                if m:
+                    ref = m.group(1)
+            if nome == META_GIORNO and ref:
+                return ref
+    return None
+
+
+def _file_della_risorsa(aapt2, apk, ref):
+    """File della risorsa ref in tutte le configurazioni: (xml, immagini dalla densita' piu' alta)."""
+    rid = "resource 0x%08x " % int(ref.lstrip("@"), 16)
+    xml, img, dentro = [], [], False
+    for riga in _run(aapt2, "dump", "resources", apk).splitlines():
+        if riga.strip().startswith("resource 0x"):
+            if dentro:
+                break
+            dentro = riga.strip().startswith(rid)
+            continue
+        if not dentro:
+            continue
+        m = re.search(r"\((\w*)(?:-v\d+)?\) \(file\) (\S+)", riga)
+        if m:
+            percorso = m.group(2)
+            if percorso.endswith(".xml"):
+                xml.append(percorso)
+            elif percorso.endswith((".png", ".webp", ".jpg")):
+                img.append((_DENSITA.get(m.group(1), 0), percorso))
+    return xml, [p for _, p in sorted(img, key=lambda x: -x[0])]
+
+
+def make_giorno(aapt2, apk, dest):
+    """Crea dest (PNG) dall'icona chiara del meta-data mg4.icona_giorno. True se ci e' riuscito, False se l'APK
+    non ha il meta-data o l'icona non si converte (allora la voce resta senza icona chiara)."""
+    if not aapt2 or not apk:
+        return False
+    try:
+        ref = giorno_ref(aapt2, apk)
+        if not ref:
+            return False
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        xml, img = _file_della_risorsa(aapt2, apk, ref)
+        res = _Res(aapt2, apk) if xml else None
+        for p in xml:
+            svg = _drawable_svg(aapt2, apk, p, res)
+            if svg and _svg_to_png(svg, dest):
+                return True
+        with zipfile.ZipFile(apk) as z:
+            for p in img:
+                if p in z.namelist() and _raster_to_png(z.read(p), dest):
+                    return True
+    except Exception:
+        pass
+    if os.path.exists(dest):
+        os.remove(dest)
+    return False
 
 
 # ---------------------------------------------------------------- funzione principale

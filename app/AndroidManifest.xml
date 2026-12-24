@@ -21,6 +21,8 @@
          (firma platform) e spostamento del loro task davanti, mai l'intent HOME -->
     <uses-permission android:name="android.permission.REAL_GET_TASKS" />
     <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- 0.4.6: modalita' officina per tutte le app: scrive Settings.Global "mg4_officina_fino" (firma platform) -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
 
     <application
         android:label="@string/app_name"
@@ -28,6 +30,11 @@
         android:allowBackup="false"
         android:supportsRtl="false"
         android:theme="@style/StoreTheme">
+
+        <!-- 0.4.6 regola comune delle icone tema: icona chiara per il tema chiaro (android:icon resta la scura) -->
+        <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_launcher_giorno" />
+        <!-- 0.4.6: lo Store segue (e scrive) l'officina comune -->
+        <meta-data android:name="mg4.officina_comune" android:value="1" />
 
         <activity
             android:name=".StoreActivity"
@@ -50,6 +57,14 @@
         <receiver android:name=".SelfUpdated" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 0.4.6: all'avvio dell'auto pulisce la chiave dell'officina comune se e' scaduta (BOOT_COMPLETED lo manda solo
+             il sistema, come per HomeRescue) -->
+        <receiver android:name=".OfficinaAvvio" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
 

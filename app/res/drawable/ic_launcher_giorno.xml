@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.4.6 regola comune delle icone tema: versione chiara di ic_launcher (stesso disegno). Riquadro E3E8F0 (iconBg del
+     tema chiaro), borsa 111318 (testo del tema chiaro), freccia E3E8F0, barretta blu 2E5597 come quella scura.
+     Si trova con il meta-data mg4.icona_giorno del manifest (launcher, Task Manager e Store la leggono da li'). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#FFE3E8F0" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF111318" android:strokeWidth="5.5" android:strokeLineCap="round" android:pathData="M37,33v-4a11,11 0 0 1 22,0v4" />
+    <path android:fillColor="#FF111318" android:pathData="M26,33h44l-4,42a5,5 0 0 1 -5,4.5h-26a5,5 0 0 1 -5,-4.5z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFE3E8F0" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M48,44v20M40,57l8,8l8,-8" />
+    <path android:fillColor="#FF2E5597" android:pathData="M20,86h56v4h-56z" />
+</vector>

@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.4.5.apk"><img alt="Scarica / Download 0.4.5" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.5-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.4.6.apk"><img alt="Scarica / Download 0.4.6" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.6-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -60,6 +60,12 @@
 <sub><b>Tema notte</b> · <i><b>Night theme</b></i></sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="screenshots/officina-giorno.png" alt="Modalità officina per tutte le app, in Impostazioni → Sistema" width="100%"><br>
+<sub><b>Officina per tutte le app</b>: 1, 3 o 7 giorni, con le app che la seguono · <i><b>Workshop mode for all apps</b>: 1, 3 or 7 days, with the apps that follow it</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/novita-giorno.png" alt="Finestra delle novità dopo un aggiornamento" width="100%"><br>
+<sub><b>Novità</b> dopo ogni aggiornamento · <i><b>What's new</b> after each update</i></sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="screenshots/terzi.png" alt="Scheda di un'app di un altro autore: autore, licenza, codice sorgente e avvertenza" width="100%"><br>
 <sub><b>App di un altro autore</b>: autore, licenza, codice sorgente · <i><b>App by another author</b>: author, license, source code</i></sub></td>
 <td width="50%" valign="top"><img src="screenshots/impostazioni-notte.png" alt="Impostazioni, Sistema, con la voce Licenza" width="100%"><br>
@@ -79,7 +85,7 @@
 </tr>
 </table>
 
-<sub>Le prime quattro sono schermate vere dell'app (prova Robolectric a 1920×720), le altre simulazioni della grafica · The first four are real app screens (Robolectric test at 1920×720), the others design mock-ups.</sub>
+<sub>Le prime sei sono schermate vere dell'app (prova Robolectric a 1920×720), le altre simulazioni della grafica · The first six are real app screens (Robolectric test at 1920×720), the others design mock-ups.</sub>
 
 ---
 
@@ -108,7 +114,7 @@ already there: the launcher installs it by itself.
 | **MG4 Energia** | Ricarica, programmazione e consumi · charging, schedule and consumption | SWI68, SWI69, SWI132, SWI133 | [MG4-Energy](https://github.com/ernestomicco2026-cell/MG4-Energy) |
 | **MG4 Radio** | Radio FM e DAB · FM and DAB radio | SWI68, SWI69, SWI132, SWI133 | [MG4-Radio](https://github.com/ernestomicco2026-cell/MG4-Radio) |
 | **MG4 ADB** | Accende e spegne l'ADB · turns ADB on and off | SWI68, SWI69, SWI132, SWI133 | [MG4-ADB](https://github.com/ernestomicco2026-cell/MG4-ADB) |
-| **MG4 360 Camera App** · di **jamakr4** / by **jamakr4** | Telecamera 360° (app di un altro autore, licenza GPL-3.0, non fa parte dell'ecosistema) · 360° camera (app by another author, GPL-3.0 license, not part of the ecosystem) | solo / only SWI68, SWI133 | [jamakr4/MG4-360-Camera-App](https://github.com/jamakr4/MG4-360-Camera-App) |
+| **MG4 360 Camera App** · di **jamakr4** / by **jamakr4** | Telecamera 360° (app di un altro autore, licenza GPL-3.0, non fa parte delle app di ernestomicco2026-cell) · 360° camera (app by another author, GPL-3.0 license, not one of the ernestomicco2026-cell apps) | solo / only SWI68, SWI133 | [jamakr4/MG4-360-Camera-App](https://github.com/jamakr4/MG4-360-Camera-App) |
 
 Lo store prende sempre l'ultima versione pubblicata nel repository di ogni app, di solito entro un'ora dall'uscita.
 The store always offers the latest version published in each app's repository, usually within an hour of release.
@@ -144,6 +150,10 @@ computer. Si installa una volta sola, come una normale app; da lì in poi le alt
   (di solito il launcher). Lo swipe del launcher dal bordo basso continua a funzionare.
 - **Log e controllo funzioni**: nelle impostazioni, *Invia log* manda la diagnostica tecnica allo sviluppatore e
   *Controllo funzioni* verifica da solo le novità della versione (✓ / ✗).
+- **Modalità officina per tutte le app**: in *Impostazioni → Sistema*, per 1, 3 o 7 giorni. Le app MG4 lasciano il
+  posto alle originali e lo store sospende il controllo automatico e le notifiche fino alla scadenza. Sotto c'è
+  l'elenco delle app installate: quelle che dicono *da attivare nell'app* vanno messe in officina a mano.
+- **Icone che seguono il tema**: chiare di giorno e scure di notte (le icone delle app di altri autori restano come sono).
 
 ### Come funziona l'accesso
 
@@ -158,7 +168,7 @@ cartella [`releases/`](releases/). Si installa come una normale app, in due modi
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.4.5.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.4.6.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -171,7 +181,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.4.5.apk
+adb install -r -f MG4Store-0.4.6.apk
 ```
 
 ### Aggiornamenti
@@ -238,15 +248,13 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.4.5
-- **App divise per autore**: la griglia si divide in sezioni, una per profilo GitHub. In cima le app dell'ecosistema
-  (ernestomicco2026-cell), sotto, separate da una riga, quelle di altri autori, con un bordo sottile. Anche l'elenco
-  degli aggiornamenti è diviso per autore.
-- **Prima app di un altro autore**: MG4 360 Camera App di jamakr4 (licenza GPL-3.0), solo per SWI68 e SWI133. Lo store
-  ricorda la sua firma alla prima installazione e la aggiorna solo se resta la stessa. Prima di disinstallarla ricorda
-  di usare Parking → Restore OEM camera dentro l'app.
-- **Tasti X e ingranaggio** uguali a quelli delle altre app MG4; X piccola nelle schede e nelle impostazioni.
-- **Licenza** in Impostazioni → Sistema: GNU GPL-3.0 o successive, con il testo completo.
+#### 0.4.6
+- **Modalità officina per tutte le app**: un tasto in Impostazioni → Sistema la attiva per 1, 3 o 7 giorni in tutte le
+  app MG4 che la conoscono; sotto, l'elenco delle app installate dice quali la seguono e quali vanno messe in officina
+  a mano. Fino alla scadenza lo store non controlla gli aggiornamenti da solo e non manda notifiche (a mano si può).
+- **Icone che seguono il tema**: col tema chiaro le icone chiare delle app MG4, col tema scuro quelle scure.
+- **Novità dopo l'aggiornamento**: la prima volta che lo store si apre dopo un aggiornamento mostra le sue novità.
+- Le app di altri autori dicono «non fa parte delle app di ernestomicco2026-cell», come voce normale «Da sapere».
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -262,8 +270,9 @@ Servono Java (JDK 17 o successivo), Python 3, e `android.jar` (API 28) e `d8.jar
 La chiave che lo store usa per parlare con il server non è nel repository: una copia compilata da altri funziona,
 ma il catalogo non risponde.
 
-Prove: `python3 tools/prova_aggiorna.py` (catalogo e Release), `python3 tools/prova_spdx.py` (riga di licenza nei file)
-e, dopo `./build.sh`, `prove/robolectric/esegui.sh` (griglia per autore, giorno e notte, e schermate del README).
+Prove: `python3 tools/prova_aggiorna.py` (catalogo, Release e icone chiare), `python3 tools/prova_spdx.py` (riga di
+licenza nei file), `prove/logica/esegui.sh` (officina, icone e novità senza Android) e, dopo `./build.sh`,
+`prove/robolectric/esegui.sh` (griglia, officina, novità, giorno e notte, e schermate del README).
 
 ---
 
@@ -296,6 +305,10 @@ computer. You install it once, like a normal app; from then on the other apps ar
   came from (usually the launcher). The launcher's swipe from the bottom edge keeps working.
 - **Logs and function check**: in the settings, *Send log* sends the technical diagnostics to the developer and
   *Function check* checks the new features of the version by itself (✓ / ✗).
+- **Workshop mode for all apps**: in *Settings → System*, for 1, 3 or 7 days. The MG4 apps make way for the original
+  ones and the store pauses the automatic check and notifications until it ends. Below is the list of installed apps:
+  those marked *turn on in the app* must be set to workshop mode by hand.
+- **Icons that follow the theme**: light by day and dark at night (icons of apps by other authors stay as they are).
 
 ### How access works
 
@@ -310,7 +323,7 @@ the APK from the [`releases/`](releases/) folder. It installs like a normal app,
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.4.5.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.4.6.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -323,7 +336,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.4.5.apk
+adb install -r -f MG4Store-0.4.6.apk
 ```
 
 ### Updates
@@ -390,15 +403,13 @@ Even just **€2** is a precious help to keep developing and testing new version
 
 ### Changelog
 
-#### 0.4.5
-- **Apps by author**: the grid is split into sections, one per GitHub profile. The ecosystem apps
-  (ernestomicco2026-cell) come first; below, after a line, those by other authors, with a thin border. The list of
-  updates is split by author too.
-- **First app by another author**: MG4 360 Camera App by jamakr4 (GPL-3.0 license), only for SWI68 and SWI133. The
-  store remembers its signature at the first install and updates it only if it stays the same. Before uninstalling it,
-  it reminds you to use Parking → Restore OEM camera inside the app.
-- **X and gear buttons** the same as in the other MG4 apps; small X in the details and settings.
-- **License** in Settings → System: GNU GPL-3.0 or later, with the full text.
+#### 0.4.6
+- **Workshop mode for all apps**: a button in Settings → System turns it on for 1, 3 or 7 days in all the MG4 apps
+  that support it; below, the list of installed apps shows which ones follow it and which must be set by hand. Until
+  it ends the store doesn't check for updates by itself and sends no notifications (manual updates still work).
+- **Icons that follow the theme**: light icons of the MG4 apps with the light theme, dark ones with the dark theme.
+- **What's new after updating**: the first time the store opens after an update it shows what's new.
+- Apps by other authors say «not one of the ernestomicco2026-cell apps», as a plain «Good to know» entry.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -414,8 +425,9 @@ You need Java (JDK 17 or later), Python 3, and `android.jar` (API 28) and `d8.ja
 The key the store uses to talk to its server isn't in the repository: a copy built by someone else runs, but the
 catalog doesn't answer.
 
-Tests: `python3 tools/prova_aggiorna.py` (catalogue and Releases), `python3 tools/prova_spdx.py` (license line in the
-files) and, after `./build.sh`, `prove/robolectric/esegui.sh` (grid by author, day and night, and the README screens).
+Tests: `python3 tools/prova_aggiorna.py` (catalogue, Releases and light icons), `python3 tools/prova_spdx.py` (license
+line in the files), `prove/logica/esegui.sh` (workshop mode, icons and what's new without Android) and, after
+`./build.sh`, `prove/robolectric/esegui.sh` (grid, workshop mode, what's new, day and night, and the README screens).
 
 ---
 
