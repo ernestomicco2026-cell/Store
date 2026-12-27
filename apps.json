@@ -3,30 +3,33 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "2.0.1",
-      "file": "apk/launcher-swi68/MG4Launcher-2.0.1.apk",
-      "dimensione": 3520184,
-      "sha256": "b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
-      "note": "Icone delle app MG4 chiare o scure secondo il tema e scorciatoie della barra alla stessa misura dei tasti; con la barra grande restano Radio e Impostazioni. Nuova opzione «Margini ridotti». Radio: un tocco sul riquadro apre MG4 Radio e i preferiti scorrono con il dito. MG4 Energia si apre direttamente. Menu Guida: scegli quali tasti vedere. Nuova voce Licenza in Sistema.",
+      "versione": "2.0.2",
+      "file": "apk/launcher-swi68/MG4Launcher-2.0.2.apk",
+      "dimensione": 3565315,
+      "sha256": "5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688",
+      "note": "Menu Guida: tasti «Abbaglianti automatici» e «Riconoscimento cartelli». Radio FM: tieni premuto ‹ o › per cercare la stazione. Menu Clima: «Solo parabrezza» e icone nuove del ricircolo. Modalità officina per tutte le app da MG4 Store. Nuove voci «Un solo player quando il grande è occupato» e «Al collegamento del telefono: Mappa». Correzioni: barra del consumo all'accensione, retrocamera e tasto Home all'avvio, temperature delle gomme in marcia, loghi delle radio, radio in pausa all'accensione, sedile del guidatore.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 201,
+      "codice_versione": 202,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI68",
       "autore": "ernestomicco2026-cell",
-      "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
-      "icona_sha": "5173c926da657ac4",
-      "icona_giorno": "icone/launcher-swi68-giorno.png",
-      "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
       "sconsigliate": [
         "<2.0.0",
         "1.4.6"
       ],
       "versioni": [
+        {
+          "versione": "2.0.2",
+          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.2.apk",
+          "dimensione": 3565315,
+          "sha256": "5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688",
+          "note": "Novità Menu Guida: nuovi tasti «Abbaglianti automatici» e «Riconoscimento cartelli» (cartello del 50), dopo LKA, ACC e riscaldamento della batteria. Mostrano lo stato letto dall'auto e funzionano anche in marcia, come nell'app originale. Si possono mettere anche nei profili di guida Radio FM: tieni premuto ‹ o › per mezzo secondo per cercare la prossima stazione, come nella radio di serie; il tocco breve resta il salto tra le stazioni salvate Auto disegnata: con l'opzione delle luci accesa, si accende la luce del freno quando recuperi energia Frecce della temperatura sempre colorate (arancione",
+          "file_origine": "releases/MG4Launcher-2.0.2.apk",
+          "blob": "86faa6f8950ed3a96c94ab01516b2967224a9d74"
+        },
         {
           "versione": "2.0.1",
           "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.1.apk",
@@ -45,33 +48,42 @@
           "file_origine": "releases/MG4Launcher-2.0.0.apk",
           "blob": "84613f12e369f7154b32082032d23196e4031885"
         }
-      ]
+      ],
+      "icona": "icone/launcher-swi68.png",
+      "icona_da": "apk:5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688",
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi68-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688"
     },
     {
       "id": "launcher-swi69",
-      "versione": "1.0.1",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.1.apk",
-      "dimensione": 3523783,
-      "sha256": "2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
-      "note": "Le app MG4 mostrano l'icona chiara di giorno e scura di notte. Nuova opzione Margini ridotti. Un tocco sul riquadro della radio apre MG4 Radio, se installata; i preferiti scorrono senza cambiare stazione. MG4 Energia si apre direttamente se sostituisce l'app originale. Nuova voce Licenza in Sistema e correzioni.",
+      "versione": "1.0.2",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.2.apk",
+      "dimensione": 3573015,
+      "sha256": "6b5cc0d947869320005717177845c191ec0bb6fc66d634adafaee35d933c0b60",
+      "note": "Nome della radio sempre visibile nel riquadro grande, ricerca FM tenendo premuto ‹/›, luce di stop sulla figura, clima solo parabrezza, barra dei consumi subito pronta, retromarcia all'avvio più sicura, loghi delle radio più precisi e, con MG4 Link, mappa al collegamento di Android Auto. Correzioni varie.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 101,
+      "codice_versione": 102,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI69",
       "autore": "ernestomicco2026-cell",
-      "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
-      "icona_sha": "5173c926da657ac4",
-      "icona_giorno": "icone/launcher-swi69-giorno.png",
-      "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
       "sconsigliate": [
         "<1.0.0"
       ],
       "versioni": [
+        {
+          "versione": "1.0.2",
+          "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.2.apk",
+          "dimensione": 3573015,
+          "sha256": "6b5cc0d947869320005717177845c191ec0bb6fc66d634adafaee35d933c0b60",
+          "note": "Novità Menu Guida e profili: due tasti nuovi, Abbaglianti automatici e Riconoscimento cartelli, che si possono usare anche in marcia come nell'app originale Radio FM: tocco breve su ‹/› = stazione precedente/successiva come prima; pressione lunga = ricerca con il servizio radio dell'auto (il tasto Cerca separato non c'è più) Figura dell'auto: luce di stop quando si recupera oltre 2 kW (solo con le luci della figura accese) Media e navigazione: nuova voce «Un solo player quando il grande è occupato» (spenta di serie). Con Android Auto nel riquadro mappe, se il player è già nella barra in basso,",
+          "file_origine": "releases/MG4Launcher-SWI69-1.0.2.apk",
+          "blob": "d04a8fd356faeae7ea719afb875611638f0a0e6c"
+        },
         {
           "versione": "1.0.1",
           "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.1.apk",
@@ -90,33 +102,42 @@
           "file_origine": "releases/MG4Launcher-SWI69-1.0.0.apk",
           "blob": "8e5b3f7bea9d627bbd2921e95f03b74829ea43c3"
         }
-      ]
+      ],
+      "icona": "icone/launcher-swi69.png",
+      "icona_da": "apk:6b5cc0d947869320005717177845c191ec0bb6fc66d634adafaee35d933c0b60",
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi69-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:6b5cc0d947869320005717177845c191ec0bb6fc66d634adafaee35d933c0b60"
     },
     {
       "id": "launcher-swi132",
-      "versione": "1.0.1",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.1.apk",
-      "dimensione": 3573007,
-      "sha256": "18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
-      "note": "Nuova opzione «Margini ridotti» in Aspetto e lingua. Con la Radio attiva, un tocco sul riquadro multimediale apre MG4 Radio. MG4 Energia si apre direttamente quando sostituisce l'app Energia originale. Icone delle app MG4 adattate al tema chiaro e scuro. Voce Licenza in Sistema e correzioni varie.",
+      "versione": "1.0.2",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.2.apk",
+      "dimensione": 3618063,
+      "sha256": "c076b2e7ab04aed7651d3fb7dbe8300eaf33b4fdc368394b382d68ad2d7fc148",
+      "note": "Loghi radio più precisi e Festa del Paese sul paese dei loghi. Luci e stop sulla figura dell'auto. Ricerca FM tenendo premuti avanti e indietro. Nome della stazione nel riquadro radio grande. Nuove opzioni: un solo player, mappa al collegamento di Android Auto. «Solo parabrezza» nel clima, nuove icone del ricircolo. Correzioni: barra del consumo all'avvio, retromarcia all'accensione e tasto Home, temperature delle gomme in marcia, ripresa in pausa, app nel riquadro mappe, home di riserva di Android.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 101,
+      "codice_versione": 102,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI132",
       "autore": "ernestomicco2026-cell",
-      "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
-      "icona_sha": "5173c926da657ac4",
-      "icona_giorno": "icone/launcher-swi132-giorno.png",
-      "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
       "sconsigliate": [
         "<1.0.0"
       ],
       "versioni": [
+        {
+          "versione": "1.0.2",
+          "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.2.apk",
+          "dimensione": 3618063,
+          "sha256": "c076b2e7ab04aed7651d3fb7dbe8300eaf33b4fdc368394b382d68ad2d7fc148",
+          "note": "Novità Luce di stop sulla figura dell'auto quando l'auto recupera più di 2 kW (solo estetica, con «Luci e gomme» accesa) Ricerca delle stazioni FM tenendo premuti per mezzo secondo i tasti avanti e indietro del riquadro radio, tramite il servizio radio dell'auto; il tocco breve resta il salto di prima. DAB e preferiti non cambiano Opzione «Un solo player quando il grande è occupato» in Media e navigazione, spenta di serie: con una mappa nel pannello grande la musica resta solo nella barra in basso e la mappa usa tutto lo spazio «Solo parabrezza» nel giro della direzione dell'aria (sparisce se ",
+          "file_origine": "releases/MG4Launcher-SWI132-1.0.2.apk",
+          "blob": "6b3cc7e9aa16d0da6542dee88e285888fa8152c0"
+        },
         {
           "versione": "1.0.1",
           "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.1.apk",
@@ -135,34 +156,43 @@
           "file_origine": "releases/MG4Launcher-SWI132-1.0.0.apk",
           "blob": "668e5a1b27a1b80d46d6fa8eade76d9b9d4e26a2"
         }
-      ]
+      ],
+      "icona": "icone/launcher-swi132.png",
+      "icona_da": "apk:c076b2e7ab04aed7651d3fb7dbe8300eaf33b4fdc368394b382d68ad2d7fc148",
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi132-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:c076b2e7ab04aed7651d3fb7dbe8300eaf33b4fdc368394b382d68ad2d7fc148"
     },
     {
       "id": "launcher-swi133",
-      "versione": "1.0.1",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.1.apk",
-      "dimensione": 3524280,
-      "sha256": "c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
-      "note": "Icone col tema per le app MG4, scorciatoie della barra alla stessa misura dei tasti, Radio anche con la barra grande e nuova opzione «Margini ridotti». Un tocco sul riquadro radio apre MG4 Radio e i preferiti scorrono con il dito. MG4 Energia si apre direttamente. Voce Licenza in Sistema e diagnostica più precisa.",
+      "versione": "1.0.2",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.2.apk",
+      "dimensione": 3565391,
+      "sha256": "c74de3591cbde644e48582712c2f29e41f3da595c4e8e0be563699d8b4a58c16",
+      "note": "Loghi della radio più giusti, ricerca FM tenendo premuto avanti o indietro, «Solo parabrezza» nel tasto della direzione aria e barra del consumo subito all'accensione. Retrocamera all'avvio e tasto Home più affidabili, temperature delle gomme che restano in marcia, radio che resta in pausa se era in pausa, officina comune con MG4 Store, nuove icone del ricircolo di rocchellid e opzione per mostrare la mappa al collegamento di Android Auto.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 101,
+      "codice_versione": 102,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Launcher-SWI133",
       "autore": "ernestomicco2026-cell",
-      "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
-      "icona_sha": "5173c926da657ac4",
-      "icona_giorno": "icone/launcher-swi133-giorno.png",
-      "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
       "sconsigliate": [
         "<1.0.0",
         "0.6.5"
       ],
       "versioni": [
+        {
+          "versione": "1.0.2",
+          "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.2.apk",
+          "dimensione": 3565391,
+          "sha256": "c74de3591cbde644e48582712c2f29e41f3da595c4e8e0be563699d8b4a58c16",
+          "note": "Novità Radio FM: tieni premuto ‹ o › per mezzo secondo per cercare la prossima stazione, come nella radio di serie; il tocco breve resta il salto tra le stazioni salvate. Se durante la ricerca la frequenza non cambia entro 4 secondi, si passa alla stazione successiva dell'elenco Frecce della temperatura sempre colorate, di giorno e di notte: arancione per alzare, blu per abbassare. L'opzione «Frecce colorate» non serve più ed è stata tolta Luce di stop sulla figura dell'auto, con «Luci e gomme» accesa: si accende quando l’auto recupera più di 2 kW (consumo sotto −2 kW) e si spegne sopra −1 kW.",
+          "file_origine": "releases/MG4Launcher-SWI133-1.0.2.apk",
+          "blob": "b0e42b6b03f322b2555a6ab5d908fc7c465eb2f0"
+        },
         {
           "versione": "1.0.1",
           "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.1.apk",
@@ -181,7 +211,13 @@
           "file_origine": "releases/MG4Launcher-SWI133-1.0.0.apk",
           "blob": "9cac2818a9f49fe4d70faac1822dca0c8b7e9aba"
         }
-      ]
+      ],
+      "icona": "icone/launcher-swi133.png",
+      "icona_da": "apk:c74de3591cbde644e48582712c2f29e41f3da595c4e8e0be563699d8b4a58c16",
+      "icona_sha": "5173c926da657ac4",
+      "icona_giorno": "icone/launcher-swi133-giorno.png",
+      "icona_giorno_sha": "6314839e5a06635e",
+      "icona_giorno_da": "apk:c74de3591cbde644e48582712c2f29e41f3da595c4e8e0be563699d8b4a58c16"
     },
     {
       "id": "clima",
