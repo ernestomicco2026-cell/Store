@@ -21,7 +21,31 @@
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi68-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1"
+      "icona_giorno_da": "apk:b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
+      "sconsigliate": [
+        "<2.0.0",
+        "1.4.6"
+      ],
+      "versioni": [
+        {
+          "versione": "2.0.1",
+          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.1.apk",
+          "dimensione": 3520184,
+          "sha256": "b6a6ec1c146215da9c67ddb4bce4322652fbdda31cb859d853a9ba40b4663af1",
+          "note": "Novità Icone col tema: le app MG4 mostrano l'icona chiara con il tema chiaro e quella scura con il tema scuro (barra e elenco app). Le icone di Android Auto, CarPlay e delle altre app restano originali Barra in basso: le scorciatoie alle app hanno la misura dei tasti del clima; con la barra grande restano Radio e Impostazioni «Margini ridotti» in Aspetto e lingua (spento di serie): meno spazio intorno ai riquadri, la home riempie meglio lo schermo Radio: con la radio accesa, un tocco sul riquadro (fuori dai tasti) apre MG4 Radio se è installata; i preferiti scorrono con il dito senza far parti",
+          "file_origine": "releases/MG4Launcher-2.0.1.apk",
+          "blob": "ec5ef3804297f35f24a7abff2af0981d6a7ff65f"
+        },
+        {
+          "versione": "2.0.0",
+          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.0.apk",
+          "dimensione": 3446396,
+          "sha256": "9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
+          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
+          "file_origine": "releases/MG4Launcher-2.0.0.apk",
+          "blob": "84613f12e369f7154b32082032d23196e4031885"
+        }
+      ]
     },
     {
       "id": "launcher-swi69",
@@ -43,7 +67,30 @@
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi69-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc"
+      "icona_giorno_da": "apk:2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
+      "sconsigliate": [
+        "<1.0.0"
+      ],
+      "versioni": [
+        {
+          "versione": "1.0.1",
+          "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.1.apk",
+          "dimensione": 3523783,
+          "sha256": "2feb2ccd7d243c289f05b153676472e2fa297c7cf2295f8466ed5b2cc0b0c6fc",
+          "note": "Novità Icone col tema: le app MG4 mostrano di giorno la loro icona chiara e di notte quella scura, e cambiano subito al cambio di tema. Le icone delle app di altri autori restano come sono Margini ridotti: nuova opzione in Impostazioni › Aspetto e lingua, spenta di serie. La home riempie meglio lo schermo, senza riquadri tagliati o sovrapposti Menu Guida: scegli quali tasti mostrare e in che ordine in Impostazioni › Guida (di serie come prima) Radio: un tocco sul riquadro della musica, fuori dai pulsanti, apre MG4 Radio se è installata; stazione e sorgente non cambiano MG4 Energia: se sostitui",
+          "file_origine": "releases/MG4Launcher-SWI69-1.0.1.apk",
+          "blob": "2c4d894411def4258551044713eccbb667d2f6b7"
+        },
+        {
+          "versione": "1.0.0",
+          "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.0.apk",
+          "dimensione": 3458187,
+          "sha256": "41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
+          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
+          "file_origine": "releases/MG4Launcher-SWI69-1.0.0.apk",
+          "blob": "8e5b3f7bea9d627bbd2921e95f03b74829ea43c3"
+        }
+      ]
     },
     {
       "id": "launcher-swi132",
@@ -65,7 +112,30 @@
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi132-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65"
+      "icona_giorno_da": "apk:18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
+      "sconsigliate": [
+        "<1.0.0"
+      ],
+      "versioni": [
+        {
+          "versione": "1.0.1",
+          "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.1.apk",
+          "dimensione": 3573007,
+          "sha256": "18276930a29ce28590fdaaf9cae1e06d63708a3a6217d53e43ae066b0ffb1f65",
+          "note": "Novità Opzione «Margini ridotti» in Impostazioni › Aspetto e lingua, spenta di serie: meno spazio intorno ai riquadri, la home occupa meglio lo schermo Con la Radio attiva, un tocco sul riquadro multimediale (fuori dai tasti) apre MG4 Radio, se è installata. Stazione e sorgente non cambiano MG4 Energia si apre direttamente dal riquadro dell'auto e dall'elenco app quando sostituisce l'app Energia originale, senza la schermata SAIC che compariva per un attimo Voce «Licenza» in Impostazioni › Sistema: GNU GPL-3.0 o successive, indirizzo del codice sorgente, parti di terzi e testo completo della l",
+          "file_origine": "releases/MG4Launcher-SWI132-1.0.1.apk",
+          "blob": "9987fbdaea30ee7fe19cb26b4b2856612c3ccea4"
+        },
+        {
+          "versione": "1.0.0",
+          "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.0.apk",
+          "dimensione": 3507411,
+          "sha256": "c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
+          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
+          "file_origine": "releases/MG4Launcher-SWI132-1.0.0.apk",
+          "blob": "668e5a1b27a1b80d46d6fa8eade76d9b9d4e26a2"
+        }
+      ]
     },
     {
       "id": "launcher-swi133",
@@ -87,7 +157,31 @@
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi133-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b"
+      "icona_giorno_da": "apk:c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
+      "sconsigliate": [
+        "<1.0.0",
+        "0.6.5"
+      ],
+      "versioni": [
+        {
+          "versione": "1.0.1",
+          "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.1.apk",
+          "dimensione": 3524280,
+          "sha256": "c58bdfa54d1519b58d87764f38a9502d945c30e4abdb191ac90ac045a1d58e9b",
+          "note": "Novità Icone col tema: con il tema chiaro le app MG4 mostrano la loro icona chiara (es. MG4 Clima), con il tema scuro quella scura; le icone di Android Auto, CarPlay e delle altre app restano originali Barra in basso: le scorciatoie alle app hanno la stessa misura degli altri tasti; con la barra grande resta anche la Radio Nuova opzione «Margini ridotti» in Impostazioni › Aspetto, spenta di serie: meno spazio intorno ai riquadri, la home riempie meglio lo schermo Radio: con la Radio attiva un tocco sul riquadro multimediale (fuori dai tasti) apre MG4 Radio, se è installata; i preferiti scorron",
+          "file_origine": "releases/MG4Launcher-SWI133-1.0.1.apk",
+          "blob": "b658db6897b728dd29c7fd3caee29f6b7af630d4"
+        },
+        {
+          "versione": "1.0.0",
+          "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.0.apk",
+          "dimensione": 3454588,
+          "sha256": "f97297be4caf3f484cc69ff9c58f66dc66db304f6a9b81376307fb4db6ca847e",
+          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
+          "file_origine": "releases/MG4Launcher-SWI133-1.0.0.apk",
+          "blob": "9cac2818a9f49fe4d70faac1822dca0c8b7e9aba"
+        }
+      ]
     },
     {
       "id": "clima",
@@ -112,7 +206,27 @@
       "icona_sha": "1847de41956aabac",
       "icona_giorno": "icone/clima-giorno.png",
       "icona_giorno_sha": "6051fd8f016cf2a5",
-      "icona_giorno_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096"
+      "icona_giorno_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
+      "versioni": [
+        {
+          "versione": "2.0.1",
+          "file": "apk/clima/versioni/MG4Clima-2.0.1.apk",
+          "dimensione": 609778,
+          "sha256": "7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
+          "note": "Impostazioni: voce Licenza con il testo completo della licenza; X dei pannelli piccola e tonda. Schermata: ingranaggio uguale alle altre app MG4. Icona: versione chiara con il tema giorno.",
+          "file_origine": "releases/MG4Clima-2.0.1.apk",
+          "blob": "1afabee5e36e6874f650a22692941a3c6aea2798"
+        },
+        {
+          "versione": "2.0.0",
+          "file": "apk/clima/versioni/MG4Clima-2.0.0.apk",
+          "dimensione": 584985,
+          "sha256": "a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
+          "note": "Tasti del volante e barra in alto: gestione riscritta. Il funzionamento non cambia. ---",
+          "file_origine": "releases/MG4Clima-2.0.0.apk",
+          "blob": "3fa318dfee8400cc4e8e8399c1497e5e35462077"
+        }
+      ]
     },
     {
       "id": "voice",
@@ -136,7 +250,54 @@
       "icona_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
       "icona_sha": "b76a1fcddd321824",
       "autore": "ernestomicco2026-cell",
-      "icona_giorno_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44"
+      "icona_giorno_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
+      "versioni": [
+        {
+          "versione": "1.0.0-beta.22",
+          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.22.apk",
+          "dimensione": 13784071,
+          "sha256": "f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
+          "note": "«Ehi MG» pronto molto prima dopo l'accensione: un controllo interno bloccava l'avvio in media 16 secondi (dalla beta.18). Nel log anonimo ora ci sono i tempi di avvio.",
+          "file_origine": "releases/MG4Voice-1.0.0-beta.22.apk",
+          "blob": "cffd160caf9dbc9af39b9c1d3a8120642102ff23"
+        },
+        {
+          "versione": "1.0.0-beta.21",
+          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.21.apk",
+          "dimensione": 13784071,
+          "sha256": "cd03689d0646b3c260f2656bb31749ab4f659224f64557e0e564d060eef051aa",
+          "note": "In italiano senza pacchetto: la proposta di scaricarlo torna a ogni apertura e non si chiude più toccando fuori; se nessuna voce funziona, la scheda lo scrive invece di restare muta. «steering wheel heat» capito meglio in inglese; nuova voce *Licenze open source*. MG4 Voice ora è sotto GPL-3.0, con i sorgenti nella cartella `sorgenti/`.",
+          "file_origine": "releases/MG4Voice-1.0.0-beta.21.apk",
+          "blob": "bb1c168ee4fd750aa5e5e9b215806cb41f3b76d6"
+        },
+        {
+          "versione": "1.0.0-beta.20",
+          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.20.apk",
+          "dimensione": 13767623,
+          "sha256": "c8138cb09c1d52094d8a7287f8c2b308ebdc285cd5d3a052d9c757934ad24cd4",
+          "note": "In italiano, se l'assistente usa il riconoscimento di sistema dell'auto, propone di scaricare il pacchetto italiano per capirti anche offline (mai da solo). Inglese, francese e polacco: le frasi corte non capite restano leggibili nei log anonimi, per migliorare il riconoscimento. Nomi e numeri restano nascosti.",
+          "file_origine": "releases/MG4Voice-1.0.0-beta.20.apk",
+          "blob": "1773e32cb31a53b1447d518c9279b6f2dcd57ec0"
+        },
+        {
+          "versione": "1.0.0-beta.19",
+          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.19.apk",
+          "dimensione": 13763527,
+          "sha256": "dbcf9eaca4b2dcfb9388ca28bcf7d1dcd50218a51d935ba119d5b1daa025f208",
+          "note": "Se l'auto si spegneva mentre l'assistente caricava, alla riaccensione non crede più a un errore che non c'era: niente più voce di sistema al posto della sua e niente pacchetto della lingua cancellato per sbaglio. Nei log tecnici le frasi dette dopo «Ehi MG» che non sono comandi non si scrivono più per intero.",
+          "file_origine": "releases/MG4Voice-1.0.0-beta.19.apk",
+          "blob": "850660279e46fbead8bdff9a214419464bd74d7d"
+        },
+        {
+          "versione": "1.0.0-beta.18",
+          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.18.apk",
+          "dimensione": 13755335,
+          "sha256": "6ed8e7aa0ed578526d1b4546242dc6575569e8734dda75495f44932a3dcba17d",
+          "note": "Avvio più robusto: l'app si apre anche se manca il pacchetto della lingua e dice cosa manca; un pacchetto rovinato si riscarica su Wi-Fi. Inglese capito meglio (temperatura, clima, «climate on», numeri), allenamento che non si blocca, Disinstalla che funziona di nuovo.",
+          "file_origine": "releases/MG4Voice-1.0.0-beta.18.apk",
+          "blob": "b9adc7f09604b6e16df7ea5b315abd4bb6d91476"
+        }
+      ]
     },
     {
       "id": "taskmanager",
@@ -229,7 +390,54 @@
       "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
       "icona_giorno": "icone/browser-giorno.png",
       "icona_giorno_sha": "bc734dd3731db09d",
-      "icona_giorno_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4"
+      "icona_giorno_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
+      "versioni": [
+        {
+          "versione": "0.3.4",
+          "file": "apk/browser/versioni/MG4Browser-0.3.4.apk",
+          "dimensione": 327159,
+          "sha256": "64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
+          "note": "Il download del motore web riprova da solo anche gli errori 403 e 404 del server, fino a 6 tentativi per pezzo. X per chiudere menu, pannelli e impostazioni uguale a tutte le app MG4; nelle impostazioni la X sta a destra del titolo. Voce Licenza in Sistema: GPL-3.0 o successive, con il testo completo e le parti di terzi, anche senza internet. Icona chiara per il tema giorno, letta da launcher, Store e Task Manager. Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md). ---",
+          "file_origine": "releases/MG4Browser-0.3.4.apk",
+          "blob": "425f8c95a42e56ed479be28a3007352b73a69826"
+        },
+        {
+          "versione": "0.3.3",
+          "file": "apk/browser/versioni/MG4Browser-0.3.3.apk",
+          "dimensione": 260974,
+          "sha256": "2ef9d6da2e566b569d29ba2be462e2111fbde82efd19ea61c13afd4f3b749494",
+          "note": "La velocità per fermare i video arriva dall'auto, con il GPS solo di riserva; senza velocità l'auto vale in marcia. In marcia si fermano anche i video dentro le pagine (iframe) e sopra la pagina compare «Auto in movimento». La regola dei video non si può più spegnere.",
+          "file_origine": "releases/MG4Browser-0.3.3.apk",
+          "blob": "eb492fd3138661ae2b675c16a7bc30b2bf6e2682"
+        },
+        {
+          "versione": "0.3.2",
+          "file": "apk/browser/versioni/MG4Browser-0.3.2.apk",
+          "dimensione": 256878,
+          "sha256": "5491a79bcdb9f307ea5f597d77150347390769adac895c191b3b6e038d8da5dc",
+          "note": "La WebView e gli aggiornamenti si scaricano da soli solo in Wi-Fi; con i dati dell'auto chiede prima. Icona nuova come le altre app MG4.",
+          "file_origine": "releases/MG4Browser-0.3.2.apk",
+          "blob": "ffeb089201d8a2ebe3e2d699afbf846a9d481323"
+        },
+        {
+          "versione": "0.3.1",
+          "file": "apk/browser/versioni/MG4Browser-0.3.1.apk",
+          "dimensione": 219697,
+          "sha256": "a178cb70cae076340e9b71e9b0e39692cd5b994ee8a25916052bdca7b477c1d0",
+          "note": "Aggiornamento del motore web più robusto sulle reti lente: ogni pezzo si riprova da solo fino a 5 volte, riprendendo dal punto in cui si era fermato quando il server lo permette; intanto si può continuare a navigare. Elenco del blocco pubblicità: senza rete una sola riga di log al giorno.",
+          "file_origine": "releases/MG4Browser-0.3.1.apk",
+          "blob": "e2524ce67ad352d1b2d141329ba2a84206bb465b"
+        },
+        {
+          "versione": "0.3.0",
+          "file": "apk/browser/versioni/MG4Browser-0.3.0.apk",
+          "dimensione": 211505,
+          "sha256": "6b491423550016b1407b1ffdc2047042005078ece626a4c3312b04fdc291cd57",
+          "note": "Impostazioni nuove, come in tutte le app MG4: sei sezioni a sinistra (Navigazione, Privacy, Video e schermo, Motore web, Aspetto e lingua, Sistema), voci in riquadri, scelte a bottoni, Disinstalla in fondo a Sistema. Pagine scure vere di notte con la WebView 138 (con la WebView 66 resta il filtro di prima). Il browser non manda più ai siti il nome dell'app (intestazione X-Requested-With), con la WebView 138. Blocco pubblicità aggiornabile: l'elenco si scarica una volta al giorno dal repository. Pagina iniziale modificabile: riquadro Aggiungi, e con una pressione lunga rinomina, sposta a sinist",
+          "file_origine": "releases/MG4Browser-0.3.0.apk",
+          "blob": "f31396217824d001815574e998f6ba3b5e14589a"
+        }
+      ]
     },
     {
       "id": "energy",
@@ -254,7 +462,54 @@
       "icona_sha": "e843dfe57e7da2b7",
       "icona_giorno": "icone/energy-giorno.png",
       "icona_giorno_sha": "34a6b6fbfc6c93c8",
-      "icona_giorno_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff"
+      "icona_giorno_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
+      "versioni": [
+        {
+          "versione": "0.2.6",
+          "file": "apk/energy/versioni/MG4Energia-0.2.6.apk",
+          "dimensione": 386697,
+          "sha256": "d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
+          "note": "ABRP: dati dal vivo verso A Better Routeplanner (Impostazioni → Collegamenti), con il token dell'auto; posizione facoltativa. Ricariche: quando l'infotainment resta spento durante la ricarica, i kWh mancanti si stimano dalla percentuale e la ricarica è «con stima» invece di «parziale». Le letture senza dati non chiudono più la ricarica a metà; il servizio dell'auto si ricollega da solo. Consumi: sulla SWI132 si leggono i valori giusti (come l'app originale); i valori che l'auto non dà mostrano «--» con «non disponibile su questa auto». Ricarica: tasto «Sblocca connettore», solo con il cavo col",
+          "file_origine": "releases/MG4Energia-0.2.6.apk",
+          "blob": "17b6a2658572bb51a3aac18f37e7a7234c91f1ea"
+        },
+        {
+          "versione": "0.2.5",
+          "file": "apk/energy/versioni/MG4Energia-0.2.5.apk",
+          "dimensione": 329283,
+          "sha256": "d9adc12892fa13bc4a9250a31761e257c2b2dc6173e19efc4f06e5f7c6624daf",
+          "note": "Consumi: su SWI69 e SWI132 il consumo medio torna visibile anche quando la lista era stata salvata da una versione vecchia con la virgola. Licenza: il copyright indica l'account GitHub ernestomicco2026-cell.",
+          "file_origine": "releases/MG4Energia-0.2.5.apk",
+          "blob": "c9870863a5e8d93b86c3772e8a07677f267126f3"
+        },
+        {
+          "versione": "0.2.4",
+          "file": "apk/energy/versioni/MG4Energia-0.2.4.apk",
+          "dimensione": 329283,
+          "sha256": "191ec54ff3744247d0ec93e6368698a245b3448f3386489cae515102d66b84b6",
+          "note": "Consumi: su SWI69 e SWI132 i log raccolgono i numeri grezzi del consumo, per capire perché il consumo medio resta «--». La schermata non cambia. Statistiche: la curva salvata di una ricarica DC si chiude con la X piccola tonda, come gli altri pannelli. Impostazioni → Sistema: nuova voce «Licenza» (GNU GPL-3.0 o successive), con il testo completo della licenza.",
+          "file_origine": "releases/MG4Energia-0.2.4.apk",
+          "blob": "4b78d8d9343b7b7e0cfd3d445d9456c40ecc867c"
+        },
+        {
+          "versione": "0.2.3",
+          "file": "apk/energy/versioni/MG4Energia-0.2.3.apk",
+          "dimensione": 300551,
+          "sha256": "4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
+          "note": "Consumi: il consumo medio resta sempre visibile anche in marcia; è la media degli ultimi valori, la stessa del grafico.",
+          "file_origine": "releases/MG4Energia-0.2.3.apk",
+          "blob": "4cbdb2293996cabed6e759d06bb349d9008f4926"
+        },
+        {
+          "versione": "0.2.2",
+          "file": "apk/energy/versioni/MG4Energia-0.2.2.apk",
+          "dimensione": 296455,
+          "sha256": "7fd7daa0c292b693678782c12dca6a77791715629d4b4f5b13fcfdfdf0decc86",
+          "note": "Animazione di ricarica: segue anche i cerchi dell'auto (16\" nero, 17\" Aero, 18\" Luxury, 18\" XPower), presi dal launcher MG4 o dalla nuova voce «Cerchi» in Aspetto e lingua. Ricarica programmata: gli orari di inizio e fine vengono confermati anche quando l'auto risponde in ritardo. Ricarica programmata: un orario cambiato mentre è in corso un altro comando non va più perso. Icona: chiara con il tema giorno, scura con il tema notte.",
+          "file_origine": "releases/MG4Energia-0.2.2.apk",
+          "blob": "9c48edb3ee3a966e681a13851b5bd957ab91b57f"
+        }
+      ]
     },
     {
       "id": "radio",
@@ -280,7 +535,57 @@
       "icona_sha": "8d592b630bc45a1c",
       "icona_giorno": "icone/radio-giorno.png",
       "icona_giorno_sha": "6f4ca0f9820aaf53",
-      "icona_giorno_da": "apk:6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002"
+      "icona_giorno_da": "apk:6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
+      "sconsigliate": [
+        "0.1.7"
+      ],
+      "versioni": [
+        {
+          "versione": "0.1.8",
+          "file": "apk/radio/versioni/MG4Radio-0.1.8.apk",
+          "dimensione": 264378,
+          "sha256": "6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
+          "note": "Corretto l'arresto all'accensione dell'auto della 0.1.7: all'avvio, prima che il sistema sbloccasse la memoria dell'utente, l'app leggeva le impostazioni della modalità officina e si chiudeva. Ora officina, Novità e tema stanno nella memoria disponibile fin dall'accensione (quelle già salvate si spostano da sole, una volta). Cartella comune, loghi, aggiornamenti automatici e verifica partono solo dopo lo sblocco, e prima dello sblocco MG4 Radio non si apre al posto dell'originale. La pausa ricordata all'accensione funziona come prima. Nuova verifica `verifica.avvioBloccato`; la riga `radio.avv",
+          "file_origine": "releases/MG4Radio-0.1.8.apk",
+          "blob": "84c9e020de40c8faee64ff44d8d355917469bce3"
+        },
+        {
+          "versione": "0.1.6",
+          "file": "apk/radio/versioni/MG4Radio-0.1.6.apk",
+          "dimensione": 239802,
+          "sha256": "35b367b0f323d61e346c287197b10b2ed8667f8db3939c502077e0ce0b76ff87",
+          "note": "Copyright con il nome dell'account: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non compaia nel codice e nei testi. Voce Licenza mai vuota: su alcune auto i controlli fatti senza aprire la schermata trovavano i testi non ancora pronti e la voce Licenza risultava senza titolo. Ora i testi si preparano sempre, e se un testo manca nella lingua scelta si usa l'inglese, poi l'italiano. Con una lingua dell'auto non tradotta (per esempio olandese) l'app ",
+          "file_origine": "releases/MG4Radio-0.1.6.apk",
+          "blob": "9bbc8ad67e15962bcc76c713b6e697a669cc8f0f"
+        },
+        {
+          "versione": "0.1.5",
+          "file": "apk/radio/versioni/MG4Radio-0.1.5.apk",
+          "dimensione": 239802,
+          "sha256": "f3bd27163e403015ddf8e867659c500714fa1226e0266d4fb6e12aec57138158",
+          "note": "Aggiornamenti senza internet: se l'auto ha la rete ma internet non risponde (nome non trovato, connessione rifiutata, tempo scaduto), il controllo dice «rinviato: senza internet» e riprova la volta dopo, invece di segnare un errore. L'errore resta solo per i problemi veri (risposta del server sbagliata, file non valido, firma o SHA-256 diversi). Nel log al massimo una riga al giorno per lo stesso motivo. X e ingranaggio come in tutte le app MG4: riquadri con angoli 22, ingranaggio 40×40 nel colore secondario, 16 di spazio tra ingranaggio e X. Licenza: nuova voce in Impostazioni → Sistema, sopr",
+          "file_origine": "releases/MG4Radio-0.1.5.apk",
+          "blob": "ef40e5a825b1561cfca6706d660cb439718aeed2"
+        },
+        {
+          "versione": "0.1.4",
+          "file": "apk/radio/versioni/MG4Radio-0.1.4.apk",
+          "dimensione": 211069,
+          "sha256": "704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
+          "note": "Cartella comune più robusta: se all'avvio la memoria non è pronta o la cartella `MG4` non si crea, MG4 Radio riprova da sola (dopo 30 secondi, dopo 2 minuti, poi all'apertura della schermata, al massimo 5 volte). Appena funziona, i preferiti e l'elenco DAB salvati nel frattempo nell'app si uniscono ai file comuni, così il launcher li vede. Compilazione più chiara: se manca la chiave di firma (`keys/platform.p12`, che non sta nel repository), `build.sh` si ferma subito e dice dove prenderla. Icona per tema chiaro e scuro: riquadro bianco con radio scura col tema chiaro, riquadro scuro con radio",
+          "file_origine": "releases/MG4Radio-0.1.4.apk",
+          "blob": "6fbda3cb3deca8a4c69f2769d214dee06771efc3"
+        },
+        {
+          "versione": "0.1.3",
+          "file": "apk/radio/versioni/MG4Radio-0.1.3.apk",
+          "dimensione": 206898,
+          "sha256": "2fee605c1f006b2d34ea11d7c6a55cb37aed06c40b7dc3a6949a1c608168e84a",
+          "note": "Grafica nuova, più piena: nome della stazione più grande con le etichette sotto (canale o frequenza, multiplex, genere); in alto a destra l'immagine DAB oppure un'icona del genere della stazione (notizie, sport, musica...), se la stazione lo trasmette; in basso una striscia con i preferiti da toccare e scorrere. Più ascoltate: senza preferiti, la striscia mostra le stazioni che ascolti di più. Aggiorna elenco fra i comandi tondi (su SWI69 e SWI132 chiede prima conferma, perché la ricerca FM ferma la musica). Radio che rifiuta i comandi: se in onda c'è un'altra sorgente o la radio non è pronta,",
+          "file_origine": "releases/MG4Radio-0.1.3.apk",
+          "blob": "cbc2ee5f84f2c96e62ab6bd2b7d2d47834d564b5"
+        }
+      ]
     },
     {
       "id": "studio-systemui",
@@ -330,7 +635,45 @@
       "autore": "ernestomicco2026-cell",
       "icona_giorno": "icone/adb-giorno.png",
       "icona_giorno_sha": "e89ecf4db6cb5527",
-      "icona_giorno_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5"
+      "icona_giorno_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
+      "versioni": [
+        {
+          "versione": "0.1.3",
+          "file": "apk/adb/versioni/MG4ADB-0.1.3.apk",
+          "dimensione": 185855,
+          "sha256": "e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
+          "note": "ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555. Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore. Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4. Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet. Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager. Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md). ---",
+          "file_origine": "releases/MG4ADB-0.1.3.apk",
+          "blob": "7dc5e69e4d87434e62e93a85057d3fd9ec314be2"
+        },
+        {
+          "versione": "0.1.2",
+          "file": "apk/adb/versioni/MG4ADB-0.1.2.apk",
+          "dimensione": 160991,
+          "sha256": "06df0347504687a993ac786aa2c7c4405f7f189bcc6a5f8217ae4107cdf4b211",
+          "note": "Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota. Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile». Leva del cambio: i codici diversi da P, R, N e D non sono considerati validi e l'ADB via Wi-Fi resta spento. Controllo funzioni: con l'auto spenta la verifica del Wi-Fi non segnala più un errore.",
+          "file_origine": "releases/MG4ADB-0.1.2.apk",
+          "blob": "7de8365deeaffd74da8e0d76a6e5f726e44b1e41"
+        },
+        {
+          "versione": "0.1.1",
+          "file": "apk/adb/versioni/MG4ADB-0.1.1.apk",
+          "dimensione": 160991,
+          "sha256": "5d70026241d92bf6f332e9bb34ace076a526f8aecd939a71acb214221bbc9730",
+          "note": "Controllo funzioni: la verifica del collegamento con il launcher ora dà l'esito corretto. Registro: le richieste rifiutate indicano quale app le ha inviate.",
+          "file_origine": "releases/MG4ADB-0.1.1.apk",
+          "blob": "8da5b9dcf2be0fef8da2f263fb80002278582e4d"
+        },
+        {
+          "versione": "0.1.0",
+          "file": "apk/adb/versioni/MG4ADB-0.1.0.apk",
+          "dimensione": 160991,
+          "sha256": "9070f1d2fe9c4c8a6baaf331c98b64380cec82b7b37b757fba2553eea5d6418f",
+          "note": "Prima versione (ALPHA): ADB via USB e via Wi-Fi con un interruttore, stato riletto dopo ogni comando, avviso prima di accendere, Wi-Fi solo con la leva in P, conferma del computer sullo schermo, porta modificabile. Servizio per il launcher MG4, protetto: lo possono usare solo le app MG4. Impostazioni come il launcher MG4, Disinstalla rosso che prima spegne tutto, controllo funzioni, log, aggiornamenti da soli in Wi-Fi, 8 lingue.",
+          "file_origine": "releases/MG4ADB-0.1.0.apk",
+          "blob": "9093b9327351d25c21c32501dd551d779434d4e6"
+        }
+      ]
     },
     {
       "id": "jamakr4-360",
@@ -357,13 +700,13 @@
     },
     {
       "id": "store",
-      "versione": "0.4.6",
-      "file": "apk/store/MG4Store-0.4.6.apk",
-      "dimensione": 198497,
-      "sha256": "81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6",
-      "note": "Modalità officina per tutte le app (Impostazioni → Sistema, 1/3/7 giorni); icone chiare e scure in base al tema; finestra delle novità dopo l'aggiornamento.",
+      "versione": "0.4.7",
+      "file": "apk/store/MG4Store-0.4.7.apk",
+      "dimensione": 231265,
+      "sha256": "6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8",
+      "note": "«Salta questa versione» nella scheda di ogni app; «Altre versioni» con le ultime cinque versioni (per tornare indietro serve l'auto ferma in P); versioni sconsigliate mai mostrate.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 15,
+      "codice_versione": 16,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -373,12 +716,59 @@
       ],
       "repo": "ernestomicco2026-cell/Store",
       "autore": "ernestomicco2026-cell",
+      "versioni": [
+        {
+          "versione": "0.4.7",
+          "file": "apk/store/versioni/MG4Store-0.4.7.apk",
+          "dimensione": 231265,
+          "sha256": "6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8",
+          "note": "Salta questa versione: nella scheda di un'app con un aggiornamento c'è il tasto per saltare quella versione. Non viene più installata, nemmeno da «Aggiorna tutto», finché non ne esce una più nuova; «Annulla salto» la riporta. Gli aggiornamenti obbligatori non si possono saltare. Altre versioni: nella scheda si può installare una delle ultime cinque versioni di un'app (launcher compresi), con note e dimensione. Per tornare a una versione più vecchia serve l'auto ferma in P; se Android non permette di tenere i dati, lo store chiede prima di disinstallare. Per il launcher riattiva prima la home o",
+          "file_origine": "releases/MG4Store-0.4.7.apk",
+          "blob": "f924c8e0750079d4adadf2fdef73da002120e64c"
+        },
+        {
+          "versione": "0.4.6",
+          "file": "apk/store/versioni/MG4Store-0.4.6.apk",
+          "dimensione": 198497,
+          "sha256": "81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6",
+          "note": "Modalità officina per tutte le app: un tasto in Impostazioni → Sistema la attiva per 1, 3 o 7 giorni in tutte le app MG4 che la conoscono; sotto, l'elenco delle app installate dice quali la seguono e quali vanno messe in officina a mano. Fino alla scadenza lo store non controlla gli aggiornamenti da solo e non manda notifiche (a mano si può). Icone che seguono il tema: col tema chiaro le icone chiare delle app MG4, col tema scuro quelle scure. Novità dopo l'aggiornamento: la prima volta che lo store si apre dopo un aggiornamento mostra le sue novità. Le app di altri autori dicono «non fa parte",
+          "file_origine": "releases/MG4Store-0.4.6.apk",
+          "blob": "fb3d1f7a24e830f4bcd58874bd3961550ba2f9a3"
+        },
+        {
+          "versione": "0.4.5",
+          "file": "apk/store/versioni/MG4Store-0.4.5.apk",
+          "dimensione": 173840,
+          "sha256": "2ef5567c9885d043e4f1a7900ebda8184fe6da9e3be529b14cb9c643c95627d2",
+          "note": "App divise per autore: la griglia si divide in sezioni, una per profilo GitHub. In cima le app dell'ecosistema (ernestomicco2026-cell), sotto, separate da una riga, quelle di altri autori, con un bordo sottile. Anche l'elenco degli aggiornamenti è diviso per autore. Prima app di un altro autore: MG4 360 Camera App di jamakr4 (licenza GPL-3.0), solo per SWI68 e SWI133. Lo store ricorda la sua firma alla prima installazione e la aggiorna solo se resta la stessa. Prima di disinstallarla ricorda di usare Parking → Restore OEM camera dentro l'app. Tasti X e ingranaggio uguali a quelli delle altre a",
+          "file_origine": "releases/MG4Store-0.4.5.apk",
+          "blob": "58e732ff73216f5652d7cc6c0b618899fd4abd45"
+        },
+        {
+          "versione": "0.4.4",
+          "file": "apk/store/versioni/MG4Store-0.4.4.apk",
+          "dimensione": 141012,
+          "sha256": "a59fd243d87551aec6c160446f4a7aadd2c0e9e4ada9a9480bc15708267fbc5f",
+          "note": "Controllo dell'APK prima di installare: lo store confronta dimensione e sha256 di ogni app scaricata (Store compreso) con quelli del catalogo. Se non sono uguali non la installa e mostra il codice APP-3. MG4 Vista tolta dallo store: prima di disinstallarla lo store fa rimettere a posto la telecamera originale, così in retromarcia si apre di nuovo anche senza il launcher. Compilazione più semplice: gli strumenti mancanti si scaricano da soli, con controllo.",
+          "file_origine": "releases/MG4Store-0.4.4.apk",
+          "blob": "62d05ab1dc736987396ae6eda0d066ecbb2c233a"
+        },
+        {
+          "versione": "0.4.3",
+          "file": "apk/store/versioni/MG4Store-0.4.3.apk",
+          "dimensione": 136916,
+          "sha256": "e70205c5d4981f02878c626ba4757321e901c1d70b7c7cb213257349ace57ef7",
+          "note": "Avviso ALPHA più chiaro: prima di installare un'app ALPHA compare un riquadro giallo con il triangolo di pericolo. Dice che l'app è ancora in sviluppo, che può essere pericolosa da usare e che non va usata durante la guida.",
+          "file_origine": "releases/MG4Store-0.4.3.apk",
+          "blob": "c4cc9c7bc59cce31e33d78cd4fa4f46791cd6294"
+        }
+      ],
       "icona": "icone/store.png",
-      "icona_da": "apk:81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6",
+      "icona_da": "apk:6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8",
       "icona_sha": "fd2dcae8c798902e",
       "icona_giorno": "icone/store-giorno.png",
       "icona_giorno_sha": "b0cd5b0fea49f27e",
-      "icona_giorno_da": "apk:81a1653bdf0311e73ddbaa32ba218a05e92c1ea1804253c2c30a10660bb23cd6"
+      "icona_giorno_da": "apk:6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8"
     }
   ]
 }
