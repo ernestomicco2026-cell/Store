@@ -185,13 +185,13 @@
     },
     {
       "id": "clima",
-      "versione": "2.0.1",
-      "file": "apk/clima/MG4Clima-2.0.1.apk",
-      "dimensione": 609778,
-      "sha256": "7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
-      "note": "Impostazioni: nuova voce Licenza; X e ingranaggio uguali alle altre app MG4; icona chiara con il tema giorno.",
+      "versione": "2.0.2",
+      "file": "apk/clima/MG4Clima-2.0.2.apk",
+      "dimensione": 741132,
+      "sha256": "eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
+      "note": "Tema giorno/notte che segue sempre MG4 Launcher; cruscotto realistico anche chiaro; frecce della temperatura sempre colorate; officina comune con MG4 Store; novità al centro; nuove icone del ricircolo; correzioni della disinstallazione e della voce Licenza.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 201,
+      "codice_versione": 202,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -201,13 +201,16 @@
       ],
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "autore": "ernestomicco2026-cell",
-      "icona": "icone/clima.png",
-      "icona_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
-      "icona_sha": "1847de41956aabac",
-      "icona_giorno": "icone/clima-giorno.png",
-      "icona_giorno_sha": "6051fd8f016cf2a5",
-      "icona_giorno_da": "apk:7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
       "versioni": [
+        {
+          "versione": "2.0.2",
+          "file": "apk/clima/versioni/MG4Clima-2.0.2.apk",
+          "dimensione": 741132,
+          "sha256": "eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
+          "note": "Tema: giorno e notte seguono sempre MG4 Launcher, anche a schermata aperta; il cruscotto realistico ha anche la versione chiara. Frecce della temperatura: sempre colorate, arancione per alzare e blu per abbassare (tolta la voce nelle impostazioni). Modalità officina: segue anche quella comune di MG4 Store. Novità: finestra al centro dopo un aggiornamento. Icone e correzioni: nuove icone per aria esterna e ricircolo; disinstallazione che non si concludeva sulla SWI133; voce Licenza vuota nei controlli.",
+          "file_origine": "releases/MG4Clima-2.0.2.apk",
+          "blob": "5bd59882fcfce2b2741757d0e56f5e1976d08814"
+        },
         {
           "versione": "2.0.1",
           "file": "apk/clima/versioni/MG4Clima-2.0.1.apk",
@@ -226,7 +229,13 @@
           "file_origine": "releases/MG4Clima-2.0.0.apk",
           "blob": "3fa318dfee8400cc4e8e8399c1497e5e35462077"
         }
-      ]
+      ],
+      "icona": "icone/clima.png",
+      "icona_da": "apk:eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
+      "icona_sha": "1847de41956aabac",
+      "icona_giorno": "icone/clima-giorno.png",
+      "icona_giorno_sha": "6051fd8f016cf2a5",
+      "icona_giorno_da": "apk:eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d"
     },
     {
       "id": "voice",
@@ -368,13 +377,13 @@
     },
     {
       "id": "browser",
-      "versione": "0.3.4",
-      "file": "apk/browser/MG4Browser-0.3.4.apk",
-      "dimensione": 327159,
-      "sha256": "64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
-      "note": "Il download del motore web riprova anche gli errori 403 e 404; X uguale alle altre app MG4, voce Licenza in Sistema e icona chiara per il tema giorno. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
+      "versione": "0.3.5",
+      "file": "apk/browser/MG4Browser-0.3.5.apk",
+      "dimensione": 351805,
+      "sha256": "3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a",
+      "note": "Voce «Usa il browser in marcia», spenta di serie e con avviso (i video in marcia restano fermi), modalità officina e finestra delle novità. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
       "pacchetto": "com.mg4.browser",
-      "codice_versione": 7,
+      "codice_versione": 8,
       "nome": "MG4 Browser",
       "per": [
         "SWI68",
@@ -383,15 +392,18 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/MG4-Browser",
-      "icona": "icone/browser.png",
-      "icona_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
-      "icona_sha": "93cff13a7941f247",
       "autore": "ernestomicco2026-cell",
       "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
-      "icona_giorno": "icone/browser-giorno.png",
-      "icona_giorno_sha": "bc734dd3731db09d",
-      "icona_giorno_da": "apk:64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
       "versioni": [
+        {
+          "versione": "0.3.5",
+          "file": "apk/browser/versioni/MG4Browser-0.3.5.apk",
+          "dimensione": 351805,
+          "sha256": "3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a",
+          "note": "Nuova voce Usa il browser in marcia in Video e schermo, spenta di serie: con un avviso da confermare, in marcia la pagina resta usabile con un banner in alto. I video in marcia restano fermi. Modalità officina in Sistema (1, 3 o 7 giorni), anche insieme a quella di MG4 Store. Finestra delle novità dopo un aggiornamento. Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md). ---",
+          "file_origine": "releases/MG4Browser-0.3.5.apk",
+          "blob": "af3ffece3bd06068332d19a43bfde128b4f1534c"
+        },
         {
           "versione": "0.3.4",
           "file": "apk/browser/versioni/MG4Browser-0.3.4.apk",
@@ -427,17 +439,14 @@
           "note": "Aggiornamento del motore web più robusto sulle reti lente: ogni pezzo si riprova da solo fino a 5 volte, riprendendo dal punto in cui si era fermato quando il server lo permette; intanto si può continuare a navigare. Elenco del blocco pubblicità: senza rete una sola riga di log al giorno.",
           "file_origine": "releases/MG4Browser-0.3.1.apk",
           "blob": "e2524ce67ad352d1b2d141329ba2a84206bb465b"
-        },
-        {
-          "versione": "0.3.0",
-          "file": "apk/browser/versioni/MG4Browser-0.3.0.apk",
-          "dimensione": 211505,
-          "sha256": "6b491423550016b1407b1ffdc2047042005078ece626a4c3312b04fdc291cd57",
-          "note": "Impostazioni nuove, come in tutte le app MG4: sei sezioni a sinistra (Navigazione, Privacy, Video e schermo, Motore web, Aspetto e lingua, Sistema), voci in riquadri, scelte a bottoni, Disinstalla in fondo a Sistema. Pagine scure vere di notte con la WebView 138 (con la WebView 66 resta il filtro di prima). Il browser non manda più ai siti il nome dell'app (intestazione X-Requested-With), con la WebView 138. Blocco pubblicità aggiornabile: l'elenco si scarica una volta al giorno dal repository. Pagina iniziale modificabile: riquadro Aggiungi, e con una pressione lunga rinomina, sposta a sinist",
-          "file_origine": "releases/MG4Browser-0.3.0.apk",
-          "blob": "f31396217824d001815574e998f6ba3b5e14589a"
         }
-      ]
+      ],
+      "icona": "icone/browser.png",
+      "icona_da": "apk:3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a",
+      "icona_sha": "93cff13a7941f247",
+      "icona_giorno": "icone/browser-giorno.png",
+      "icona_giorno_sha": "bc734dd3731db09d",
+      "icona_giorno_da": "apk:3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a"
     },
     {
       "id": "energy",
