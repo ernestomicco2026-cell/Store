@@ -258,13 +258,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.7",
-      "file": "apk/radio/MG4Radio-0.1.7.apk",
+      "versione": "0.1.8",
+      "file": "apk/radio/MG4Radio-0.1.8.apk",
       "dimensione": 264378,
-      "sha256": "0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b",
-      "note": "ALPHA. Loghi più precisi, niente partenza da sola all'accensione, disinstallazione come MG4 Store, modalità officina, finestra Novità.",
+      "sha256": "6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
+      "note": "ALPHA. Versione correttiva: corretto l'arresto dell'app all'accensione dell'auto (memoria non ancora sbloccata).",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 8,
+      "codice_versione": 9,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -276,11 +276,11 @@
       "autore": "ernestomicco2026-cell",
       "alpha": true,
       "icona": "icone/radio.png",
-      "icona_da": "apk:0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b",
+      "icona_da": "apk:6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
       "icona_sha": "8d592b630bc45a1c",
       "icona_giorno": "icone/radio-giorno.png",
       "icona_giorno_sha": "6f4ca0f9820aaf53",
-      "icona_giorno_da": "apk:0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b"
+      "icona_giorno_da": "apk:6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002"
     },
     {
       "id": "studio-systemui",
