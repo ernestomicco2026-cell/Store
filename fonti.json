@@ -143,7 +143,7 @@
     },
     {
       "id": "radio",
-      "alpha": true,
+      "beta": true,
       "nome": "MG4 Radio",
       "repo": "ernestomicco2026-cell/MG4-Radio",
       "tipo": "json",
