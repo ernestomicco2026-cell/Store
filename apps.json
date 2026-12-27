@@ -558,13 +558,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.8",
-      "file": "apk/radio/MG4Radio-0.1.8.apk",
-      "dimensione": 264378,
-      "sha256": "6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
-      "note": "ALPHA. Versione correttiva: corretto l'arresto dell'app all'accensione dell'auto (memoria non ancora sbloccata).",
+      "versione": "0.1.9",
+      "file": "apk/radio/MG4Radio-0.1.9.apk",
+      "dimensione": 313530,
+      "sha256": "bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
+      "note": "BETA. Correggi la radio originale (Radio Fix dalle impostazioni), collegamento con MG4 Launcher, officina unica per tutte le app MG4, tema dal launcher.",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 9,
+      "codice_versione": 10,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -574,17 +574,20 @@
       ],
       "repo": "ernestomicco2026-cell/MG4-Radio",
       "autore": "ernestomicco2026-cell",
-      "alpha": true,
-      "icona": "icone/radio.png",
-      "icona_da": "apk:6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
-      "icona_sha": "8d592b630bc45a1c",
-      "icona_giorno": "icone/radio-giorno.png",
-      "icona_giorno_sha": "6f4ca0f9820aaf53",
-      "icona_giorno_da": "apk:6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
+      "beta": true,
       "sconsigliate": [
         "0.1.7"
       ],
       "versioni": [
+        {
+          "versione": "0.1.9",
+          "file": "apk/radio/versioni/MG4Radio-0.1.9.apk",
+          "dimensione": 313530,
+          "sha256": "bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
+          "note": "Novità Correggi la radio originale (Impostazioni → Apertura): le correzioni della Radio Fix si installano da qui, solo a mano e ad auto ferma, e si torna all'originale quando vuoi. La correzione si propone solo se combacia con la versione esatta del servizio radio dell'auto; quelle non ancora provate hanno un avviso giallo. Se dopo l'installazione la radio non risponde, MG4 Radio torna da sola all'originale. Collegamento con MG4 Launcher: il launcher può prendere da MG4 Radio stazione, preferite, loghi e comandi. Una sola modalità officina per tutte le app MG4, accendibile da qui o da MG4 Stor",
+          "file_origine": "releases/MG4Radio-0.1.9.apk",
+          "blob": "6c67ac35c857d54601d8ad9187292b9d1b958ab5"
+        },
         {
           "versione": "0.1.8",
           "file": "apk/radio/versioni/MG4Radio-0.1.8.apk",
@@ -620,17 +623,14 @@
           "note": "Cartella comune più robusta: se all'avvio la memoria non è pronta o la cartella `MG4` non si crea, MG4 Radio riprova da sola (dopo 30 secondi, dopo 2 minuti, poi all'apertura della schermata, al massimo 5 volte). Appena funziona, i preferiti e l'elenco DAB salvati nel frattempo nell'app si uniscono ai file comuni, così il launcher li vede. Compilazione più chiara: se manca la chiave di firma (`keys/platform.p12`, che non sta nel repository), `build.sh` si ferma subito e dice dove prenderla. Icona per tema chiaro e scuro: riquadro bianco con radio scura col tema chiaro, riquadro scuro con radio",
           "file_origine": "releases/MG4Radio-0.1.4.apk",
           "blob": "6fbda3cb3deca8a4c69f2769d214dee06771efc3"
-        },
-        {
-          "versione": "0.1.3",
-          "file": "apk/radio/versioni/MG4Radio-0.1.3.apk",
-          "dimensione": 206898,
-          "sha256": "2fee605c1f006b2d34ea11d7c6a55cb37aed06c40b7dc3a6949a1c608168e84a",
-          "note": "Grafica nuova, più piena: nome della stazione più grande con le etichette sotto (canale o frequenza, multiplex, genere); in alto a destra l'immagine DAB oppure un'icona del genere della stazione (notizie, sport, musica...), se la stazione lo trasmette; in basso una striscia con i preferiti da toccare e scorrere. Più ascoltate: senza preferiti, la striscia mostra le stazioni che ascolti di più. Aggiorna elenco fra i comandi tondi (su SWI69 e SWI132 chiede prima conferma, perché la ricerca FM ferma la musica). Radio che rifiuta i comandi: se in onda c'è un'altra sorgente o la radio non è pronta,",
-          "file_origine": "releases/MG4Radio-0.1.3.apk",
-          "blob": "cbc2ee5f84f2c96e62ab6bd2b7d2d47834d564b5"
         }
-      ]
+      ],
+      "icona": "icone/radio.png",
+      "icona_da": "apk:bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
+      "icona_sha": "8d592b630bc45a1c",
+      "icona_giorno": "icone/radio-giorno.png",
+      "icona_giorno_sha": "6f4ca0f9820aaf53",
+      "icona_giorno_da": "apk:bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665"
     },
     {
       "id": "studio-systemui",
