@@ -63,6 +63,12 @@ def main():
         if len(righe) < 2 or righe[0] != f"{com} {SPDX}" or righe[1] != f"{com} {COPY}":
             errori.append(f)
             print("  ✗ " + f)
+    # 0.4.7: niente avvio prima dello sblocco dell'utente (crash di MG4 Radio 0.1.7 all'accensione)
+    man = open(os.path.join(RADICE, "app", "AndroidManifest.xml"), encoding="utf-8").read()
+    for vietato in ("directBootAware", "LOCKED_BOOT_COMPLETED"):
+        if vietato in man:
+            errori.append("AndroidManifest.xml")
+            print("  ✗ " + vietato + " nel manifest: lo Store partirebbe prima dello sblocco")
     nomi = controlla_nome()
     for f in nomi:
         errori.append(f)

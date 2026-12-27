@@ -105,6 +105,7 @@ public final class StoreActivity extends Activity {
         Diag.init(this);
         Diag.installCrashHandler(this);
         api = new Api(this);
+        Salta.load(this);   // 0.4.7: versioni saltate, prima di leggere il catalogo
         L.init(this, prefs.getString("lang", L.AUTO));
         Ritorno.onOpen(this, "apertura");
         Diag.line("store.avvio", "versione " + BuildInfo.VERSION + " (" + BuildInfo.CODE + ") · aperto da " + Ritorno.from()
@@ -1293,10 +1294,375 @@ public final class StoreActivity extends Activity {
         sp.topMargin = dp(6);
         p.addView(sv, sp);
 
+        View vr = versionRow(it);   // 0.4.7: «Salta questa versione» / «Annulla salto» / «Altre versioni»
+        if (vr != null) {
+            LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(-1, -2);
+            vp.topMargin = dp(14);
+            p.addView(vr, vp);
+        }
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(52));
-        bp.topMargin = dp(16);
+        bp.topMargin = dp(vr != null ? 12 : 16);
         p.addView(actionRow(it, 52), bp);
         openOverlay(p, 0.55f, 0.82f);
+    }
+
+    // ---------------------------------------------------------------- 0.4.7: salta questa versione, altre versioni
+
+    /** Riga sopra i pulsanti della scheda, o null se non serve. */
+    private View versionRow(final Item it) {
+        boolean skip = it.canSkip() && onCarOrTest();
+        boolean skipped = !it.skipped.isEmpty();
+        boolean others = !it.versioni.isEmpty() && it.busy == null && !it.isThirdParty();
+        if (!skip && !skipped && !others) return null;
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        if (skipped) {
+            TextView st = oneLine(text(L.f(R.string.skipped_line, it.skipped), 15, t.text, true));
+            r.addView(st, new LinearLayout.LayoutParams(-2, -2));
+            View g = new View(this);
+            r.addView(g, new LinearLayout.LayoutParams(dp(14), 1));
+            r.addView(smallButton(L.s(R.string.skip_undo), v -> {
+                Salta.annulla(this, it.pkg, it.id, "annullata a mano");
+                it.refresh(getPackageManager());
+                refreshViews();
+                showDetail(it);
+            }));
+        } else if (skip) {
+            r.addView(smallButton(L.s(R.string.skip_version), v -> {
+                Salta.salta(this, it.pkg, it.version, it.id, "a mano");
+                it.refresh(getPackageManager());
+                refreshViews();
+                showDetail(it);
+            }));
+        }
+        r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        if (others) r.addView(smallButton(L.s(R.string.other_versions), v -> showVersions(it)));
+        return r;
+    }
+
+    /** Sull'auto (o nelle prove): fuori dall'auto lo Store mostra solo il catalogo. */
+    private boolean onCarOrTest() {
+        return Firmware.isMg4() || "robolectric".equals(android.os.Build.FINGERPRINT);
+    }
+
+    /** Tasto secondario della scheda (fondo chip), alto 48. */
+    private TextView smallButton(String label, View.OnClickListener l) {
+        TextView b = text(label, 15, t.text, true);
+        b.setGravity(Gravity.CENTER);
+        b.setMaxLines(1);
+        b.setPadding(dp(20), 0, dp(20), 0);
+        b.setBackground(pressable(t.chip, 12));
+        b.setOnClickListener(l);
+        b.setLayoutParams(new LinearLayout.LayoutParams(-2, dp(48)));
+        return b;
+    }
+
+    /** «Altre versioni»: le ultime 5 (sconsigliate escluse), con note e dimensione e «Installa questa versione». */
+    void showVersions(final Item it) {
+        detail = it;
+        settingsOpen = false;
+        overlay.removeAllViews();
+        LinearLayout p = sheet();
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(iconBox(it, 48), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        LinearLayout tt = new LinearLayout(this);
+        tt.setOrientation(LinearLayout.VERTICAL);
+        tt.setPadding(dp(14), 0, 0, 0);
+        tt.addView(text(L.s(R.string.other_versions) + " · " + it.name, 21, t.text, true));
+        tt.addView(text(it.installedVersion == null ? L.s(R.string.not_installed_yet)
+                : L.f(R.string.installed_ver, it.installedVersion), 14, t.sub, false));
+        top.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
+        top.addView(smallClose(v -> showDetail(it)));
+        p.addView(top);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        for (final VersioniRegole.Versione v : it.versioni) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(dp(20), dp(14), dp(20), dp(14));
+            row.setBackground(rounded(t.chip, 16));
+            LinearLayout h = new LinearLayout(this);
+            h.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout hl = new LinearLayout(this);
+            hl.setOrientation(LinearLayout.VERTICAL);
+            boolean inst = v.versione.equals(it.installedVersion);
+            hl.addView(text(L.f(R.string.version, v.versione) + (inst ? " · " + L.s(R.string.installed_tag) : ""), 17, t.text, true));
+            hl.addView(text(L.f(R.string.size_mb, String.format(Locale.ROOT, "%.1f", v.dimensione / 1048576.0)), 13, t.sub, false));
+            h.addView(hl, new LinearLayout.LayoutParams(0, -2, 1));
+            if (!inst) {
+                TextView go = smallButton(L.s(R.string.install_this), x -> askVersion(it, v));
+                go.setBackground(pressable(t.panel, 12));
+                h.addView(go);
+            }
+            row.addView(h);
+            if (!v.note.isEmpty()) {
+                TextView n = text(v.note, 14, t.sub, false);
+                n.setMaxLines(3);
+                n.setEllipsize(TextUtils.TruncateAt.END);
+                n.setLineSpacing(0, 1.2f);
+                n.setPadding(0, dp(6), 0, 0);
+                row.addView(n);
+            }
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
+            rp.topMargin = dp(10);
+            list.addView(row, rp);
+        }
+        ScrollView sv = new ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.addView(list);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, 0, 1);
+        sp.topMargin = dp(8);
+        p.addView(sv, sp);
+        openOverlay(p, 0.55f, 0.86f);
+    }
+
+    /** Prima di installare una versione scelta: controlli veloci, poi la domanda sui dati e la fase 1. */
+    private void askVersion(final Item it, final VersioniRegole.Versione v) {
+        if (installing) return;
+        if (cachedAt > 0) {
+            toast(L.s(cachedOffline ? R.string.offline : R.string.error));
+            return;
+        }
+        if (!onCarOrTest() || it.pkg.isEmpty()) return;
+        final CambioVersione.Richiesta r = richiesta(it, v);
+        Diag.line("store.versione", it.id + " " + (r.installata == null ? "non installata" : r.installata) + " → " + v.versione
+                + " · scelta" + (r.indietro() ? " (più vecchia: serve l'auto in P)" : ""));
+        closeOverlay();
+        confirmData(v.dimensione, it.id, () -> runVersion(it, v, r, 1));
+    }
+
+    private CambioVersione.Richiesta richiesta(Item it, VersioniRegole.Versione v) {
+        VersioniRegole.Versione nuova = VersioniRegole.piuNuova(it.versioni);
+        String latest = it.version;
+        if (nuova != null && VersioniRegole.confronta(nuova.versione, latest) > 0) latest = nuova.versione;
+        return new CambioVersione.Richiesta(it.id, v.versione, it.installedVersion, latest,
+                com.mg4.homerescue.HomeRescue.LAUNCHER.equals(it.pkg), it.isSelf());
+    }
+
+    /** Esegue una fase del cambio di versione su un thread di lavoro. */
+    private void runVersion(final Item it, final VersioniRegole.Versione v, final CambioVersione.Richiesta r, final int fase) {
+        if (installing) return;
+        installing = true;
+        setBusy(it, "…");
+        refreshViews();
+        final VersionePassi passi = new VersionePassi(it, v, r);
+        net.execute(() -> {
+            CambioVersione cv = new CambioVersione();
+            int e;
+            try {
+                e = fase == 1 ? cv.fase1(passi, r) : cv.fase2(passi, r);
+            } catch (Throwable t) {
+                e = CambioVersione.ERRORE;
+                cv.motivo = t.getClass().getSimpleName();
+            }
+            final int esito = e;
+            final String motivo = cv.motivo;
+            main.post(() -> afterVersion(it, v, r, fase, esito, motivo, passi));
+        });
+    }
+
+    private void afterVersion(Item it, VersioniRegole.Versione v, CambioVersione.Richiesta r, int fase, int esito,
+                              String motivo, VersionePassi passi) {
+        installing = false;
+        it.busy = null;
+        it.refresh(getPackageManager());
+        String da = r.installata == null ? "non installata" : r.installata;
+        String fine = esito == CambioVersione.FATTO ? "riuscita" : esito == CambioVersione.SERVE_DISINSTALLARE
+                ? "serve disinstallare (Android non permette di tornare indietro con i dati)" : "NON riuscita · " + motivo;
+        Diag.line("store.versione", it.id + " " + da + " → " + v.versione + " · fase " + fase + " · " + fine
+                + " · con i dati: " + (fase == 1 && esito == CambioVersione.FATTO ? "sì" : "no")
+                + (r.launcher ? " · home: " + HomeLauncher.attuale(this) : ""));
+        refreshViews();
+        if (esito == CambioVersione.SERVE_DISINSTALLARE) {
+            confirmUninstallForVersion(it, v, r);
+            return;
+        }
+        if (esito == CambioVersione.FATTO) {
+            toast(L.f(R.string.ver_done, v.versione));
+        } else if (esito == CambioVersione.ERRORE_HOME_MG) {
+            toast(L.s(R.string.ver_home_fail));
+        } else if (passi.marciaStato == MarciaRegole.NON_P) {
+            toast(L.s(R.string.ver_park_only));
+        } else if (passi.marciaStato == MarciaRegole.SCONOSCIUTA) {
+            toast(L.s(R.string.ver_park_unknown));
+        } else if (passi.apkRifiutato) {
+            toast(L.s(R.string.apk_mismatch));
+        } else if (r.store && esito == CambioVersione.ERRORE && fase == 1 && r.indietro()) {
+            toast(L.s(R.string.ver_store_no));
+        } else if (r.launcher && passi.disinstallato) {
+            toast(L.s(R.string.ver_failed_mg));
+        } else {
+            toast(L.f(R.string.ver_failed, v.versione));
+        }
+        if (esito != CambioVersione.FATTO) LogSend.auto(this, LogSend.INSTALL);
+    }
+
+    /** Android non permette di tornare indietro tenendo i dati: conferma chiara prima di disinstallare. */
+    void confirmUninstallForVersion(final Item it, final VersioniRegole.Versione v, final CambioVersione.Richiesta r) {
+        detail = it;
+        settingsOpen = false;
+        overlay.removeAllViews();
+        LinearLayout p = sheet();
+        p.addView(text(L.f(R.string.ver_uninstall_title, v.versione), 21, t.text, true));
+        TextView sub = text(L.f(r.launcher ? R.string.ver_launcher_text : R.string.ver_uninstall_text, v.versione), 15,
+                t.sub, false);
+        sub.setLineSpacing(0, 1.25f);
+        sub.setPadding(0, dp(10), 0, 0);
+        p.addView(sub);
+        pendingLine = it.id + " → " + v.versione + " · conferma per disinstallare chiusa senza scegliere";
+        p.addView(twoButtons(L.s(R.string.cancel), true, x -> {
+            pendingLine = null;
+            Diag.line("store.versione", it.id + " → " + v.versione + " · disinstallazione annullata");
+            closeOverlay();
+        }, L.s(R.string.continue_btn), Theme.DANGER, t.onText, x -> {
+            pendingLine = null;
+            closeOverlay();
+            runVersion(it, v, r, 2);
+        }));
+        openOverlay(p, 0.5f, -1);
+    }
+
+    /** I passi veri del cambio di versione (Android), chiamati da {@link CambioVersione} su un thread di lavoro. */
+    private final class VersionePassi implements CambioVersione.Passi {
+        final Item it;
+        final VersioniRegole.Versione v;
+        final CambioVersione.Richiesta r;
+        byte[] apk;
+        int marciaStato = MarciaRegole.P;
+        boolean apkRifiutato, disinstallato;
+
+        VersionePassi(Item it, VersioniRegole.Versione v, CambioVersione.Richiesta r) {
+            this.it = it;
+            this.v = v;
+            this.r = r;
+        }
+
+        @Override
+        public String marcia() {
+            Marcia.Lettura l = Marcia.leggi(StoreActivity.this);
+            marciaStato = l.stato;
+            return l.stato == MarciaRegole.P ? null : l.dettaglio;
+        }
+
+        @Override
+        public String scaricaEControlla() {
+            if (apk != null) return null;   // gia' scaricato e controllato nella fase 1
+            byte[] b;
+            try {
+                final int[] last = {-1};
+                b = api.download(v.file, (done, total) -> {
+                    if (total <= 0) return;
+                    int pct = (int) Math.min(99, done * 100 / total);
+                    if (pct == last[0]) return;
+                    last[0] = pct;
+                    main.post(() -> setBusy(it, pct + "%"));
+                });
+            } catch (Api.Fail f) {
+                return "scaricamento non riuscito " + Api.code(f);
+            } catch (Throwable e) {
+                return "scaricamento non riuscito APP-2";
+            }
+            String bad = Installer.checkApk(b, v.dimensione, v.sha256);
+            prefs.edit().putString(Installer.PREF_LAST_CHECK, (bad == null ? "sì · " : "rifiutato APP-3 · ")
+                    + it.id + " " + v.versione).apply();
+            if (bad != null) {
+                apkRifiutato = true;
+                return "APK NON uguale al catalogo (APP-3) · " + bad;
+            }
+            apk = b;
+            return null;
+        }
+
+        private String installaBloccante(boolean downgrade) {
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            final String[] res = {null};
+            final boolean[] ok = {false};
+            main.post(() -> setBusy(it, L.s(R.string.installing)));
+            try {
+                Installer.install(StoreActivity.this, it.pkg, apk, downgrade, (o, confirm, msg) -> {
+                    if (confirm) return;   // il risultato vero arriva dopo la conferma
+                    ok[0] = o;
+                    res[0] = msg;
+                    done.countDown();
+                });
+                if (!done.await(180, java.util.concurrent.TimeUnit.SECONDS)) return "TEMPO";
+            } catch (Throwable e) {
+                return "INST-1 " + e.getClass().getSimpleName();
+            }
+            return ok[0] ? null : (res[0] == null ? "INST-2" : res[0]);
+        }
+
+        @Override
+        public int installaConDati() {
+            if (r.store) {   // lo Store si sostituisce: il salto va scritto prima (il processo si chiude)
+                prefs.edit().putBoolean("relaunch", true).commit();
+                if (r.piuNuova != null && VersioniRegole.confronta(r.scelta, r.piuNuova) < 0)
+                    Salta.salta(StoreActivity.this, it.pkg, r.piuNuova, it.id, "scelta la versione " + r.scelta);
+            }
+            String e = installaBloccante(r.indietro());
+            if (e == null) return CambioVersione.INST_OK;
+            if (r.store) {
+                prefs.edit().remove("relaunch").apply();
+                Salta.annulla(StoreActivity.this, it.pkg, it.id, "versione " + r.scelta + " non installata");
+            }
+            log("motivo di Android", installCode(e) + (e.contains("DOWNGRADE") ? " (ritorno indietro non permesso)" : ""));
+            return e.contains("DOWNGRADE") ? CambioVersione.INST_RIFIUTATA : CambioVersione.INST_ERRORE;
+        }
+
+        @Override
+        public String riattivaHomeMg() {
+            String line = HomeLauncher.riattivaMg(StoreActivity.this);
+            return HomeLauncher.mgAttiva(StoreActivity.this) ? null : line;
+        }
+
+        @Override
+        public boolean homeMgAttiva() {
+            return HomeLauncher.mgAttiva(StoreActivity.this);
+        }
+
+        @Override
+        public String disinstalla() {
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            final boolean[] ok = {false};
+            final String[] msg = {null};
+            main.post(() -> setBusy(it, L.s(R.string.uninstalling)));
+            Installer.uninstall(StoreActivity.this, it.pkg, (o, confirm, m) -> {
+                if (confirm) return;
+                ok[0] = o;
+                msg[0] = m;
+                done.countDown();
+            });
+            try {
+                if (!done.await(120, java.util.concurrent.TimeUnit.SECONDS)) return "TEMPO";
+            } catch (InterruptedException e) {
+                return "interrotta";
+            }
+            if (ok[0]) disinstallato = true;
+            return ok[0] ? null : installCode(msg[0]);
+        }
+
+        @Override
+        public String installa() {
+            String e = installaBloccante(false);
+            return e == null ? null : installCode(e);
+        }
+
+        @Override
+        public String homeLauncher() {
+            return HomeLauncher.launcherPredefinito(StoreActivity.this);
+        }
+
+        @Override
+        public void salta(String versione) {
+            Salta.salta(StoreActivity.this, it.pkg, versione, it.id, "scelta la versione " + r.scelta);
+        }
+
+        @Override
+        public void log(String passo, String esito) {
+            Diag.line("store.versione", it.id + " " + (r.installata == null ? "non installata" : r.installata) + " → "
+                    + r.scelta + " · " + passo + ": " + esito + (r.launcher ? " · home: " + HomeLauncher.attuale(StoreActivity.this) : ""));
+        }
     }
 
     // ---------------------------------------------------------------- 0.4.0: impostazioni sul modello comune
@@ -1839,6 +2205,7 @@ public final class StoreActivity extends Activity {
     /** Voci delle novita' per versione (2-5, brevi, nella lingua dello Store); vuoto = nessuna finestra. */
     static int[] newsFor(String version) {
         if ("0.4.6".equals(version)) return new int[]{R.string.news_046_1, R.string.news_046_2, R.string.news_046_3};
+        if ("0.4.7".equals(version)) return new int[]{R.string.news_047_1, R.string.news_047_2};
         return new int[0];
     }
 
@@ -2041,7 +2408,7 @@ public final class StoreActivity extends Activity {
         row.addView(gap, new LinearLayout.LayoutParams(dp(12), 1));
         TextView yes = text(b, 15, bFg, true);
         yes.setGravity(Gravity.CENTER);
-        yes.setSingleLine(true);
+        yes.setMaxLines(1);   // 0.4.7: come setSingleLine, ma disegnato anche negli screenshot Robolectric
         yes.setEllipsize(TextUtils.TruncateAt.END);
         yes.setPadding(dp(10), 0, dp(10), 0);
         yes.setBackground(pressable(bBg, 12));
@@ -2206,6 +2573,8 @@ public final class StoreActivity extends Activity {
         all.add(Controlli.officina(this, items));   // 0.4.6
         all.add(Controlli.icone(this, items, t.day));   // 0.4.6
         all.add(Controlli.novita(prefs));   // 0.4.6
+        all.add(Controlli.salta(this, items));   // 0.4.7
+        all.add(Controlli.versioni(items));   // 0.4.7
         final List<Item> catalogCopy = new ArrayList<>(items);
         try {
             net.execute(() -> {

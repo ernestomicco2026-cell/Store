@@ -5,7 +5,7 @@
 nei repository GitHub e copia gli APK nuovi in apk/<id>/, poi riscrive apps.json.
 Se un'app da' errore resta la versione precedente e si passa alla successiva."""
 
-import glob, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, urllib.error
+import glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request, urllib.error
 
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -263,6 +263,120 @@ def da_locale(a):
 FONTI = {"json": da_json, "cartella": da_cartella, "release": da_release, "locale": da_locale}
 
 
+# ---------------------------------------------------------------- 0.4.7: versioni sconsigliate e ultime 5 versioni
+
+QUANTE_VERSIONI = 5
+
+
+def sconsigliata(versione, regole):
+    """True se la versione e' tra le sconsigliate dell'app. Regole: "1.4.6" (quella esatta) o "<2.0.0" (tutte quelle
+    prima della 2.0.0). Le versioni sconsigliate non entrano mai nell'elenco "versioni" e lo Store non le mostra."""
+    for r in regole or []:
+        r = str(r).strip()
+        if r.startswith("<"):
+            try:
+                if chiave_versione(versione) < chiave_versione(r[1:].strip()):
+                    return True
+            except TypeError:
+                pass
+        elif r == versione:
+            return True
+    return False
+
+
+def prefisso_file(nome_file, versione):
+    """Parte del nome del file prima del numero di versione (es. "MG4Launcher-SWI69-"), o None."""
+    i = nome_file.find(versione)
+    return nome_file[:i] if i > 0 else None
+
+
+def note_versione(testi, versione):
+    """Note di una versione dal changelog del README o da CHANGELOG.md: le righe sotto il primo titolo "## 1.2.3",
+    "#### 1.2.3" o "### v1.2.3" (di solito la sezione italiana) fino al titolo dopo. Stringa vuota se non c'e'."""
+    rx = re.compile(r"^#{2,4}\s*v?" + re.escape(versione) + r"(?![\w.\-])")
+    for t in testi:
+        righe = (t or "").splitlines()
+        for i, r in enumerate(righe):
+            if rx.match(r.strip()):
+                corpo = []
+                for x in righe[i + 1:]:
+                    if re.match(r"^#{1,4}\s", x.strip()):
+                        break
+                    x = re.sub(r"^\s*[-*]\s+", "", x).replace("**", "").strip()
+                    if x:
+                        corpo.append(x)
+                return note_brevi(" ".join(corpo))
+    return ""
+
+
+def elenco_versioni(a, voce, prima, cartella_rel):
+    """
+    Ultime 5 versioni presenti in releases/ del repository dell'app (sconsigliate escluse), per «Altre versioni» nello
+    Store: versione, file (copia in apk/<id>/versioni/ del repository Store, servita dal Worker), dimensione, sha256, note. Le versioni gia' note
+    (stesso file e stesso blob git) non si riscaricano. Solo app di ernestomicco2026-cell con releases/ (tipo json o
+    cartella), senza edizioni; per le altre ritorna None (niente elenco).
+    """
+    if a.get("tipo") not in ("json", "cartella") or a.get("edizioni") or autore(a) != ERNESTO:
+        return None
+    nome_attuale = voce["file"].split("/")[-1]
+    pref = prefisso_file(nome_attuale, voce["versione"])
+    if not pref:
+        return None
+    regole = a.get("sconsigliate") or []
+    rx = re.compile("^" + re.escape(pref) + r"(\d[\w.\-]*?)\.apk$")
+    trovati = []
+    for f in api_json(f"/repos/{a['repo']}/contents/releases"):
+        m = rx.match(f.get("name", "")) if f.get("type") == "file" else None
+        if not m or sconsigliata(m.group(1), regole):
+            continue
+        trovati.append((m.group(1), f))
+    try:
+        trovati.sort(key=lambda x: chiave_versione(x[0]), reverse=True)
+    except TypeError:
+        trovati.sort(key=lambda x: x[0], reverse=True)
+    trovati = trovati[:QUANTE_VERSIONI]
+    noti = {(v.get("file_origine"), v.get("blob")): v for v in (prima or {}).get("versioni", [])}
+    stesso_repo = a["repo"].split("/")[-1].lower() == "store"
+    testi = None
+    out = []
+    for ver, f in trovati:
+        gia = noti.get((f["path"], f.get("sha")))
+        if gia and os.path.exists(os.path.join(RADICE, gia["file"])):
+            out.append(gia)
+            continue
+        if stesso_repo:   # lo Store stesso: gli APK vecchi sono gia' in releases/ di questo repository
+            dati = open(os.path.join(RADICE, f["path"]), "rb").read()
+        else:
+            dati = contenuto(a["repo"], f["path"])
+        if not dati.startswith(b"PK"):
+            raise RuntimeError(f"versioni: {f['name']} non e' un APK")
+        # sempre una copia in apk/<id>/versioni/: il Worker serve le app da apk/ come le versioni di sempre
+        rel = f"{cartella_rel}/versioni/{f['name']}"
+        os.makedirs(os.path.join(RADICE, cartella_rel, "versioni"), exist_ok=True)
+        open(os.path.join(RADICE, rel), "wb").write(dati)
+        if testi is None:   # changelog una volta sola per app e per giro
+            testi = []
+            for doc in ("README.md", "CHANGELOG.md"):
+                try:
+                    testi.append(contenuto(a["repo"], doc).decode("utf-8", "replace"))
+                except Exception:
+                    pass
+        out.append({"versione": ver, "file": rel, "dimensione": len(dati),
+                    "sha256": hashlib.sha256(dati).hexdigest(), "note": note_versione(testi, ver),
+                    "file_origine": f["path"], "blob": f.get("sha")})
+        print(f"VERSIONE {a['id']} {ver}")
+    # nella cartella versioni/ restano solo i file dell'elenco
+    cart = os.path.join(RADICE, cartella_rel, "versioni")
+    if os.path.isdir(cart):
+        tenere = {os.path.basename(v["file"]) for v in out if v["file"].startswith(cartella_rel + "/versioni/")}
+        for n in os.listdir(cart):
+            if n not in tenere:
+                os.remove(os.path.join(cart, n))
+        if not os.listdir(cart):
+            os.rmdir(cart)
+    return out
+
+
 def edizioni_complete(prima, info):
     """True se la voce di prima ha gia' tutte le edizioni giuste (stessi file, presenti, con il certificato).
     Per le app senza edizioni e' sempre True."""
@@ -336,8 +450,9 @@ def main():
                 if not dati.startswith(b"PK"):
                     raise RuntimeError("il file scaricato non e' un APK")
                 os.makedirs(cartella, exist_ok=True)
-                for vecchio_file in os.listdir(cartella):   # tiene solo l'ultima versione
-                    os.remove(os.path.join(cartella, vecchio_file))
+                for vecchio_file in os.listdir(cartella):   # tiene solo l'ultima versione (0.4.7: non versioni/)
+                    if os.path.isfile(os.path.join(cartella, vecchio_file)):
+                        os.remove(os.path.join(cartella, vecchio_file))
                 sha = hashlib.sha256(dati).hexdigest()
                 if info.get("impronta") and sha != info["impronta"]:   # 0.4.5: file diverso da quello di GitHub
                     raise RuntimeError(f"{info['versione']}: sha256 {sha[:12]}… diverso dall'impronta di GitHub "
@@ -384,6 +499,21 @@ def main():
                 # resta nello Store (APK e icona) ma non compare sulle auto
                 print(f"NASCOSTA {a['id']}")
                 continue
+            # 0.4.7: versioni sconsigliate (lo Store non le mostra mai), aggiornamenti obbligatori e ultime 5 versioni
+            for k in ("sconsigliate", "minima", "obbligatoria"):
+                if a.get(k):
+                    voce[k] = a[k]
+                else:
+                    voce.pop(k, None)
+            try:
+                versioni = elenco_versioni(a, voce, prima, f"apk/{a['id']}")
+            except Exception as e:   # l'elenco non blocca l'aggiornamento dell'app: si tiene quello di prima
+                print(f"VERSIONI {a['id']}: non aggiornato ({e})", file=sys.stderr)
+                versioni = (prima or {}).get("versioni")
+            if versioni:
+                voce["versioni"] = versioni
+            else:
+                voce.pop("versioni", None)
             aggiorna_icona(voce, a, file_abs)
             # 0.4.6: a parte, cosi' parte anche quando l'icona di sempre non cambia (APK gia' presenti)
             aggiorna_icona_giorno(voce, a, file_abs)
@@ -403,9 +533,7 @@ def main():
     base = os.path.join(RADICE, "apk")
     for d in (os.listdir(base) if os.path.isdir(base) else []):
         if d not in ids:
-            for f in os.listdir(os.path.join(base, d)):
-                os.remove(os.path.join(base, d, f))
-            os.rmdir(os.path.join(base, d))
+            shutil.rmtree(os.path.join(base, d))   # 0.4.7: con la sottocartella versioni/
 
     # toglie le icone delle app eliminate
     cart_icone = os.path.join(RADICE, "icone")

@@ -1,5 +1,5 @@
 {
-  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. alpha = true: etichetta ALPHA e conferma prima di installare (vale piu' di beta). nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione. edizioni = (facoltativo, solo tipo release) elenco di {nome, file}: piu' APK della stessa versione con firme diverse; la prima e' quella principale e lo Store sceglie quella con la stessa firma dell'app installata. solo_stabili = (facoltativo, solo tipo release) salta pre-release e bozze, e accetta la versione solo se GitHub da' l'impronta sha256 del file e coincide. autore = (facoltativo) profilo GitHub da mostrare come sezione nello Store; senza, il proprietario del repo; voci senza repo = ernestomicco2026-cell. licenza = (facoltativo) licenza mostrata nella scheda delle app di altri autori.",
+  "_info": "Elenco delle app dello store. Per aggiungere un'app copia un blocco e cambia i valori. tipo: json = releases/latest.json del repo; cartella = APK piu' recente nella cartella releases/; release = file allegato alle Release di GitHub; avviso = testo fisso aggiunto alle note di ogni versione (tipo json); locale = APK caricato a mano nella cartella apk/<id>/ dello Store. per = versioni del software su cui funziona. alpha = true: etichetta ALPHA e conferma prima di installare (vale piu' di beta). nascosta = true: l'app resta nello Store ma non compare sulle auto (basta togliere la voce per rimostrarla). richiede = (facoltativo) l'app compare solo se sull'auto c'e' quel pacchetto con quella versione. edizioni = (facoltativo, solo tipo release) elenco di {nome, file}: piu' APK della stessa versione con firme diverse; la prima e' quella principale e lo Store sceglie quella con la stessa firma dell'app installata. solo_stabili = (facoltativo, solo tipo release) salta pre-release e bozze, e accetta la versione solo se GitHub da' l'impronta sha256 del file e coincide. autore = (facoltativo) profilo GitHub da mostrare come sezione nello Store; senza, il proprietario del repo; voci senza repo = ernestomicco2026-cell. licenza = (facoltativo) licenza mostrata nella scheda delle app di altri autori. sconsigliate = (facoltativo, 0.4.7) versioni che lo Store non mostra mai e che non entrano nell'elenco «versioni»: \"1.4.6\" quella esatta, \"<2.0.0\" tutte quelle prima della 2.0.0. minima = (facoltativo) versione sotto la quale l'aggiornamento e' obbligatorio (niente «Salta questa versione»). obbligatoria = true (facoltativo): l'ultima versione e' una correzione di sicurezza da non saltare. Per le app di ernestomicco2026-cell di tipo json o cartella l'azione scrive da sola l'elenco «versioni» con le ultime 5 di releases/ (copiate in apk/<id>/versioni/).",
   "app": [
     {
       "id": "launcher-swi68",
@@ -8,6 +8,10 @@
       "tipo": "json",
       "per": [
         "SWI68"
+      ],
+      "sconsigliate": [
+        "<2.0.0",
+        "1.4.6"
       ]
     },
     {
@@ -17,6 +21,9 @@
       "tipo": "json",
       "per": [
         "SWI69"
+      ],
+      "sconsigliate": [
+        "<1.0.0"
       ]
     },
     {
@@ -26,6 +33,9 @@
       "tipo": "json",
       "per": [
         "SWI132"
+      ],
+      "sconsigliate": [
+        "<1.0.0"
       ]
     },
     {
@@ -35,6 +45,10 @@
       "tipo": "json",
       "per": [
         "SWI133"
+      ],
+      "sconsigliate": [
+        "<1.0.0",
+        "0.6.5"
       ]
     },
     {
@@ -138,6 +152,9 @@
         "SWI69",
         "SWI132",
         "SWI133"
+      ],
+      "sconsigliate": [
+        "0.1.7"
       ]
     },
     {

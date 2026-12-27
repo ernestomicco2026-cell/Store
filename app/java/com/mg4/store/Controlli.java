@@ -307,6 +307,55 @@ final class Controlli {
     }
 
     /**
+     * 0.4.7 verifica.salta: app con una versione saltata (pacchetto e versione) e chiave comune mg4_salta_<pacchetto>.
+     * ✗ se una chiave comune non corrisponde alla versione saltata (scrittura non riuscita) o se un'app obbligatoria
+     * risulta saltata.
+     */
+    static Esito salta(Context c, List<Item> catalog) {
+        java.util.Map<String, String> all = Salta.tutte();
+        StringBuilder sb = new StringBuilder();
+        int diverse = 0, obblig = 0;
+        for (java.util.Map.Entry<String, String> e : all.entrySet()) {
+            String g = Salta.globale(c, e.getKey());
+            if (!g.equals(e.getValue())) diverse++;
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(e.getKey()).append(' ').append(e.getValue()).append(g.equals(e.getValue()) ? "" : " (chiave comune: "
+                    + (g.isEmpty() ? "vuota" : g) + ")");
+        }
+        if (catalog != null) for (Item it : catalog) if (!it.skipped.isEmpty() && it.mandatory()) obblig++;
+        boolean perm = Officina.puoScrivere(c);
+        String d = (all.isEmpty() ? "nessuna app saltata" : all.size() + " saltate: " + sb) + " · permesso chiave comune "
+                + (perm ? "sì" : "NO") + (obblig > 0 ? " · " + obblig + " obbligatorie saltate" : "");
+        return new Esito("verifica.salta", R.string.chk_skip, (!perm && !all.isEmpty()) || diverse > 0 || obblig > 0
+                ? FAIL : OK, d);
+    }
+
+    /**
+     * 0.4.7 verifica.versioni: app con l'elenco «Altre versioni» caricato (quante versioni) e versioni sconsigliate
+     * escluse. ✗ se nell'elenco mostrato c'è una versione sconsigliata o senza sha256/dimensione.
+     */
+    static Esito versioni(List<Item> catalog) {
+        int app = 0, tot = 0, male = 0, sconsigliateRegole = 0;
+        StringBuilder sb = new StringBuilder();
+        if (catalog != null) for (Item it : catalog) {
+            sconsigliateRegole += it.sconsigliate.size();
+            if (it.versioni.isEmpty()) continue;
+            app++;
+            tot += it.versioni.size();
+            for (VersioniRegole.Versione v : it.versioni) {
+                if (VersioniRegole.sconsigliata(v.versione, it.sconsigliate) || v.sha256.length() != 64 || v.dimensione <= 0) male++;
+            }
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(it.id).append(' ').append(it.versioni.size()).append(it.swapped ? " (versione del catalogo sconsigliata: "
+                    + it.version + ")" : "");
+        }
+        String d = app == 0 ? "nessun elenco nel catalogo (serve «Aggiorna store» con la 0.4.7)" : app + " app, " + tot
+                + " versioni: " + sb;
+        d += " · regole «sconsigliate»: " + sconsigliateRegole + " · versioni sconsigliate o senza sha256 mostrate: " + male;
+        return new Esito("verifica.versioni", R.string.chk_versions, male == 0 ? OK : FAIL, d);
+    }
+
+    /**
      * 0.4.6 verifica.officina: stato dell'officina comune (spenta / attiva fino a ...), permesso di scrivere la chiave,
      * app MG4 che la seguono e quelle che non la conoscono ancora (solo nomi dei pacchetti). ✗ se manca il permesso o
      * se la chiave contiene un'ora passata non pulita.

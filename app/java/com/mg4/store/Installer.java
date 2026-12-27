@@ -91,6 +91,18 @@ public final class Installer {
     }
 
     public static void install(final Context ctx, String pkg, byte[] apk, final Result cb) throws Exception {
+        install(ctx, pkg, apk, false, cb);
+    }
+
+    /** 0.4.7: INSTALL_ALLOW_DOWNGRADE di Android 9 (PackageManager, nascosto). */
+    static final int INSTALL_ALLOW_DOWNGRADE = 0x80;
+
+    /**
+     * 0.4.7: con downgrade = true chiede ad Android il permesso di tornare a una versione più vecchia tenendo i dati
+     * (INSTALL_ALLOW_DOWNGRADE, e setRequestDowngrade sulle versioni di Android che lo hanno). Android lo concede solo su
+     * alcuni sistemi: se rifiuta, l'esito contiene VERSION_DOWNGRADE e lo Store chiede se disinstallare.
+     */
+    public static void install(final Context ctx, String pkg, byte[] apk, boolean downgrade, final Result cb) throws Exception {
         final Context app = ctx.getApplicationContext();
         PackageInstaller pi = app.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
@@ -101,8 +113,17 @@ public final class Installer {
         // come "adb install -r": INSTALL_REPLACE_EXISTING (0x2) + INSTALL_INTERNAL (0x10)
         try {
             java.lang.reflect.Field f = PackageInstaller.SessionParams.class.getField("installFlags");
-            f.setInt(p, f.getInt(p) | 0x2 | 0x10);
+            f.setInt(p, f.getInt(p) | 0x2 | 0x10 | (downgrade ? INSTALL_ALLOW_DOWNGRADE : 0));
         } catch (Throwable ignored) {
+        }
+        if (downgrade) {
+            for (String m : new String[]{"setRequestDowngrade", "setAllowDowngrade"}) {
+                try {
+                    PackageInstaller.SessionParams.class.getMethod(m, boolean.class).invoke(p, true);
+                    break;
+                } catch (Throwable ignored) {
+                }
+            }
         }
         final int id = pi.createSession(p);
         final String action = ACTION + "." + id;

@@ -15,7 +15,12 @@ import java.util.List;
 public final class Item {
     public static final int INSTALL = 0, UPDATE = 1, INSTALLED = 2;
 
-    public final String id, name, version, file, notes, pkg;
+    public final String id, name, pkg;
+    /**
+     * Versione del catalogo da installare, file, note, dimensione e sha256. 0.4.7: se la versione del catalogo è tra le
+     * sconsigliate, qui c'è la più nuova non sconsigliata dell'elenco «versioni» (vedi {@link #swapped}).
+     */
+    public final String version, file, notes;
     /** Icona nel catalogo (icone/<id>.png) e sua impronta, per la cache; vuote se non c'e'. */
     public final String icon, iconSha;
     /** Icona scaricata, oppure null (si usa il simbolo predefinito). */
@@ -27,6 +32,19 @@ public final class Item {
     public final String iconDay, iconDaySha;
     public android.graphics.Bitmap bmpDay;
     public final long size, code;
+    /** 0.4.7: versioni sconsigliate (regole "1.4.6" / "<2.0.0"), mai mostrate. */
+    public final List<String> sconsigliate = new ArrayList<>();
+    /** 0.4.7: ultime versioni pubblicate (sconsigliate escluse, dalla più nuova), per «Altre versioni». */
+    public final List<VersioniRegole.Versione> versioni = new ArrayList<>();
+    /** 0.4.7: aggiornamento obbligatorio («obbligatoria» nel catalogo) e versione minima: niente «Salta». */
+    public final boolean obbligatoria;
+    public final String minima;
+    /** 0.4.7: la versione del catalogo era sconsigliata e si usa la più nuova non sconsigliata dell'elenco. */
+    public final boolean swapped;
+    /** 0.4.7: versione del catalogo sconsigliata senza alternative: non si installa (se non installata non compare). */
+    public final boolean blocked;
+    /** 0.4.7: versione saltata con «Salta questa versione» che vale adesso ("" se nessuna). */
+    public String skipped = "";
     /** App in prova: nella griglia e nel dettaglio compare l'etichetta BETA accanto al nome. */
     public final boolean beta;
     /**
@@ -83,13 +101,41 @@ public final class Item {
     private Item(JSONObject o) {
         id = o.optString("id");
         name = o.optString("nome", id);
-        version = o.optString("versione");
-        file = o.optString("file");
-        notes = o.optString("note");
         pkg = o.optString("pacchetto");
-        size = o.optLong("dimensione");
-        sha256 = o.optString("sha256").toLowerCase(java.util.Locale.ROOT);
-        code = o.optLong("codice_versione", -1);
+        // 0.4.7: sconsigliate, obbligatorio, ultime versioni
+        JSONArray sc = o.optJSONArray("sconsigliate");
+        for (int i = 0; sc != null && i < sc.length(); i++) sconsigliate.add(sc.optString(i));
+        obbligatoria = o.optBoolean("obbligatoria", false);
+        minima = o.optString("minima");
+        List<VersioniRegole.Versione> tutte = new ArrayList<>();
+        JSONArray vs = o.optJSONArray("versioni");
+        for (int i = 0; vs != null && i < vs.length(); i++) {
+            JSONObject v = vs.optJSONObject(i);
+            if (v != null) tutte.add(new VersioniRegole.Versione(v.optString("versione"), v.optString("file"),
+                    v.optLong("dimensione"), v.optString("sha256"), v.optString("note")));
+        }
+        versioni.addAll(VersioniRegole.mostrabili(tutte, sconsigliate));
+        String ver = o.optString("versione");
+        if (VersioniRegole.sconsigliata(ver, sconsigliate)) {   // la versione del catalogo e' sconsigliata
+            VersioniRegole.Versione alt = VersioniRegole.piuNuova(versioni);
+            swapped = alt != null;
+            blocked = alt == null;
+            version = alt != null ? alt.versione : ver;
+            file = alt != null ? alt.file : o.optString("file");
+            notes = alt != null ? alt.note : o.optString("note");
+            size = alt != null ? alt.dimensione : o.optLong("dimensione");
+            sha256 = alt != null ? alt.sha256 : o.optString("sha256").toLowerCase(java.util.Locale.ROOT);
+            code = -1;   // il codice di versione del catalogo e' quello della sconsigliata: si confrontano i numeri
+        } else {
+            swapped = false;
+            blocked = false;
+            version = ver;
+            file = o.optString("file");
+            notes = o.optString("note");
+            size = o.optLong("dimensione");
+            sha256 = o.optString("sha256").toLowerCase(java.util.Locale.ROOT);
+            code = o.optLong("codice_versione", -1);
+        }
         iconRes = icon(id);
         icon = o.optString("icona");
         iconSha = o.optString("icona_sha");
@@ -144,6 +190,7 @@ public final class Item {
             if (o == null || !fits(o, fw, pm)) continue;
             Item it = new Item(o);
             it.refresh(pm);
+            if (it.blocked && it.state == INSTALL) continue;   // 0.4.7: solo versioni sconsigliate e non installata
             out.add(it);
         }
         return out;
@@ -177,7 +224,30 @@ public final class Item {
         if (pi == null) state = INSTALL;
         else if (version.equals(pi.versionName) || (code >= 0 && (long) pi.versionCode > code)) state = INSTALLED;
         else if (code >= 0 && (long) pi.versionCode < code) state = UPDATE;
+        else if (swapped && pi.versionName != null)   // 0.4.7: versione sostitutiva (senza codice): si confrontano i numeri
+            state = VersioniRegole.confronta(pi.versionName, version) < 0 ? UPDATE : INSTALLED;
         else state = INSTALL;   // stesso numero ma versione diversa (es. Radio Fix sul servizio originale)
+        if (blocked && pi != null) state = INSTALLED;   // 0.4.7: niente da installare (solo versioni sconsigliate)
+        // 0.4.7 «Salta questa versione»: la versione saltata (o una piu' vecchia) non si propone ne' si installa
+        skipped = "";
+        if (pi != null) Salta.pulisciSeAggiornata(pkg, installedVersion, id);
+        if (state == UPDATE) {
+            String s = Salta.versione(pkg);
+            if (VersioniRegole.saltata(version, s, mandatory())) {
+                skipped = s;
+                state = INSTALLED;
+            }
+        }
+    }
+
+    /** 0.4.7: aggiornamento obbligatorio (campo «obbligatoria» o installata sotto la «minima»): non si salta. */
+    public boolean mandatory() {
+        return VersioniRegole.obbligatorio(obbligatoria, minima, installedVersion);
+    }
+
+    /** 0.4.7: «Salta questa versione» si può offrire (aggiornamento disponibile, non obbligatorio). */
+    public boolean canSkip() {
+        return state == UPDATE && !mandatory() && !pkg.isEmpty() && busy == null;
     }
 
     /**

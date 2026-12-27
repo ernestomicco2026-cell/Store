@@ -4,6 +4,8 @@ package com.mg4.store;
 
 /**
  * 0.4.6: prove senza Android delle regole nuove (officina comune, icone tema, finestra delle novità).
+ * 0.4.7: salto delle versioni, versioni sconsigliate, «Altre versioni», marcia P, ordine dei passi del cambio di
+ * versione (anche per il launcher, con passi finti).
  * Uso: prove/logica/esegui.sh   (finisce con "prova_logica: N casi, 0 errori")
  */
 public final class ProvaLogica {
@@ -13,6 +15,25 @@ public final class ProvaLogica {
         casi++;
         if (!ok) errori++;
         System.out.println((ok ? "  ✓ " : "  ✗ ") + nome + (det.isEmpty() ? "" : " · " + det));
+    }
+
+    /** Passi finti del cambio di versione: registrano l'ordine. */
+    private static final class Finti implements CambioVersione.Passi {
+        final java.util.List<String> passi = new java.util.ArrayList<>();
+        String marcia, apk, installa, disinstalla;
+        int installaConDati = CambioVersione.INST_OK;
+        boolean homeOk = true, homeMgAttiva;
+
+        public String marcia() { passi.add("marcia"); return marcia; }
+        public String scaricaEControlla() { passi.add("apk"); return apk; }
+        public int installaConDati() { passi.add("installaConDati"); return installaConDati; }
+        public String riattivaHomeMg() { passi.add("homeMg"); homeMgAttiva = homeOk; return homeOk ? null : "non riattivata"; }
+        public boolean homeMgAttiva() { return homeMgAttiva; }
+        public String disinstalla() { passi.add("disinstalla"); return disinstalla; }
+        public String installa() { passi.add("installa"); return installa; }
+        public String homeLauncher() { passi.add("homeLauncher"); return null; }
+        public void salta(String v) { passi.add("salta:" + v); }
+        public void log(String p, String e) { }
     }
 
     public static void main(String[] a) {
@@ -82,6 +103,101 @@ public final class ProvaLogica {
         controlla("novità: prima installazione → no", NovitaRegole.decidi(15, 0, false, "") == NovitaRegole.PRIMA_INSTALLAZIONE, "");
         controlla("novità: già vista → no", NovitaRegole.decidi(15, 15, true, "") == NovitaRegole.GIA_VISTA, "");
         controlla("novità: chiamata → rimanda", NovitaRegole.decidi(15, 14, true, "chiamata") == NovitaRegole.RIMANDA, "");
+
+
+        // ---------------------------------------------------------------- 0.4.7
+        System.out.println("prova_logica (0.4.7)");
+        controlla("confronto: 0.10.0 dopo 0.9.0", VersioniRegole.confronta("0.10.0", "0.9.0") > 0, "");
+        controlla("confronto: 1.0.0 dopo 1.0.0-beta.22", VersioniRegole.confronta("1.0.0", "1.0.0-beta.22") > 0, "");
+        controlla("confronto: beta.10 dopo beta.9", VersioniRegole.confronta("1.0.0-beta.10", "1.0.0-beta.9") > 0, "");
+        controlla("confronto: uguali", VersioniRegole.confronta("2.0.1", "v2.0.1") == 0, "");
+
+        // salto
+        controlla("salto: stessa versione = saltata", VersioniRegole.saltata("0.3.6", "0.3.6", false), "");
+        controlla("salto: versione più nuova = torna aggiornabile", !VersioniRegole.saltata("0.3.7", "0.3.6", false), "");
+        controlla("salto: obbligatoria = non si salta", !VersioniRegole.saltata("0.3.6", "0.3.6", true), "");
+        controlla("salto: annullato (vuoto) = aggiornabile", !VersioniRegole.saltata("0.3.6", "", false), "");
+        controlla("obbligatorio: campo obbligatoria", VersioniRegole.obbligatorio(true, "", "0.1.0"), "");
+        controlla("obbligatorio: sotto la minima", VersioniRegole.obbligatorio(false, "0.3.0", "0.2.9")
+                && !VersioniRegole.obbligatorio(false, "0.3.0", "0.3.0"), "");
+        controlla("chiave da svuotare quando installata = saltata o più nuova", VersioniRegole.daPulire("0.3.6", "0.3.6")
+                && VersioniRegole.daPulire("0.3.7", "0.3.6") && !VersioniRegole.daPulire("0.3.5", "0.3.6"), "");
+        // «Aggiorna tutto»: le app saltate restano fuori dalla coda (stessa regola di Item.refresh)
+        String[][] app = {{"browser", "0.3.6", "0.3.6", "no"}, {"radio", "0.1.8", "0.1.7", "no"},
+                {"energy", "0.2.7", "0.2.7", "sì"}, {"clima", "2.0.2", "", "no"}};
+        StringBuilder coda = new StringBuilder();
+        for (String[] x : app) if (!VersioniRegole.saltata(x[1], x[2], "sì".equals(x[3]))) coda.append(x[0]).append(' ');
+        controlla("«Aggiorna tutto» salta le app saltate", coda.toString().trim().equals("radio energy clima"), coda.toString());
+
+        // sconsigliate e «Altre versioni»
+        java.util.List<String> sc68 = java.util.Arrays.asList("<2.0.0", "1.4.6");
+        controlla("sconsigliate: <2.0.0 e 1.4.6", VersioniRegole.sconsigliata("1.4.5", sc68) && VersioniRegole.sconsigliata("1.4.6", sc68)
+                && !VersioniRegole.sconsigliata("2.0.0", sc68), "");
+        String sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        java.util.List<VersioniRegole.Versione> vv = new java.util.ArrayList<>();
+        for (String v : new String[]{"0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7"})
+            vv.add(new VersioniRegole.Versione(v, "apk/radio/versioni/MG4Radio-" + v + ".apk", 100, sha, ""));
+        vv.add(new VersioniRegole.Versione("0.1.0", "apk/radio/versioni/x.apk", 100, "corto", ""));
+        java.util.List<VersioniRegole.Versione> m = VersioniRegole.mostrabili(vv, java.util.Collections.singletonList("0.1.7"));
+        StringBuilder ms = new StringBuilder();
+        for (VersioniRegole.Versione v : m) ms.append(v.versione).append(' ');
+        controlla("ultime 5, sconsigliata 0.1.7 esclusa", ms.toString().trim().equals("0.1.6 0.1.5 0.1.4 0.1.3 0.1.2"), ms.toString());
+        controlla("senza sha256 valido = non mostrata", m.size() == 5, "");
+
+        // marcia
+        controlla("marcia: CarService P", MarciaRegole.decidi(4, MarciaRegole.ASSENTE, 0f) == MarciaRegole.P, "");
+        controlla("marcia: CarService D", MarciaRegole.decidi(8, MarciaRegole.ASSENTE, 0f) == MarciaRegole.NON_P, "");
+        controlla("marcia: SAIC P", MarciaRegole.decidi(MarciaRegole.ASSENTE, 1, Float.NaN) == MarciaRegole.P, "");
+        controlla("marcia: P ma 5 km/h = non P", MarciaRegole.decidi(4, MarciaRegole.ASSENTE, 5f) == MarciaRegole.NON_P, "");
+        controlla("marcia: niente da leggere = sconosciuta", MarciaRegole.decidi(MarciaRegole.ASSENTE, MarciaRegole.ASSENTE,
+                Float.NaN) == MarciaRegole.SCONOSCIUTA, "");
+
+        // ordine dei passi (passi finti)
+        Finti f = new Finti();
+        f.installaConDati = CambioVersione.INST_RIFIUTATA;
+        CambioVersione cv = new CambioVersione();
+        CambioVersione.Richiesta lr = new CambioVersione.Richiesta("launcher-swi68", "2.0.0", "2.0.1", "2.0.1", true, false);
+        int e1 = cv.fase1(f, lr);
+        controlla("launcher fase 1: rifiuto del ritorno con i dati → serve disinstallare", e1 == CambioVersione.SERVE_DISINSTALLARE,
+                f.passi.toString());
+        f.passi.clear();
+        int e2 = cv.fase2(f, lr);
+        String ord = String.join(">", f.passi);
+        controlla("launcher fase 2: home MG attiva PRIMA di disinstallare", e2 == CambioVersione.FATTO
+                && ord.indexOf("homeMg") < ord.indexOf("disinstalla") && ord.indexOf("marcia") < ord.indexOf("disinstalla")
+                && ord.indexOf("apk") < ord.indexOf("disinstalla") && ord.endsWith("homeLauncher>salta:2.0.1"), ord);
+        Finti g = new Finti();
+        g.installa = "INSTALL_FAILED_INTERNAL_ERROR";
+        int e3 = new CambioVersione().fase2(g, lr);
+        String ord3 = String.join(">", g.passi);
+        controlla("launcher: installazione fallita → home MG resta, niente home launcher né salto", e3 == CambioVersione.ERRORE
+                && !ord3.contains("homeLauncher") && !ord3.contains("salta") && g.homeMgAttiva, ord3);
+        Finti h = new Finti();
+        h.homeOk = false;
+        int e4 = new CambioVersione().fase2(h, lr);
+        controlla("launcher: home MG non attiva → il launcher NON si toglie", e4 == CambioVersione.ERRORE_HOME_MG
+                && !String.join(">", h.passi).contains("disinstalla"), String.join(">", h.passi));
+        Finti k = new Finti();
+        k.apk = "sha256 diverso";
+        int e5 = new CambioVersione().fase2(k, lr);
+        controlla("sha256 che non torna → niente disinstallazione né installazione", e5 == CambioVersione.ERRORE
+                && !String.join(">", k.passi).contains("disinstalla") && !String.join(">", k.passi).contains("installa"), String.join(">", k.passi));
+        Finti q = new Finti();
+        q.marcia = "non in P";
+        int e6 = new CambioVersione().fase1(q, lr);
+        controlla("versione più vecchia non in P → non parte niente", e6 == CambioVersione.ERRORE
+                && String.join(">", q.passi).equals("marcia"), String.join(">", q.passi));
+        Finti w = new Finti();
+        CambioVersione.Richiesta br = new CambioVersione.Richiesta("browser", "0.3.3", "0.3.4", "0.3.4", false, false);
+        int e7 = new CambioVersione().fase1(w, br);
+        controlla("ritorno con i dati riuscito → salto della 0.3.4", e7 == CambioVersione.FATTO
+                && String.join(">", w.passi).endsWith("salta:0.3.4") && !String.join(">", w.passi).contains("disinstalla"),
+                String.join(">", w.passi));
+        Finti st = new Finti();
+        st.installaConDati = CambioVersione.INST_RIFIUTATA;
+        CambioVersione.Richiesta sr = new CambioVersione.Richiesta("store", "0.4.6", "0.4.7", "0.4.7", false, true);
+        controlla("Store: senza ritorno con i dati non si disinstalla", new CambioVersione().fase1(st, sr) == CambioVersione.ERRORE
+                && new CambioVersione().fase2(st, sr) == CambioVersione.ERRORE, "");
 
         System.out.println("prova_logica: " + casi + " casi, " + errori + " errori");
         System.exit(errori == 0 ? 0 : 1);

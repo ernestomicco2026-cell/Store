@@ -8,5 +8,5 @@ RADICE="$(cd "$QUI/../.." && pwd)"
 OUT="$(mktemp -d)"
 trap 'rm -rf "$OUT"' EXIT
 S="$RADICE/app/java/com/mg4/store"
-javac -encoding UTF-8 -d "$OUT" "$S/OfficinaRegole.java" "$S/IconaScelta.java" "$S/NovitaRegole.java" "$QUI/ProvaLogica.java"
+javac -encoding UTF-8 -d "$OUT" "$S/OfficinaRegole.java" "$S/IconaScelta.java" "$S/NovitaRegole.java" "$S/VersioniRegole.java" "$S/MarciaRegole.java" "$S/CambioVersione.java" "$QUI/ProvaLogica.java"
 java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$OUT" com.mg4.store.ProvaLogica

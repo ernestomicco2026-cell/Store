@@ -11,6 +11,7 @@ public final class OfficinaAvvio extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         if (i == null || !Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) return;
+        if (!Avvio.sbloccato(c)) return;   // 0.4.7: niente preferenze prima dello sblocco
         try {
             Diag.init(c);
             if (!Officina.pulisciScaduta(c, "avvio dell'auto") && Officina.attiva(c)) {

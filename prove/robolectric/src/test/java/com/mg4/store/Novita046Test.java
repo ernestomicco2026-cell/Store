@@ -87,7 +87,8 @@ public class Novita046Test {
         ai.flags = 0;
         if (segue != null) {
             Bundle b = new Bundle();
-            b.putString(OfficinaRegole.META, segue ? "1" : "0");
+            // come lo salva Android da android:value="1" nel manifest: un NUMERO (Integer), non un testo
+            b.putInt(OfficinaRegole.META, segue ? 1 : 0);
             ai.metaData = b;
         }
         pi.applicationInfo = ai;

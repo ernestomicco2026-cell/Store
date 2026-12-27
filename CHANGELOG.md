@@ -4,6 +4,14 @@
 
 ## Italiano
 
+#### 0.4.6
+- **Modalità officina per tutte le app**: un tasto in Impostazioni → Sistema la attiva per 1, 3 o 7 giorni in tutte le
+  app MG4 che la conoscono; sotto, l'elenco delle app installate dice quali la seguono e quali vanno messe in officina
+  a mano. Fino alla scadenza lo store non controlla gli aggiornamenti da solo e non manda notifiche (a mano si può).
+- **Icone che seguono il tema**: col tema chiaro le icone chiare delle app MG4, col tema scuro quelle scure.
+- **Novità dopo l'aggiornamento**: la prima volta che lo store si apre dopo un aggiornamento mostra le sue novità.
+- Le app di altri autori dicono «non fa parte delle app di ernestomicco2026-cell», come voce normale «Da sapere».
+
 #### 0.4.5
 - **App divise per autore**: la griglia si divide in sezioni, una per profilo GitHub. In cima le app dell'ecosistema
   (ernestomicco2026-cell), sotto, separate da una riga, quelle di altri autori, con un bordo sottile. Anche l'elenco
@@ -93,6 +101,14 @@
 - 8 lingue, tema giorno e notte.
 
 ## English
+
+#### 0.4.6
+- **Workshop mode for all apps**: a button in Settings → System turns it on for 1, 3 or 7 days in all the MG4 apps
+  that support it; below, the list of installed apps shows which ones follow it and which must be set by hand. Until
+  it ends the store doesn't check for updates by itself and sends no notifications (manual updates still work).
+- **Icons that follow the theme**: light icons of the MG4 apps with the light theme, dark ones with the dark theme.
+- **What's new after updating**: the first time the store opens after an update it shows what's new.
+- Apps by other authors say «not one of the ernestomicco2026-cell apps», as a plain «Good to know» entry.
 
 #### 0.4.5
 - **Apps by author**: the grid is split into sections, one per GitHub profile. The ecosystem apps

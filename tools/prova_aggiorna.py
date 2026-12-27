@@ -6,6 +6,8 @@
 Casi: Release stabile presa, pre-release saltata (solo_stabili), impronta giusta, impronta sbagliata,
 impronta assente (con solo_stabili: rifiutata; senza solo_stabili: accettata come prima), bozza saltata,
 autore dal proprietario del repo / dal campo "autore" / Ernesto per le voci senza repo.
+0.4.7: elenco «versioni» (ultime 5 di releases/, sconsigliate escluse, note dal changelog, file gia' noti non
+riscaricati, cartella versioni/ ripulita e non toccata dalla pulizia dell'ultima versione) e regole «sconsigliate».
 0.4.6: icona chiara dal meta-data mg4.icona_giorno (APK con e senza meta-data, app di altri autori, stesso APK non
 rifatto, pulizia delle icone delle app tolte senza cancellare le chiare). Usa gli APK veri di apk/ e tools/aapt2.
 
@@ -190,6 +192,68 @@ else:
                   rimaste == ["clima-giorno.png", "clima.png"], str(rimaste))
     finally:
         shutil.rmtree(tmp2)
+
+# ---------------------------------------------------------------- 0.4.7: elenco «versioni»
+print("prova_aggiorna (0.4.7, elenco versioni)")
+import importlib
+importlib.reload(aggiorna)
+tmp3 = tempfile.mkdtemp()
+try:
+    aggiorna.RADICE = tmp3
+    nomi = [f"MG4Radio-0.1.{i}.apk" for i in range(1, 8)] + ["MG4Radio-bench.apk", "altro-0.9.9.apk", "latest.json"]
+    scaricati = []
+
+    def finto_api(percorso):
+        assert percorso.endswith("/contents/releases"), percorso
+        return [{"type": "file", "name": n, "path": "releases/" + n, "sha": "blob-" + n} for n in nomi]
+
+    def finto_contenuto(repo, percorso):
+        if percorso.endswith(".md"):
+            return ("# MG4 Radio\n#### 0.1.6\n- **Corretto** il volume\n- DAB piu' stabile\n#### 0.1.5\n- altro\n"
+                    "## English\n#### 0.1.6\n- Fixed volume\n").encode()
+        scaricati.append(percorso)
+        return b"PK" + percorso.encode()
+
+    aggiorna.api_json = finto_api
+    aggiorna.contenuto = finto_contenuto
+    a = {"id": "radio", "repo": "ernestomicco2026-cell/MG4-Radio", "tipo": "json", "sconsigliate": ["0.1.7"]}
+    voce = {"versione": "0.1.7", "file": "apk/radio/MG4Radio-0.1.7.apk"}
+    v = aggiorna.elenco_versioni(a, voce, None, "apk/radio")
+    controlla("ultime 5, sconsigliata 0.1.7 esclusa, altri file ignorati",
+              [x["versione"] for x in v] == ["0.1.6", "0.1.5", "0.1.4", "0.1.3", "0.1.2"], str([x["versione"] for x in v]))
+    controlla("campi: file in apk/radio/versioni, dimensione, sha256", all(x["file"].startswith("apk/radio/versioni/")
+              and x["dimensione"] > 0 and len(x["sha256"]) == 64 and os.path.exists(os.path.join(tmp3, x["file"])) for x in v))
+    controlla("note dal changelog (sezione italiana)", v[0]["note"] == "Corretto il volume DAB piu' stabile", v[0]["note"])
+    n_prima = len(scaricati)
+    v2 = aggiorna.elenco_versioni(a, voce, {"versioni": v}, "apk/radio")
+    controlla("giro dopo: niente riscaricato", len(scaricati) == n_prima and [x["versione"] for x in v2] == [x["versione"] for x in v])
+    nomi.append("MG4Radio-0.1.8.apk")
+    v3 = aggiorna.elenco_versioni(a, dict(voce, versione="0.1.8", file="apk/radio/MG4Radio-0.1.8.apk"), {"versioni": v2}, "apk/radio")
+    rimasti = sorted(os.listdir(os.path.join(tmp3, "apk/radio/versioni")))
+    controlla("esce la 0.1.8: entra, la 0.1.2 esce e il suo file si cancella",
+              [x["versione"] for x in v3][0] == "0.1.8" and "MG4Radio-0.1.2.apk" not in rimasti and len(rimasti) == 5, str(rimasti))
+    a3 = {"id": "jamakr4-360", "repo": "jamakr4/MG4-360-Camera-App", "tipo": "release"}
+    controlla("app di altri autori / tipo release: niente elenco", aggiorna.elenco_versioni(a3, voce, None, "apk/x") is None)
+    a4 = {"id": "taskmanager", "repo": "ernestomicco2026-cell/mg4-taskmanager", "tipo": "json", "edizioni": [{}]}
+    controlla("app con edizioni: niente elenco", aggiorna.elenco_versioni(a4, voce, None, "apk/x") is None)
+    # lo Store: gli APK vecchi sono gia' in releases/ di questo repository (niente copia)
+    os.makedirs(os.path.join(tmp3, "releases"))
+    nomi[:] = [f"MG4Store-0.4.{i}.apk" for i in range(0, 8)]
+    for n in nomi:
+        open(os.path.join(tmp3, "releases", n), "wb").write(b"PK" + n.encode())
+    scaricati.clear()
+    vs = aggiorna.elenco_versioni({"id": "store", "repo": "ernestomicco2026-cell/Store", "tipo": "json"},
+                                  {"versione": "0.4.7", "file": "apk/store/MG4Store-0.4.7.apk"}, None, "apk/store")
+    controlla("Store: APK presi da releases/ di questo repository (niente scaricamenti), copie in apk/store/versioni",
+              [x["file"] for x in vs][0] == "apk/store/versioni/MG4Store-0.4.7.apk" and not scaricati
+              and len(os.listdir(os.path.join(tmp3, "apk/store/versioni"))) == 5, str([x["file"] for x in vs][:2]))
+    # la pulizia dell'ultima versione non tocca la cartella versioni/ (prima era un os.remove su una cartella)
+    src = open(aggiorna.__file__, encoding="utf-8").read()
+    controlla("pulizia dell'ultima versione solo sui file", "if os.path.isfile(os.path.join(cartella, vecchio_file)):" in src)
+    controlla("regole sconsigliate", aggiorna.sconsigliata("1.4.5", ["<2.0.0"]) and aggiorna.sconsigliata("0.6.5", ["<1.0.0", "0.6.5"])
+              and not aggiorna.sconsigliata("1.0.0", ["<1.0.0"]) and not aggiorna.sconsigliata("2.0.1", ["<2.0.0", "1.4.6"]))
+finally:
+    shutil.rmtree(tmp3)
 
 print(f"prova_aggiorna: {casi} casi, {len(errori)} errori")
 sys.exit(1 if errori else 0)

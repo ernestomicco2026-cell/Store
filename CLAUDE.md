@@ -80,7 +80,15 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
 - L'APK esce in `build/MG4Store-<VERSION_NAME>.apk` (la cartella `build/` è esclusa da git).
 
 ## Regole del catalogo
-- Solo l'ultima versione di ogni app. Niente APK di altri autori senza consenso. Radio Fix fuori.
+- Nella griglia l'ultima versione di ogni app. Dalla 0.4.7 (decisione di Ernesto) la scheda ha anche «Altre versioni»:
+  l'azione scrive per ogni app di ernestomicco2026-cell (tipo json o cartella, senza edizioni) l'elenco «versioni»
+  con le ultime 5 di releases/ del suo repository, copiate in `apk/<id>/versioni/`. `sconsigliate` in fonti.json
+  ("1.4.6" o "<2.0.0") le tiene fuori ovunque; `minima` / `obbligatoria` = aggiornamento che non si può saltare.
+- «Salta questa versione»: chiave comune Settings.Global «mg4_salta_<pacchetto>» = versione saltata (testo), scritta
+  solo dallo Store; vuota con «Annulla salto» o quando l'app arriva a quella versione. Tornare a una versione più
+  vecchia: solo in P, APK controllato prima di disinstallare; per il launcher home MG riattivata prima.
+- Niente APK di altri autori senza consenso. Radio Fix fuori.
+- Avvio: lo Store non è directBootAware e non ascolta LOCKED_BOOT_COMPLETED (lo controlla `prova_spdx.py`).
 - App di altri autori (0.4.5): voce con `autore` (o il proprietario del repo), `licenza`, `avviso`; per le Release
   `solo_stabili` se si vogliono solo le versioni stabili con l'impronta sha256 di GitHub. Nello Store hanno una sezione
   per autore, bordo sottile, firma ricordata alla prima installazione (APP-4 se cambia). Oggi: MG4 360 Camera App di

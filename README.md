@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.4.6.apk"><img alt="Scarica / Download 0.4.6" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.6-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.4.7.apk"><img alt="Scarica / Download 0.4.7" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.7-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -154,6 +154,8 @@ computer. Si installa una volta sola, come una normale app; da lì in poi le alt
   posto alle originali e lo store sospende il controllo automatico e le notifiche fino alla scadenza. Sotto c'è
   l'elenco delle app installate: quelle che dicono *da attivare nell'app* vanno messe in officina a mano.
 - **Icone che seguono il tema**: chiare di giorno e scure di notte (le icone delle app di altri autori restano come sono).
+- **Salta questa versione** e **Altre versioni** nella scheda di ogni app: si resta sulla versione che si preferisce,
+  oppure si installa una delle ultime cinque (per tornare indietro serve l'auto ferma in P).
 
 ### Come funziona l'accesso
 
@@ -168,7 +170,7 @@ cartella [`releases/`](releases/). Si installa come una normale app, in due modi
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.4.6.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.4.7.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -181,7 +183,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.4.6.apk
+adb install -r -f MG4Store-0.4.7.apk
 ```
 
 ### Aggiornamenti
@@ -248,13 +250,14 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.4.6
-- **Modalità officina per tutte le app**: un tasto in Impostazioni → Sistema la attiva per 1, 3 o 7 giorni in tutte le
-  app MG4 che la conoscono; sotto, l'elenco delle app installate dice quali la seguono e quali vanno messe in officina
-  a mano. Fino alla scadenza lo store non controlla gli aggiornamenti da solo e non manda notifiche (a mano si può).
-- **Icone che seguono il tema**: col tema chiaro le icone chiare delle app MG4, col tema scuro quelle scure.
-- **Novità dopo l'aggiornamento**: la prima volta che lo store si apre dopo un aggiornamento mostra le sue novità.
-- Le app di altri autori dicono «non fa parte delle app di ernestomicco2026-cell», come voce normale «Da sapere».
+#### 0.4.7
+- **Salta questa versione**: nella scheda di un'app con un aggiornamento c'è il tasto per saltare quella versione.
+  Non viene più installata, nemmeno da «Aggiorna tutto», finché non ne esce una più nuova; «Annulla salto» la
+  riporta. Gli aggiornamenti obbligatori non si possono saltare.
+- **Altre versioni**: nella scheda si può installare una delle ultime cinque versioni di un'app (launcher compresi),
+  con note e dimensione. Per tornare a una versione più vecchia serve l'auto ferma in P; se Android non permette di
+  tenere i dati, lo store chiede prima di disinstallare. Per il launcher riattiva prima la home originale MG.
+- Le versioni sconsigliate non compaiono mai.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -309,6 +312,8 @@ computer. You install it once, like a normal app; from then on the other apps ar
   ones and the store pauses the automatic check and notifications until it ends. Below is the list of installed apps:
   those marked *turn on in the app* must be set to workshop mode by hand.
 - **Icons that follow the theme**: light by day and dark at night (icons of apps by other authors stay as they are).
+- **Skip this version** and **Other versions** in each app's details: stay on the version you prefer, or install one
+  of the last five (going back needs the car stopped in P).
 
 ### How access works
 
@@ -323,7 +328,7 @@ the APK from the [`releases/`](releases/) folder. It installs like a normal app,
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.4.6.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.4.7.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -336,7 +341,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.4.6.apk
+adb install -r -f MG4Store-0.4.7.apk
 ```
 
 ### Updates
@@ -403,13 +408,14 @@ Even just **€2** is a precious help to keep developing and testing new version
 
 ### Changelog
 
-#### 0.4.6
-- **Workshop mode for all apps**: a button in Settings → System turns it on for 1, 3 or 7 days in all the MG4 apps
-  that support it; below, the list of installed apps shows which ones follow it and which must be set by hand. Until
-  it ends the store doesn't check for updates by itself and sends no notifications (manual updates still work).
-- **Icons that follow the theme**: light icons of the MG4 apps with the light theme, dark ones with the dark theme.
-- **What's new after updating**: the first time the store opens after an update it shows what's new.
-- Apps by other authors say «not one of the ernestomicco2026-cell apps», as a plain «Good to know» entry.
+#### 0.4.7
+- **Skip this version**: the details of an app with an update have a button to skip that version. It is no longer
+  installed, not even by «Update all», until a newer one comes out; «Undo skip» brings it back. Mandatory updates
+  can't be skipped.
+- **Other versions**: from the details you can install one of an app's last five versions (launchers included), with
+  notes and size. Going back to an older version needs the car stopped in P; if Android doesn't allow keeping the
+  data, the store asks before uninstalling. For the launcher it first turns the original MG home back on.
+- Versions marked as not recommended never show up.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 

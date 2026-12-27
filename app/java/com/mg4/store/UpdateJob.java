@@ -73,6 +73,7 @@ public final class UpdateJob extends JobService {
 
     private static void check(Context c) throws Exception {
         if (!Firmware.isMg4()) return;
+        if (!Avvio.sbloccato(c)) return;   // 0.4.7: niente preferenze prima dello sblocco (si riprova al giro dopo)
         // 0.4.6: officina comune attiva = niente controllo automatico e niente notifiche fino alla scadenza (a mano si
         // aggiorna ancora); alla scadenza la chiave torna a «0» e il controllo riprende da solo
         Diag.init(c);
@@ -96,6 +97,7 @@ public final class UpdateJob extends JobService {
         List<String> names = new ArrayList<>();
         List<String> keys = new ArrayList<>();
         List<Item> upd = new ArrayList<>();
+        Salta.load(c);   // 0.4.7: le versioni saltate non contano come aggiornamenti
         for (Item it : Item.parse(cat, fw, c.getPackageManager())) {
             if (it.state == Item.UPDATE) {
                 names.add(it.name);
