@@ -134,7 +134,7 @@
           "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.2.apk",
           "dimensione": 3618063,
           "sha256": "c076b2e7ab04aed7651d3fb7dbe8300eaf33b4fdc368394b382d68ad2d7fc148",
-          "note": "Novità Luce di stop sulla figura dell'auto quando l'auto recupera più di 2 kW (solo estetica, con «Luci e gomme» accesa) Ricerca delle stazioni FM tenendo premuti per mezzo secondo i tasti avanti e indietro del riquadro radio, tramite il servizio radio dell'auto; il tocco breve resta il salto di prima. DAB e preferiti non cambiano Opzione «Un solo player quando il grande è occupato» in Media e navigazione, spenta di serie: con una mappa nel pannello grande la musica resta solo nella barra in basso e la mappa usa tutto lo spazio «Solo parabrezza» nel giro della direzione dell'aria (sparisce se ",
+          "note": "Novità Luce di stop sulla figura dell'auto quando l'auto recupera più di 2 kW (solo estetica, con «Luci e gomme» accesa) Ricerca delle stazioni FM tenendo premuti per mezzo secondo i tasti avanti e indietro del riquadro radio, tramite il servizio radio dell'auto; il tocco breve resta il salto di prima. DAB e preferiti non cambiano Opzione «Un solo player quando il grande è occupato» in Media e navigazione, spenta di serie: con una mappa nel pannello grande la musica resta solo nella barra in basso e la mappa usa tutto lo spazio «Solo parabrezza» nel giro della direzione dell'aria (sparisce se",
           "file_origine": "releases/MG4Launcher-SWI132-1.0.2.apk",
           "blob": "6b3cc7e9aa16d0da6542dee88e285888fa8152c0"
         },
@@ -261,7 +261,7 @@
           "file": "apk/clima/versioni/MG4Clima-2.0.0.apk",
           "dimensione": 584985,
           "sha256": "a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
-          "note": "Tasti del volante e barra in alto: gestione riscritta. Il funzionamento non cambia. ---",
+          "note": "Tasti del volante e barra in alto: gestione riscritta. Il funzionamento non cambia.",
           "file_origine": "releases/MG4Clima-2.0.0.apk",
           "blob": "3fa318dfee8400cc4e8e8399c1497e5e35462077"
         }
@@ -311,7 +311,7 @@
           "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.21.apk",
           "dimensione": 13784071,
           "sha256": "cd03689d0646b3c260f2656bb31749ab4f659224f64557e0e564d060eef051aa",
-          "note": "In italiano senza pacchetto: la proposta di scaricarlo torna a ogni apertura e non si chiude più toccando fuori; se nessuna voce funziona, la scheda lo scrive invece di restare muta. «steering wheel heat» capito meglio in inglese; nuova voce *Licenze open source*. MG4 Voice ora è sotto GPL-3.0, con i sorgenti nella cartella `sorgenti/`.",
+          "note": "In italiano senza pacchetto: la proposta di scaricarlo torna a ogni apertura e non si chiude più toccando fuori; se nessuna voce funziona, la scheda lo scrive invece di restare muta. «steering wheel heat» capito meglio in inglese; nuova voce *Licenze open source*. MG4 Voice ora è sotto GPL-3.0, con i sorgenti nella cartella sorgenti/.",
           "file_origine": "releases/MG4Voice-1.0.0-beta.21.apk",
           "blob": "bb1c168ee4fd750aa5e5e9b215806cb41f3b76d6"
         },
@@ -346,29 +346,29 @@
     },
     {
       "id": "taskmanager",
-      "versione": "1.5.3",
+      "versione": "1.5.4",
       "file": "apk/taskmanager/MG4-TaskManager-system.apk",
-      "dimensione": 305123,
-      "sha256": "bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
-      "note": "<!-- lang:it --> ### 🇮🇹 Italiano La 1.5.1 e la 1.5.2 non sono mai uscite: questa versione le contiene tutte e due. - **Le app 360 non si chiudono più:** MG4 Vista e le altre app che sostituiscono la telecamera restano aperte anche con «Chiudi tutto», così in retromarcia la telecamera si apre sempre. Protette anche le app MG4 che lavorano in sottofondo (Clima, Radio, ADB, Voice, Store, Games) - **Aggiornamenti più sicuri:** prima di installare, l'app controlla che il file scaricato sia proprio quello pubblicato; se non lo è, lo scarta - **Log:** ora partono davvero; se l'invio non riesce, l'app",
+      "dimensione": 329838,
+      "sha256": "9697f92749c497b5332538995adc232c9d9b928c9cf82a00bba24cbf9a3604f4",
+      "note": "<!-- lang:it --> ### 🇮🇹 Italiano - **Modalità officina comune:** in Impostazioni → Sistema un solo comando la accende (1, 3 o 7 giorni) e la spegne per tutte le app MG4. In officina il Task Manager lascia il tasto al volante all'auto e non propone aggiornamenti; alla fine riprende da solo - **Tema dal launcher:** con MG4 Launcher il tema giorno/notte cambia nello stesso momento, senza riaprire l'app - **Log:** dopo un errore di rete l'invio riprende da solo, anche dopo aver spento l'auto - **MG4 Store:** una versione saltata non viene più proposta - «Disinstalla» in rosso, come nelle altre app",
       "edizioni": [
         {
           "nome": "sistema",
           "file": "apk/taskmanager/MG4-TaskManager-system.apk",
-          "dimensione": 305123,
-          "sha256": "bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
+          "dimensione": 329838,
+          "sha256": "9697f92749c497b5332538995adc232c9d9b928c9cf82a00bba24cbf9a3604f4",
           "certificato": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"
         },
         {
           "nome": "normale",
           "file": "apk/taskmanager/MG4-TaskManager.apk",
-          "dimensione": 304980,
-          "sha256": "137d5fde2fe0b6d3a1220fb8fe43ace80bfac830d18fe1c44abc341790d4fa5e",
+          "dimensione": 329696,
+          "sha256": "c6f895215a6e84fd35aa892f515576e9dd4508262c1e2d10d5c49b8480cdfb20",
           "certificato": "cc8234f82141be33f71db7898dc11349a97ccca1162392db3bc500a136876242"
         }
       ],
       "pacchetto": "it.mg4.taskmanager",
-      "codice_versione": 10503,
+      "codice_versione": 10504,
       "nome": "MG4 Task Manager",
       "per": [
         "SWI68",
@@ -377,13 +377,13 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/mg4-taskmanager",
-      "icona": "icone/taskmanager.png",
-      "icona_da": "apk:bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322",
-      "icona_sha": "93925c69ccf86e0e",
       "autore": "ernestomicco2026-cell",
+      "icona": "icone/taskmanager.png",
+      "icona_da": "apk:9697f92749c497b5332538995adc232c9d9b928c9cf82a00bba24cbf9a3604f4",
+      "icona_sha": "93925c69ccf86e0e",
       "icona_giorno": "icone/taskmanager-giorno.png",
       "icona_giorno_sha": "a4e87cdb8f5a4ff9",
-      "icona_giorno_da": "apk:bf0d7549f3a81c68bd34139d9b8ffe95192400e176c6b6c4ad3d2e11b3598322"
+      "icona_giorno_da": "apk:9697f92749c497b5332538995adc232c9d9b928c9cf82a00bba24cbf9a3604f4"
     },
     {
       "id": "games",
@@ -436,7 +436,7 @@
           "file": "apk/browser/versioni/MG4Browser-0.3.5.apk",
           "dimensione": 351805,
           "sha256": "3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a",
-          "note": "Nuova voce Usa il browser in marcia in Video e schermo, spenta di serie: con un avviso da confermare, in marcia la pagina resta usabile con un banner in alto. I video in marcia restano fermi. Modalità officina in Sistema (1, 3 o 7 giorni), anche insieme a quella di MG4 Store. Finestra delle novità dopo un aggiornamento. Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md). ---",
+          "note": "Nuova voce Usa il browser in marcia in Video e schermo, spenta di serie: con un avviso da confermare, in marcia la pagina resta usabile con un banner in alto. I video in marcia restano fermi. Modalità officina in Sistema (1, 3 o 7 giorni), anche insieme a quella di MG4 Store. Finestra delle novità dopo un aggiornamento. Le versioni precedenti sono in CHANGELOG.md.",
           "file_origine": "releases/MG4Browser-0.3.5.apk",
           "blob": "af3ffece3bd06068332d19a43bfde128b4f1534c"
         },
@@ -445,7 +445,7 @@
           "file": "apk/browser/versioni/MG4Browser-0.3.4.apk",
           "dimensione": 327159,
           "sha256": "64ed2a4d8e9861f010750bb5162164ad1c26eeee1b7afe8b3f03603bb61f4df4",
-          "note": "Il download del motore web riprova da solo anche gli errori 403 e 404 del server, fino a 6 tentativi per pezzo. X per chiudere menu, pannelli e impostazioni uguale a tutte le app MG4; nelle impostazioni la X sta a destra del titolo. Voce Licenza in Sistema: GPL-3.0 o successive, con il testo completo e le parti di terzi, anche senza internet. Icona chiara per il tema giorno, letta da launcher, Store e Task Manager. Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md). ---",
+          "note": "Il download del motore web riprova da solo anche gli errori 403 e 404 del server, fino a 6 tentativi per pezzo. X per chiudere menu, pannelli e impostazioni uguale a tutte le app MG4; nelle impostazioni la X sta a destra del titolo. Voce Licenza in Sistema: GPL-3.0 o successive, con il testo completo e le parti di terzi, anche senza internet. Icona chiara per il tema giorno, letta da launcher, Store e Task Manager. Le versioni precedenti sono in CHANGELOG.md.",
           "file_origine": "releases/MG4Browser-0.3.4.apk",
           "blob": "425f8c95a42e56ed479be28a3007352b73a69826"
         },
@@ -584,7 +584,7 @@
           "file": "apk/radio/versioni/MG4Radio-0.1.10.apk",
           "dimensione": 313530,
           "sha256": "2914ce730a76d8e31e7cb0492a9ee95b2fe849864e3e567bc9e2cdcc94a94ba3",
-          "note": "Correzioni «Correggi la radio originale» diceva «Non disponibile per la tua versione» su tutte le auto: l'elenco delle correzioni stava in un repository privato, che l'auto non riesce a leggere. Ora l'elenco e le correzioni stanno nella cartella `radiofix/` di questo repository, che è pubblico. Versioni precedenti: [CHANGELOG.md](CHANGELOG.md). ---",
+          "note": "Correzioni «Correggi la radio originale» diceva «Non disponibile per la tua versione» su tutte le auto: l'elenco delle correzioni stava in un repository privato, che l'auto non riesce a leggere. Ora l'elenco e le correzioni stanno nella cartella radiofix/ di questo repository, che è pubblico. Versioni precedenti: CHANGELOG.md.",
           "file_origine": "releases/MG4Radio-0.1.10.apk",
           "blob": "16f7422167b39f4f2034c7b1ba103e06b565d0b2"
         },
@@ -602,7 +602,7 @@
           "file": "apk/radio/versioni/MG4Radio-0.1.8.apk",
           "dimensione": 264378,
           "sha256": "6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
-          "note": "Corretto l'arresto all'accensione dell'auto della 0.1.7: all'avvio, prima che il sistema sbloccasse la memoria dell'utente, l'app leggeva le impostazioni della modalità officina e si chiudeva. Ora officina, Novità e tema stanno nella memoria disponibile fin dall'accensione (quelle già salvate si spostano da sole, una volta). Cartella comune, loghi, aggiornamenti automatici e verifica partono solo dopo lo sblocco, e prima dello sblocco MG4 Radio non si apre al posto dell'originale. La pausa ricordata all'accensione funziona come prima. Nuova verifica `verifica.avvioBloccato`; la riga `radio.avv",
+          "note": "Corretto l'arresto all'accensione dell'auto della 0.1.7: all'avvio, prima che il sistema sbloccasse la memoria dell'utente, l'app leggeva le impostazioni della modalità officina e si chiudeva. Ora officina, Novità e tema stanno nella memoria disponibile fin dall'accensione (quelle già salvate si spostano da sole, una volta). Cartella comune, loghi, aggiornamenti automatici e verifica partono solo dopo lo sblocco, e prima dello sblocco MG4 Radio non si apre al posto dell'originale. La pausa ricordata all'accensione funziona come prima. Nuova verifica verifica.avvioBloccato; la riga radio.avv",
           "file_origine": "releases/MG4Radio-0.1.8.apk",
           "blob": "84c9e020de40c8faee64ff44d8d355917469bce3"
         },
@@ -611,7 +611,7 @@
           "file": "apk/radio/versioni/MG4Radio-0.1.6.apk",
           "dimensione": 239802,
           "sha256": "35b367b0f323d61e346c287197b10b2ed8667f8db3939c502077e0ce0b76ff87",
-          "note": "Copyright con il nome dell'account: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non compaia nel codice e nei testi. Voce Licenza mai vuota: su alcune auto i controlli fatti senza aprire la schermata trovavano i testi non ancora pronti e la voce Licenza risultava senza titolo. Ora i testi si preparano sempre, e se un testo manca nella lingua scelta si usa l'inglese, poi l'italiano. Con una lingua dell'auto non tradotta (per esempio olandese) l'app ",
+          "note": "Copyright con il nome dell'account: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non compaia nel codice e nei testi. Voce Licenza mai vuota: su alcune auto i controlli fatti senza aprire la schermata trovavano i testi non ancora pronti e la voce Licenza risultava senza titolo. Ora i testi si preparano sempre, e se un testo manca nella lingua scelta si usa l'inglese, poi l'italiano. Con una lingua dell'auto non tradotta (per esempio olandese) l'app",
           "file_origine": "releases/MG4Radio-0.1.6.apk",
           "blob": "9bbc8ad67e15962bcc76c713b6e697a669cc8f0f"
         },
@@ -687,7 +687,7 @@
           "file": "apk/adb/versioni/MG4ADB-0.1.3.apk",
           "dimensione": 185855,
           "sha256": "e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
-          "note": "ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555. Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore. Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4. Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet. Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager. Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md). ---",
+          "note": "ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555. Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore. Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4. Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet. Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager. Le versioni precedenti sono in CHANGELOG.md.",
           "file_origine": "releases/MG4ADB-0.1.3.apk",
           "blob": "7dc5e69e4d87434e62e93a85057d3fd9ec314be2"
         },
@@ -726,7 +726,7 @@
       "file": "apk/jamakr4-360/MG4-360-Camera-App-v0.8.14-release.apk",
       "dimensione": 13289823,
       "sha256": "4cf28c30eae32307096e33d9d81a206f25a28c57df75686eda3f725013521035",
-      "note": "- New parking views: The main screen’s left panel now offers four wheel close-ups (Wheels) or two tall side-camera views (Sides). The selected view is saved. - New “Parking” settings section: Contains wheel alignment options and the existing safety-warning toggle. Previously saved settings are preserved. - Wheel-view alignment: Front and rear axle views can be aligned independently. Tile size, image centre and scale remain fixed. Both options are disabled by default. - Highlight missing areas: Optional diagonal hatching marks areas outside the camera image. These areas remain black by default. App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta. App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
+      "note": "- New parking views: The main screen’s left panel now offers four wheel close-ups (Wheels) or two tall side-camera views (Sides). The selected view is saved. - New “Parking” settings section: Contains wheel alignment options and the existing safety-warning toggle. Previously saved settings are preserved. - Wheel-view alignment: Front and rear axle views can be aligned independently. Tile size, image centre and scale remain fixed. Both options are disabled by default. - Highlight missing areas: Optional diagonal hatching marks areas outside the camera image. These areas remain black by default. App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la telecamera originale può restare spenta.",
       "pacchetto": "com.drivehub.kamera",
       "codice_versione": 43,
       "nome": "MG4 360 Camera App",
@@ -745,13 +745,13 @@
     },
     {
       "id": "store",
-      "versione": "0.4.7",
-      "file": "apk/store/MG4Store-0.4.7.apk",
-      "dimensione": 231265,
-      "sha256": "6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8",
-      "note": "«Salta questa versione» nella scheda di ogni app; «Altre versioni» con le ultime cinque versioni (per tornare indietro serve l'auto ferma in P); versioni sconsigliate mai mostrate.",
+      "versione": "0.4.8",
+      "file": "apk/store/MG4Store-0.4.8.apk",
+      "dimensione": 239457,
+      "sha256": "b8559e587352a27fe5d164f1215a9d5f910e2efd510325cf745079ecf7b057d6",
+      "note": "Modalità officina comune a tutte le app MG4 (si accende da qualunque app, lo Store mostra chi l'ha accesa e intanto non installa niente); con MG4 Launcher il tema giorno/notte cambia insieme al launcher.",
       "pacchetto": "com.mg4.store",
-      "codice_versione": 16,
+      "codice_versione": 17,
       "nome": "Store",
       "per": [
         "SWI68",
@@ -762,6 +762,15 @@
       "repo": "ernestomicco2026-cell/Store",
       "autore": "ernestomicco2026-cell",
       "versioni": [
+        {
+          "versione": "0.4.8",
+          "file": "apk/store/versioni/MG4Store-0.4.8.apk",
+          "dimensione": 239457,
+          "sha256": "b8559e587352a27fe5d164f1215a9d5f910e2efd510325cf745079ecf7b057d6",
+          "note": "Novità Modalità officina comune a tutte le app MG4: c'è una sola officina, che si accende e si spegne da qualunque app MG4. Il riquadro in Impostazioni → Sistema mostra chi l'ha accesa, fino a quando e quali app la seguono. Mentre è attiva lo store non installa e non propone niente; alla fine gli aggiornamenti rimandati ripartono da soli Tema dal launcher: con MG4 Launcher il tema giorno/notte dello store cambia insieme al launcher, senza riaprirsi. In Aspetto e lingua al posto della scelta del tema c'è la riga «Il tema segue MG4 Launcher»; la scelta fatta resta salvata Correzioni Catalogo: l'",
+          "file_origine": "releases/MG4Store-0.4.8.apk",
+          "blob": "175040f68a98e46ec9f8b4240a7cc2e82c477477"
+        },
         {
           "versione": "0.4.7",
           "file": "apk/store/versioni/MG4Store-0.4.7.apk",
@@ -797,23 +806,14 @@
           "note": "Controllo dell'APK prima di installare: lo store confronta dimensione e sha256 di ogni app scaricata (Store compreso) con quelli del catalogo. Se non sono uguali non la installa e mostra il codice APP-3. MG4 Vista tolta dallo store: prima di disinstallarla lo store fa rimettere a posto la telecamera originale, così in retromarcia si apre di nuovo anche senza il launcher. Compilazione più semplice: gli strumenti mancanti si scaricano da soli, con controllo.",
           "file_origine": "releases/MG4Store-0.4.4.apk",
           "blob": "62d05ab1dc736987396ae6eda0d066ecbb2c233a"
-        },
-        {
-          "versione": "0.4.3",
-          "file": "apk/store/versioni/MG4Store-0.4.3.apk",
-          "dimensione": 136916,
-          "sha256": "e70205c5d4981f02878c626ba4757321e901c1d70b7c7cb213257349ace57ef7",
-          "note": "Avviso ALPHA più chiaro: prima di installare un'app ALPHA compare un riquadro giallo con il triangolo di pericolo. Dice che l'app è ancora in sviluppo, che può essere pericolosa da usare e che non va usata durante la guida.",
-          "file_origine": "releases/MG4Store-0.4.3.apk",
-          "blob": "c4cc9c7bc59cce31e33d78cd4fa4f46791cd6294"
         }
       ],
       "icona": "icone/store.png",
-      "icona_da": "apk:6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8",
+      "icona_da": "apk:b8559e587352a27fe5d164f1215a9d5f910e2efd510325cf745079ecf7b057d6",
       "icona_sha": "fd2dcae8c798902e",
       "icona_giorno": "icone/store-giorno.png",
       "icona_giorno_sha": "b0cd5b0fea49f27e",
-      "icona_giorno_da": "apk:6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8"
+      "icona_giorno_da": "apk:b8559e587352a27fe5d164f1215a9d5f910e2efd510325cf745079ecf7b057d6"
     }
   ]
 }
