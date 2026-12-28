@@ -221,13 +221,13 @@
     },
     {
       "id": "clima",
-      "versione": "2.0.2",
-      "file": "apk/clima/MG4Clima-2.0.2.apk",
-      "dimensione": 741132,
-      "sha256": "eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
-      "note": "Tema giorno/notte che segue sempre MG4 Launcher; cruscotto realistico anche chiaro; frecce della temperatura sempre colorate; officina comune con MG4 Store; novità al centro; nuove icone del ricircolo; correzioni della disinstallazione e della voce Licenza.",
+      "versione": "2.0.3",
+      "file": "apk/clima/MG4Clima-2.0.3.apk",
+      "dimensione": 749324,
+      "sha256": "29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
+      "note": "Il tema segue MG4 Launcher anche quando cambia mentre Clima è aperto; modalità officina unica per tutte le app MG4, attivabile da Clima; rispetta «Salta questa versione» di MG4 Store.",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 202,
+      "codice_versione": 203,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -238,6 +238,15 @@
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "autore": "ernestomicco2026-cell",
       "versioni": [
+        {
+          "versione": "2.0.3",
+          "file": "apk/clima/versioni/MG4Clima-2.0.3.apk",
+          "dimensione": 749324,
+          "sha256": "29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
+          "note": "Novità Tema: segue MG4 Launcher anche quando cambia mentre Clima è aperto; con il launcher la scelta del tema lascia il posto alla riga «Il tema segue MG4 Launcher». Modalità officina: una sola per tutte le app MG4, si attiva e si termina anche da Clima; in officina torna il clima originale. L'officina di Clima già attiva passa da sola in quella comune. MG4 Store: la versione saltata con «Salta questa versione» non viene proposta. Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4Clima-2.0.3.apk",
+          "blob": "f92b98103435e944a0e9093ed8b833f9dcb7f182"
+        },
         {
           "versione": "2.0.2",
           "file": "apk/clima/versioni/MG4Clima-2.0.2.apk",
@@ -267,11 +276,11 @@
         }
       ],
       "icona": "icone/clima.png",
-      "icona_da": "apk:eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
+      "icona_da": "apk:29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
       "icona_sha": "1847de41956aabac",
       "icona_giorno": "icone/clima-giorno.png",
       "icona_giorno_sha": "6051fd8f016cf2a5",
-      "icona_giorno_da": "apk:eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d"
+      "icona_giorno_da": "apk:29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34"
     },
     {
       "id": "voice",
@@ -413,13 +422,13 @@
     },
     {
       "id": "browser",
-      "versione": "0.3.5",
-      "file": "apk/browser/MG4Browser-0.3.5.apk",
-      "dimensione": 351805,
-      "sha256": "3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a",
-      "note": "Voce «Usa il browser in marcia», spenta di serie e con avviso (i video in marcia restano fermi), modalità officina e finestra delle novità. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
+      "versione": "0.3.6",
+      "file": "apk/browser/MG4Browser-0.3.6.apk",
+      "dimensione": 355901,
+      "sha256": "8e2465887f9037c69880d0330b36b32598a464316fff3c8c8baacd2aa9015cb3",
+      "note": "Officina comune a tutte le app MG4 e tema giorno/notte che segue MG4 Launcher. Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
       "pacchetto": "com.mg4.browser",
-      "codice_versione": 8,
+      "codice_versione": 9,
       "nome": "MG4 Browser",
       "per": [
         "SWI68",
@@ -431,6 +440,15 @@
       "autore": "ernestomicco2026-cell",
       "avviso": "Al primo avvio aggiorna il motore web dell'auto (WebView 66 -> 138, circa 240 MB, una volta sola): meglio ad auto ferma e con una buona connessione. Dopo l'aggiornamento conviene riavviare l'infotainment.",
       "versioni": [
+        {
+          "versione": "0.3.6",
+          "file": "apk/browser/versioni/MG4Browser-0.3.6.apk",
+          "dimensione": 355901,
+          "sha256": "8e2465887f9037c69880d0330b36b32598a464316fff3c8c8baacd2aa9015cb3",
+          "note": "Novità Modalità officina comune a tutte le app MG4, in Sistema: si accende e si spegne da qualunque app MG4. In officina il browser non aggiorna il motore web e non mostra finestre. Al posto della vecchia officina del browser. Tema dal launcher: con MG4 Launcher il browser passa da giorno a notte insieme al launcher; in Aspetto e lingua c'è la riga «Il tema segue MG4 Launcher». Le pagine web non cambiano. Correzioni Il banner «In marcia» e il velo «Auto in movimento» restano visibili anche dopo un cambio di tema o di lingua. Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4Browser-0.3.6.apk",
+          "blob": "b5582ef1647d9eab1e6a8c6773f3e652a1ea980a"
+        },
         {
           "versione": "0.3.5",
           "file": "apk/browser/versioni/MG4Browser-0.3.5.apk",
@@ -466,33 +484,24 @@
           "note": "La WebView e gli aggiornamenti si scaricano da soli solo in Wi-Fi; con i dati dell'auto chiede prima. Icona nuova come le altre app MG4.",
           "file_origine": "releases/MG4Browser-0.3.2.apk",
           "blob": "ffeb089201d8a2ebe3e2d699afbf846a9d481323"
-        },
-        {
-          "versione": "0.3.1",
-          "file": "apk/browser/versioni/MG4Browser-0.3.1.apk",
-          "dimensione": 219697,
-          "sha256": "a178cb70cae076340e9b71e9b0e39692cd5b994ee8a25916052bdca7b477c1d0",
-          "note": "Aggiornamento del motore web più robusto sulle reti lente: ogni pezzo si riprova da solo fino a 5 volte, riprendendo dal punto in cui si era fermato quando il server lo permette; intanto si può continuare a navigare. Elenco del blocco pubblicità: senza rete una sola riga di log al giorno.",
-          "file_origine": "releases/MG4Browser-0.3.1.apk",
-          "blob": "e2524ce67ad352d1b2d141329ba2a84206bb465b"
         }
       ],
       "icona": "icone/browser.png",
-      "icona_da": "apk:3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a",
+      "icona_da": "apk:8e2465887f9037c69880d0330b36b32598a464316fff3c8c8baacd2aa9015cb3",
       "icona_sha": "93cff13a7941f247",
       "icona_giorno": "icone/browser-giorno.png",
       "icona_giorno_sha": "bc734dd3731db09d",
-      "icona_giorno_da": "apk:3f769ee00272579c52b10a8c3de0667174ad6673fbdb53ec0e4f59421647ef9a"
+      "icona_giorno_da": "apk:8e2465887f9037c69880d0330b36b32598a464316fff3c8c8baacd2aa9015cb3"
     },
     {
       "id": "energy",
-      "versione": "0.2.6",
-      "file": "apk/energy/MG4Energia-0.2.6.apk",
-      "dimensione": 386697,
-      "sha256": "d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
-      "note": "ABRP: dati dal vivo (Impostazioni → Collegamenti). Ricariche ad auto spenta con stima invece di «parziale». Consumi giusti sulla SWI132. Tasto «Sblocca connettore». Modalità officina; «Disinstalla» funziona anche sulla SWI133.",
+      "versione": "0.2.7",
+      "file": "apk/energy/MG4Energia-0.2.7.apk",
+      "dimensione": 415369,
+      "sha256": "c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88",
+      "note": "Viaggi: consumo, recupero e grafico di ogni viaggio (Statistiche → Viaggi). Statistiche più precise sulle MG4 MY23 e MY24. Modalità officina comune a tutte le app MG4. Il tema segue MG4 Launcher. Versione saltata in MG4 Store non più proposta.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 17,
+      "codice_versione": 18,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -502,13 +511,16 @@
       ],
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "autore": "ernestomicco2026-cell",
-      "icona": "icone/energy.png",
-      "icona_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
-      "icona_sha": "e843dfe57e7da2b7",
-      "icona_giorno": "icone/energy-giorno.png",
-      "icona_giorno_sha": "34a6b6fbfc6c93c8",
-      "icona_giorno_da": "apk:d4196569c58d8952191695a439c7172186a318c19aa12ab0efa20db6dbf77cff",
       "versioni": [
+        {
+          "versione": "0.2.7",
+          "file": "apk/energy/versioni/MG4Energia-0.2.7.apk",
+          "dimensione": 415369,
+          "sha256": "c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88",
+          "note": "Novità Viaggi (Statistiche → Viaggi): ogni viaggio con durata, km, kWh usati e recuperati, media e batteria usata; grafico del consumo con il recupero sotto lo zero; medie per giorno, settimana e mese Modalità officina comune a tutte le app MG4: si accende e si termina anche da MG4 Energia (Impostazioni → Sistema) Il tema giorno e notte segue MG4 Launcher; in Aspetto e lingua c'è la riga «Il tema segue MG4 Launcher» Una versione saltata in MG4 Store non viene più proposta (gli aggiornamenti obbligatori restano) Correzioni Statistiche più precise sulle MG4 MY23 e MY24 (SWI69 e SWI132): l'auto d",
+          "file_origine": "releases/MG4Energia-0.2.7.apk",
+          "blob": "0662c20e1d5f75adb67311ca9e040defe2c16129"
+        },
         {
           "versione": "0.2.6",
           "file": "apk/energy/versioni/MG4Energia-0.2.6.apk",
@@ -544,17 +556,14 @@
           "note": "Consumi: il consumo medio resta sempre visibile anche in marcia; è la media degli ultimi valori, la stessa del grafico.",
           "file_origine": "releases/MG4Energia-0.2.3.apk",
           "blob": "4cbdb2293996cabed6e759d06bb349d9008f4926"
-        },
-        {
-          "versione": "0.2.2",
-          "file": "apk/energy/versioni/MG4Energia-0.2.2.apk",
-          "dimensione": 296455,
-          "sha256": "7fd7daa0c292b693678782c12dca6a77791715629d4b4f5b13fcfdfdf0decc86",
-          "note": "Animazione di ricarica: segue anche i cerchi dell'auto (16\" nero, 17\" Aero, 18\" Luxury, 18\" XPower), presi dal launcher MG4 o dalla nuova voce «Cerchi» in Aspetto e lingua. Ricarica programmata: gli orari di inizio e fine vengono confermati anche quando l'auto risponde in ritardo. Ricarica programmata: un orario cambiato mentre è in corso un altro comando non va più perso. Icona: chiara con il tema giorno, scura con il tema notte.",
-          "file_origine": "releases/MG4Energia-0.2.2.apk",
-          "blob": "9c48edb3ee3a966e681a13851b5bd957ab91b57f"
         }
-      ]
+      ],
+      "icona": "icone/energy.png",
+      "icona_da": "apk:c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88",
+      "icona_sha": "e843dfe57e7da2b7",
+      "icona_giorno": "icone/energy-giorno.png",
+      "icona_giorno_sha": "34a6b6fbfc6c93c8",
+      "icona_giorno_da": "apk:c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88"
     },
     {
       "id": "radio",
@@ -658,13 +667,13 @@
     },
     {
       "id": "adb",
-      "versione": "0.1.3",
-      "file": "apk/adb/MG4ADB-0.1.3.apk",
-      "dimensione": 185855,
-      "sha256": "e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
-      "note": "ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555. Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore. Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4. Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet. Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager.",
+      "versione": "0.1.4",
+      "file": "apk/adb/MG4ADB-0.1.4.apk",
+      "dimensione": 206335,
+      "sha256": "881a0912d22a94da84e17815a3fd1cdb628ea998d198f664e2731cb5cc66a79f",
+      "note": "Officina comune: in modalità officina il debug USB e Wi-Fi si spegne e non si riaccende da solo. Tema: segue MG4 Launcher quando è installato.",
       "pacchetto": "com.mg4.adb",
-      "codice_versione": 4,
+      "codice_versione": 5,
       "nome": "MG4 ADB",
       "per": [
         "SWI68",
@@ -673,15 +682,18 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/MG4-ADB",
-      "alpha": true,
-      "icona": "icone/adb.png",
-      "icona_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
-      "icona_sha": "b9d36040e45b28b6",
       "autore": "ernestomicco2026-cell",
-      "icona_giorno": "icone/adb-giorno.png",
-      "icona_giorno_sha": "e89ecf4db6cb5527",
-      "icona_giorno_da": "apk:e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
+      "alpha": true,
       "versioni": [
+        {
+          "versione": "0.1.4",
+          "file": "apk/adb/versioni/MG4ADB-0.1.4.apk",
+          "dimensione": 206335,
+          "sha256": "881a0912d22a94da84e17815a3fd1cdb628ea998d198f664e2731cb5cc66a79f",
+          "note": "Officina comune: in modalità officina il debug USB e Wi-Fi si spegne e non si riaccende da solo. Tema: segue MG4 Launcher quando è installato. Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4ADB-0.1.4.apk",
+          "blob": "67a36f78c08140c2350552bbe25123ea6efc3621"
+        },
         {
           "versione": "0.1.3",
           "file": "apk/adb/versioni/MG4ADB-0.1.3.apk",
@@ -718,7 +730,13 @@
           "file_origine": "releases/MG4ADB-0.1.0.apk",
           "blob": "9093b9327351d25c21c32501dd551d779434d4e6"
         }
-      ]
+      ],
+      "icona": "icone/adb.png",
+      "icona_da": "apk:881a0912d22a94da84e17815a3fd1cdb628ea998d198f664e2731cb5cc66a79f",
+      "icona_sha": "b9d36040e45b28b6",
+      "icona_giorno": "icone/adb-giorno.png",
+      "icona_giorno_sha": "e89ecf4db6cb5527",
+      "icona_giorno_da": "apk:881a0912d22a94da84e17815a3fd1cdb628ea998d198f664e2731cb5cc66a79f"
     },
     {
       "id": "jamakr4-360",
