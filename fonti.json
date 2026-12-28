@@ -108,14 +108,14 @@
       "nome": "MG4 Games",
       "repo": "",
       "tipo": "locale",
-      "versione": "0.7.6",
+      "versione": "1.0.0",
       "per": [
         "SWI68",
         "SWI69",
         "SWI132",
         "SWI133"
       ],
-      "note": "Solo ad auto ferma: su SWI69 e SWI132 marcia e velocità dal CarService; avviso chiaro se l'auto non dà dati. X e ingranaggio nel formato comune MG4, voce Licenza, icona chiara per il tema giorno."
+      "note": "MG4 Games esce dalla beta. Impostazioni in cinque sezioni, record e «Continua a giocare», salvataggi negli emulatori, Sokoban e Reversi nel catalogo, pad e volante rifiniti, officina comune e tema dal launcher."
     },
     {
       "id": "browser",
