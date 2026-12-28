@@ -558,13 +558,13 @@
     },
     {
       "id": "radio",
-      "versione": "0.1.9",
-      "file": "apk/radio/MG4Radio-0.1.9.apk",
+      "versione": "0.1.10",
+      "file": "apk/radio/MG4Radio-0.1.10.apk",
       "dimensione": 313530,
-      "sha256": "bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
-      "note": "BETA. Correggi la radio originale (Radio Fix dalle impostazioni), collegamento con MG4 Launcher, officina unica per tutte le app MG4, tema dal launcher.",
+      "sha256": "2914ce730a76d8e31e7cb0492a9ee95b2fe849864e3e567bc9e2cdcc94a94ba3",
+      "note": "BETA. Correzione: «Correggi la radio originale» ora trova la correzione adatta alla tua auto.",
       "pacchetto": "com.mg4.radio",
-      "codice_versione": 10,
+      "codice_versione": 11,
       "nome": "MG4 Radio",
       "per": [
         "SWI68",
@@ -579,6 +579,15 @@
         "0.1.7"
       ],
       "versioni": [
+        {
+          "versione": "0.1.10",
+          "file": "apk/radio/versioni/MG4Radio-0.1.10.apk",
+          "dimensione": 313530,
+          "sha256": "2914ce730a76d8e31e7cb0492a9ee95b2fe849864e3e567bc9e2cdcc94a94ba3",
+          "note": "Correzioni «Correggi la radio originale» diceva «Non disponibile per la tua versione» su tutte le auto: l'elenco delle correzioni stava in un repository privato, che l'auto non riesce a leggere. Ora l'elenco e le correzioni stanno nella cartella `radiofix/` di questo repository, che è pubblico. Versioni precedenti: [CHANGELOG.md](CHANGELOG.md). ---",
+          "file_origine": "releases/MG4Radio-0.1.10.apk",
+          "blob": "16f7422167b39f4f2034c7b1ba103e06b565d0b2"
+        },
         {
           "versione": "0.1.9",
           "file": "apk/radio/versioni/MG4Radio-0.1.9.apk",
@@ -614,23 +623,14 @@
           "note": "Aggiornamenti senza internet: se l'auto ha la rete ma internet non risponde (nome non trovato, connessione rifiutata, tempo scaduto), il controllo dice «rinviato: senza internet» e riprova la volta dopo, invece di segnare un errore. L'errore resta solo per i problemi veri (risposta del server sbagliata, file non valido, firma o SHA-256 diversi). Nel log al massimo una riga al giorno per lo stesso motivo. X e ingranaggio come in tutte le app MG4: riquadri con angoli 22, ingranaggio 40×40 nel colore secondario, 16 di spazio tra ingranaggio e X. Licenza: nuova voce in Impostazioni → Sistema, sopr",
           "file_origine": "releases/MG4Radio-0.1.5.apk",
           "blob": "ef40e5a825b1561cfca6706d660cb439718aeed2"
-        },
-        {
-          "versione": "0.1.4",
-          "file": "apk/radio/versioni/MG4Radio-0.1.4.apk",
-          "dimensione": 211069,
-          "sha256": "704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
-          "note": "Cartella comune più robusta: se all'avvio la memoria non è pronta o la cartella `MG4` non si crea, MG4 Radio riprova da sola (dopo 30 secondi, dopo 2 minuti, poi all'apertura della schermata, al massimo 5 volte). Appena funziona, i preferiti e l'elenco DAB salvati nel frattempo nell'app si uniscono ai file comuni, così il launcher li vede. Compilazione più chiara: se manca la chiave di firma (`keys/platform.p12`, che non sta nel repository), `build.sh` si ferma subito e dice dove prenderla. Icona per tema chiaro e scuro: riquadro bianco con radio scura col tema chiaro, riquadro scuro con radio",
-          "file_origine": "releases/MG4Radio-0.1.4.apk",
-          "blob": "6fbda3cb3deca8a4c69f2769d214dee06771efc3"
         }
       ],
       "icona": "icone/radio.png",
-      "icona_da": "apk:bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
+      "icona_da": "apk:2914ce730a76d8e31e7cb0492a9ee95b2fe849864e3e567bc9e2cdcc94a94ba3",
       "icona_sha": "8d592b630bc45a1c",
       "icona_giorno": "icone/radio-giorno.png",
       "icona_giorno_sha": "6f4ca0f9820aaf53",
-      "icona_giorno_da": "apk:bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665"
+      "icona_giorno_da": "apk:2914ce730a76d8e31e7cb0492a9ee95b2fe849864e3e567bc9e2cdcc94a94ba3"
     },
     {
       "id": "studio-systemui",
