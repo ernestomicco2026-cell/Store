@@ -284,13 +284,13 @@
     },
     {
       "id": "voice",
-      "versione": "1.0.0-beta.22",
-      "file": "apk/voice/MG4Voice-1.0.0-beta.22.apk",
-      "dimensione": 13784071,
-      "sha256": "f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
+      "versione": "1.0.0-beta.23",
+      "file": "apk/voice/MG4Voice-1.0.0-beta.23.apk",
+      "dimensione": 13808647,
+      "sha256": "f74d850f385be157027d4810afee32b1f62ed9a133a7007ae914a37e8d049fdf",
       "note": "",
       "pacchetto": "com.mg4.voice",
-      "codice_versione": 122,
+      "codice_versione": 123,
       "nome": "MG4 Voice",
       "per": [
         "SWI68",
@@ -299,13 +299,18 @@
         "SWI133"
       ],
       "repo": "ernestomicco2026-cell/Mg4-Voice",
-      "beta": true,
-      "icona": "icone/voice.png",
-      "icona_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
-      "icona_sha": "b76a1fcddd321824",
       "autore": "ernestomicco2026-cell",
-      "icona_giorno_da": "apk:f6bdf5942461d48564fd4dc2c1e0af15f563dfecb6132a6128c79f17fd307b44",
+      "beta": true,
       "versioni": [
+        {
+          "versione": "1.0.0-beta.23",
+          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.23.apk",
+          "dimensione": 13808647,
+          "sha256": "f74d850f385be157027d4810afee32b1f62ed9a133a7007ae914a37e8d049fdf",
+          "note": "Modalità officina comune: accesa da una qualsiasi app MG4 (o da Impostazioni → Sistema), MG4 Voice smette di ascoltare, libera il microfono e ridà l'assistente originale; alla fine riprende da sola, solo se era accesa. Il tema segue MG4 Launcher (giorno e notte), con i colori di MG4 Voice.",
+          "file_origine": "releases/MG4Voice-1.0.0-beta.23.apk",
+          "blob": "30eb37372d8d37ca84c44a91f875c11b3e49fb18"
+        },
         {
           "versione": "1.0.0-beta.22",
           "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.22.apk",
@@ -341,17 +346,12 @@
           "note": "Se l'auto si spegneva mentre l'assistente caricava, alla riaccensione non crede più a un errore che non c'era: niente più voce di sistema al posto della sua e niente pacchetto della lingua cancellato per sbaglio. Nei log tecnici le frasi dette dopo «Ehi MG» che non sono comandi non si scrivono più per intero.",
           "file_origine": "releases/MG4Voice-1.0.0-beta.19.apk",
           "blob": "850660279e46fbead8bdff9a214419464bd74d7d"
-        },
-        {
-          "versione": "1.0.0-beta.18",
-          "file": "apk/voice/versioni/MG4Voice-1.0.0-beta.18.apk",
-          "dimensione": 13755335,
-          "sha256": "6ed8e7aa0ed578526d1b4546242dc6575569e8734dda75495f44932a3dcba17d",
-          "note": "Avvio più robusto: l'app si apre anche se manca il pacchetto della lingua e dice cosa manca; un pacchetto rovinato si riscarica su Wi-Fi. Inglese capito meglio (temperatura, clima, «climate on», numeri), allenamento che non si blocca, Disinstalla che funziona di nuovo.",
-          "file_origine": "releases/MG4Voice-1.0.0-beta.18.apk",
-          "blob": "b9adc7f09604b6e16df7ea5b315abd4bb6d91476"
         }
-      ]
+      ],
+      "icona": "icone/voice.png",
+      "icona_da": "apk:f74d850f385be157027d4810afee32b1f62ed9a133a7007ae914a37e8d049fdf",
+      "icona_sha": "b76a1fcddd321824",
+      "icona_giorno_da": "apk:f74d850f385be157027d4810afee32b1f62ed9a133a7007ae914a37e8d049fdf"
     },
     {
       "id": "taskmanager",
