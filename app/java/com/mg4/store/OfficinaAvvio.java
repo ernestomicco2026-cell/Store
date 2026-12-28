@@ -6,7 +6,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/** 0.4.6: all'avvio dell'auto, se la chiave dell'officina comune contiene un'ora già passata, la rimette a «0». */
+/**
+ * 0.4.6: all'avvio dell'auto, se la chiave dell'officina comune contiene un'ora già passata, la rimette a «0».
+ * 0.4.8: se è attiva, una riga al giorno nel log e l'allarme alla scadenza.
+ */
 public final class OfficinaAvvio extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
@@ -14,9 +17,10 @@ public final class OfficinaAvvio extends BroadcastReceiver {
         if (!Avvio.sbloccato(c)) return;   // 0.4.7: niente preferenze prima dello sblocco
         try {
             Diag.init(c);
-            if (!Officina.pulisciScaduta(c, "avvio dell'auto") && Officina.attiva(c)) {
-                Diag.line("officina.comune", "attiva all'avvio · fino a " + Officina.dataLog(Officina.fine(c)));
-            }
+            Officina.pulisciScaduta(c, "avvio dell'auto");
+            Officina.notaCambio(c, "avvio dell'auto");
+            Officina.rigaDelGiorno(c, "avvio dell'auto");
+            Officina.programmaFine(c);   // 0.4.8: allarme alla scadenza (gli allarmi non sopravvivono al riavvio)
         } catch (Throwable ignored) {
         }
     }

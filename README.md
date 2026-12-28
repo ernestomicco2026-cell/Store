@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Store-0.4.7.apk"><img alt="Scarica / Download 0.4.7" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.7-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Store-0.4.8.apk"><img alt="Scarica / Download 0.4.8" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.8-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -44,8 +44,8 @@
 <tr>
 <td width="50%" valign="top"><img src="screenshots/store-0.4.7-versioni-giorno.png" alt="Altre versioni di un'app con note e dimensione, tema giorno" width="100%"><br>
 <sub><b>Altre versioni</b>: le ultime cinque, con le note · <i><b>Other versions</b>: the last five, with notes</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/store-0.4.7-officina-notte.png" alt="Modalità officina per tutte le app attiva, con l'elenco delle app, tema notte" width="100%"><br>
-<sub><b>Officina per tutte le app</b>, con le app che la seguono · <i><b>Workshop mode for all apps</b>, with the apps that follow it</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/store-0.4.8-officina-notte.png" alt="Modalità officina comune a tutte le app MG4, accesa da un'altra app, con l'elenco delle app, tema notte" width="100%"><br>
+<sub><b>Officina comune</b>: chi l'ha accesa e le app che la seguono · <i><b>Shared workshop mode</b>: who turned it on and the apps that follow it</i></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="screenshots/store-0.4.7-novita-giorno.png" alt="Finestra delle novità al centro dopo un aggiornamento, tema giorno" width="100%"><br>
@@ -56,8 +56,8 @@
 <tr>
 <td width="50%" valign="top"><img src="screenshots/store-0.4.7-alpha-giorno.png" alt="Conferma prima di installare un'app ALPHA, tema giorno" width="100%"><br>
 <sub><b>App ALPHA</b>: conferma prima di installare · <i><b>ALPHA app</b>: confirmation before installing</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/store-0.4.7-impostazioni-notte.png" alt="Impostazioni, Aspetto e lingua, tema notte" width="100%"><br>
-<sub><b>Aspetto e lingua</b>: tema e 8 lingue · <i><b>Look and language</b>: theme and 8 languages</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/store-0.4.8-tema-notte.png" alt="Impostazioni, Aspetto e lingua: il tema segue MG4 Launcher, tema notte" width="100%"><br>
+<sub><b>Aspetto e lingua</b>: il tema segue MG4 Launcher, 8 lingue · <i><b>Look and language</b>: the theme follows MG4 Launcher, 8 languages</i></sub></td>
 </tr>
 </table>
 
@@ -101,9 +101,12 @@ computer. Si installa una volta sola, come una normale app; da lì in poi le alt
 - **Aggiorna tutto** quando ci sono versioni nuove, e una **notifica** ogni 6 ore anche con lo store chiuso.
 - **Salta questa versione** e **Altre versioni** nella scheda di ogni app: resti sulla versione che preferisci, oppure
   installi una delle ultime cinque (per tornare indietro serve l'auto ferma in P).
-- **Modalità officina per tutte le app**, per 1, 3 o 7 giorni, con l'elenco delle app che la seguono.
+- **Modalità officina (tutte le app MG4)**, per 1, 3 o 7 giorni: è una sola, comune a tutte le app, e si accende o
+  si spegne da qualunque app MG4. Lo store mostra chi l'ha accesa, fino a quando e quali app la seguono; intanto non
+  installa e non propone aggiornamenti.
 - **Home MG di riserva**: se il launcher viene tolto dal menu App di Android, lo store riaccende la home MG originale.
-- **8 lingue**, **tema** giorno, notte o come il launcher, **icone** chiare di giorno e scure di notte.
+- **8 lingue**, **tema** giorno, notte o come il launcher (con MG4 Launcher cambia insieme a lui), **icone** chiare di
+  giorno e scure di notte.
 - **Log e controllo funzioni** in *Impostazioni → Sistema*; la finestra delle **novità** dopo ogni aggiornamento.
 
 ### Come funziona l'accesso
@@ -120,7 +123,7 @@ cartella [`releases/`](releases/)) e installalo in uno di questi due modi.
 
 #### Metodo 1: da chiavetta USB (senza computer)
 
-1. Copia `MG4Store-0.4.7.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Store-0.4.8.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -133,7 +136,7 @@ Se l'installazione dà errore, usa il metodo 2.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Store-0.4.7.apk
+adb install -r -f MG4Store-0.4.8.apk
 ```
 
 ### Aggiornamenti
@@ -213,14 +216,13 @@ le nuove versioni. Lo sono anche una stella al repository o una segnalazione. Gr
 
 ### Versioni
 
-#### 0.4.7
+#### 0.4.8
 Novità
-- «Salta questa versione» nella scheda di un'app con un aggiornamento: quella versione non viene più installata, nemmeno da «Aggiorna tutto», finché non ne esce una più nuova; «Annulla salto» la riporta. Gli aggiornamenti obbligatori non si possono saltare
-- «Altre versioni» nella scheda: si può installare una delle ultime cinque versioni di un'app (launcher compresi), con note e dimensione. Per tornare a una versione più vecchia serve l'auto ferma in P; se Android non permette di tenere i dati, lo store chiede prima di disinstallare. Per il launcher riattiva prima la home originale MG
-- Le versioni sconsigliate non compaiono mai
+- Modalità officina comune a tutte le app MG4: c'è una sola officina, che si accende e si spegne da qualunque app MG4. Il riquadro in Impostazioni → Sistema mostra chi l'ha accesa, fino a quando e quali app la seguono. Mentre è attiva lo store non installa e non propone niente; alla fine gli aggiornamenti rimandati ripartono da soli
+- Tema dal launcher: con MG4 Launcher il tema giorno/notte dello store cambia insieme al launcher, senza riaprirsi. In Aspetto e lingua al posto della scelta del tema c'è la riga «Il tema segue MG4 Launcher»; la scelta fatta resta salvata
 
 Correzioni
-- Avvio: un controllo in più perché lo store non legga le sue impostazioni prima che l'auto abbia finito di avviarsi
+- Catalogo: l'avviso fisso di un'app non si ripete più due volte nelle note, e le note delle versioni non hanno più resti di formattazione
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -242,9 +244,12 @@ computer. You install it once, like a normal app; from then on the other apps ar
 - **Update all** when new versions are out, and a **notification** every 6 hours even with the store closed.
 - **Skip this version** and **Other versions** in each app's details: stay on the version you prefer, or install one
   of the last five (going back needs the car stopped in P).
-- **Workshop mode for all apps**, for 1, 3 or 7 days, with the list of apps that follow it.
+- **Workshop mode (all MG4 apps)**, for 1, 3 or 7 days: there is only one, shared by all apps, and any MG4 app can
+  turn it on or off. The store shows who turned it on, until when and which apps follow it; meanwhile it doesn't
+  install or offer updates.
 - **Spare MG home**: if the launcher is removed from the Android Apps menu, the store turns the original MG home back on.
-- **8 languages**, **theme** day, night or same as the launcher, **icons** light by day and dark at night.
+- **8 languages**, **theme** day, night or same as the launcher (with MG4 Launcher it changes together with it),
+  **icons** light by day and dark at night.
 - **Logs and function check** in *Settings → System*; the **what's new** window after each update.
 
 ### How access works
@@ -261,7 +266,7 @@ is in the [`releases/`](releases/) folder) and install it in one of these two wa
 
 #### Method 1: from a USB stick (no computer)
 
-1. Copy `MG4Store-0.4.7.apk` to a USB stick formatted **FAT32** or **exFAT**.
+1. Copy `MG4Store-0.4.8.apk` to a USB stick formatted **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source**
    for the file manager and go back.
@@ -274,7 +279,7 @@ If the installation fails, use method 2.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Store-0.4.7.apk
+adb install -r -f MG4Store-0.4.8.apk
 ```
 
 ### Updates
@@ -354,14 +359,13 @@ versions in the car. So are a star on the repository or a problem report. Thank 
 
 ### Changelog
 
-#### 0.4.7
+#### 0.4.8
 New
-- «Skip this version» in the details of an app with an update: that version is no longer installed, not even by «Update all», until a newer one comes out; «Undo skip» brings it back. Mandatory updates can't be skipped
-- «Other versions» in the details: you can install one of an app's last five versions (launchers included), with notes and size. Going back to an older version needs the car stopped in P; if Android doesn't allow keeping the data, the store asks before uninstalling. For the launcher it first turns the original MG home back on
-- Versions marked as not recommended never show up
+- Workshop mode shared by all MG4 apps: there is only one workshop mode, and any MG4 app can turn it on or off. The box in Settings → System shows who turned it on, until when and which apps follow it. While it is on, the store doesn't install or offer anything; at the end, the postponed updates start again by themselves
+- Theme from the launcher: with MG4 Launcher, the store's day/night theme changes together with the launcher, without reopening. In Look and language, the theme choice is replaced by the line «The theme follows MG4 Launcher»; your choice stays saved
 
 Fixes
-- Start-up: an extra check so the store doesn't read its settings before the car has finished starting up
+- Catalog: an app's fixed notice no longer appears twice in the notes, and version notes no longer contain formatting leftovers
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 

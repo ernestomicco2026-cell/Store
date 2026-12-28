@@ -199,6 +199,43 @@ public final class ProvaLogica {
         controlla("Store: senza ritorno con i dati non si disinstalla", new CambioVersione().fase1(st, sr) == CambioVersione.ERRORE
                 && new CambioVersione().fase2(st, sr) == CambioVersione.ERRORE, "");
 
+        // 0.4.8: officina comune di tutte le app (chi l'ha accesa, righe del log) e tema dal launcher
+        long fine = adesso + 3 * 86_400_000L;
+        controlla("mg4_officina_da: pacchetto valido", OfficinaRegole.da(" com.mg4.clima ").equals("com.mg4.clima"), "");
+        controlla("mg4_officina_da: vuota o strana = sconosciuta", OfficinaRegole.da("").isEmpty() && OfficinaRegole.da(null).isEmpty()
+                && OfficinaRegole.da("ciao mondo").isEmpty() && OfficinaRegole.da("1abc.x").isEmpty(), "");
+        String r1 = OfficinaRegole.rigaCambio(0, String.valueOf(fine), "com.mg4.clima", adesso);
+        controlla("log: accesa da un'altra app", r1 != null && r1.startsWith("accesa da com.mg4.clima fino al "), r1);
+        controlla("log: nessun cambio, nessuna riga", OfficinaRegole.rigaCambio(fine, String.valueOf(fine), "com.mg4.clima", adesso) == null, "");
+        String r2 = OfficinaRegole.rigaCambio(fine, "0", "com.mg4.radio", adesso);
+        controlla("log: Termina da un'altra app", "spenta (Termina da com.mg4.radio)".equals(r2), r2);
+        String r3 = OfficinaRegole.rigaCambio(adesso - 10, "0", "com.mg4.radio", adesso);
+        controlla("log: scaduta", "spenta (scaduta)".equals(r3), r3);
+        controlla("log: spenta e resta spenta", OfficinaRegole.rigaCambio(0, "", "", adesso) == null
+                && OfficinaRegole.rigaCambio(0, "0", "com.mg4.store", adesso) == null, "");
+        String r4 = OfficinaRegole.rigaCambio(fine, String.valueOf(fine + 86_400_000L), "", adesso);
+        controlla("log: allungata da un'app sconosciuta", r4 != null && r4.startsWith("accesa da app sconosciuta"), r4);
+        controlla("data del log in Locale.US", OfficinaRegole.dataLog(0).matches("\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}"),
+                OfficinaRegole.dataLog(0));
+        controlla("italiano: «al 1/8/11» → «all'1/8/11»", "Attiva fino all'8 dicembre alle 10:00".equals(
+                OfficinaRegole.elisione("Attiva fino al 8 dicembre alle 10:00"))
+                && "Attiva fino al 18 dicembre alle 10:00".equals(OfficinaRegole.elisione("Attiva fino al 18 dicembre alle 10:00"))
+                && OfficinaRegole.elisione("Attiva fino al 11 marzo alle 9:00").contains("all'11 "), "");
+        TemaRegole.Scelta s1 = TemaRegole.scegli("giorno", "night", false);
+        controlla("tema: launcher «giorno» vince sulla scelta dell'app", s1.giorno && s1.fonte == TemaRegole.LAUNCHER, "");
+        TemaRegole.Scelta s2 = TemaRegole.scegli(" NOTTE ", "day", true);
+        controlla("tema: launcher «notte» (maiuscole e spazi)", !s2.giorno && s2.fonte == TemaRegole.LAUNCHER, "");
+        TemaRegole.Scelta s3 = TemaRegole.scegli("", "auto", false);
+        controlla("tema: chiave vuota → sistema", !s3.giorno && s3.fonte == TemaRegole.SISTEMA, "");
+        TemaRegole.Scelta s4 = TemaRegole.scegli("sera", "auto", true);
+        controlla("tema: valore strano → sistema", s4.giorno && s4.fonte == TemaRegole.SISTEMA, "");
+        TemaRegole.Scelta s5 = TemaRegole.scegli(null, "night", true);
+        controlla("tema: launcher assente → scelta dell'app", !s5.giorno && s5.fonte == TemaRegole.SCELTA_APP, "");
+        TemaRegole.Scelta s6 = TemaRegole.scegli("", "day", false);
+        controlla("tema: launcher tolto («») → torna la scelta dell'app", s6.giorno && s6.fonte == TemaRegole.SCELTA_APP, "");
+        controlla("tema: nomi delle fonti per il log", "launcher".equals(TemaRegole.nome(TemaRegole.LAUNCHER))
+                && "sistema".equals(TemaRegole.nome(TemaRegole.SISTEMA)) && "scelta dell'app".equals(TemaRegole.nome(TemaRegole.SCELTA_APP)), "");
+
         System.out.println("prova_logica: " + casi + " casi, " + errori + " errori");
         System.exit(errori == 0 ? 0 : 1);
     }

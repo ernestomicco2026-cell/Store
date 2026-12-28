@@ -21,7 +21,8 @@
          (firma platform) e spostamento del loro task davanti, mai l'intent HOME -->
     <uses-permission android:name="android.permission.REAL_GET_TASKS" />
     <uses-permission android:name="android.permission.REORDER_TASKS" />
-    <!-- 0.4.6: modalita' officina per tutte le app: scrive Settings.Global "mg4_officina_fino" (firma platform) -->
+    <!-- 0.4.6: modalita' officina per tutte le app: scrive Settings.Global "mg4_officina_fino" e (0.4.8)
+         "mg4_officina_da" (firma platform) -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <!-- 0.4.7: «Installa questa versione» solo ad auto ferma in P: marcia e velocita' dal CarService (permessi che lo
          Store si concede da solo con la firma platform, come i launcher) -->
@@ -38,7 +39,7 @@
 
         <!-- 0.4.6 regola comune delle icone tema: icona chiara per il tema chiaro (android:icon resta la scura) -->
         <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_launcher_giorno" />
-        <!-- 0.4.6: lo Store segue (e scrive) l'officina comune -->
+        <!-- 0.4.6: lo Store segue (e scrive) l'officina comune (Android lo salva come numero 1) -->
         <meta-data android:name="mg4.officina_comune" android:value="1" />
 
         <activity
@@ -72,6 +73,9 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- 0.4.8: allarme alla fine dell'officina comune (lo programma lo Store stesso: non esportato) -->
+        <receiver android:name=".OfficinaFine" android:exported="false" />
 
         <!-- HomeRescue (dal repository Mg4-Launcher-SWI68, extra/HomeRescue): se com.mg4.launcher viene tolto dal
              menu di Android riattiva la home MG originale, cosi' l'auto non resta su "Smartphone starting" -->

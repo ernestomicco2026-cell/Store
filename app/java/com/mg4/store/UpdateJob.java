@@ -23,10 +23,12 @@ import java.util.List;
 
 /**
  * Controllo in background, ogni 6 ore con la rete: se ci sono aggiornamenti per le app installate
- * mostra una notifica (una volta sola per lo stesso gruppo di versioni). 0.4.6: sospeso durante l'officina comune.
+ * mostra una notifica (una volta sola per lo stesso gruppo di versioni). 0.4.6: sospeso durante l'officina comune (0.4.8: e ripreso
+ * subito alla fine con {@link #subito}).
  */
 public final class UpdateJob extends JobService {
     private static final int JOB_ID = 6801;
+    private static final int JOB_ID_SUBITO = 6802;
     private static final int NOTIF_ID = 6801;
     private static final String CHANNEL = "updates";
 
@@ -42,6 +44,23 @@ public final class UpdateJob extends JobService {
                     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                     .setPersisted(true)
                     .build());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 0.4.8: un controllo solo, appena c'è la rete (dopo la fine dell'officina comune: gli aggiornamenti rimandati
+     * ripartono con la regola normale, senza aspettare il giro delle 6 ore).
+     */
+    static void subito(Context c) {
+        try {
+            JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+            if (js == null) return;
+            js.schedule(new JobInfo.Builder(JOB_ID_SUBITO, new ComponentName(c, UpdateJob.class))
+                    .setMinimumLatency(5000)
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .build());
+            Diag.line("officina.stato", "fine dell'officina · controllo degli aggiornamenti rimandati programmato");
         } catch (Throwable ignored) {
         }
     }
@@ -78,9 +97,10 @@ public final class UpdateJob extends JobService {
         // aggiorna ancora); alla scadenza la chiave torna a «0» e il controllo riprende da solo
         Diag.init(c);
         Officina.pulisciScaduta(c, "controllo in background");
+        Officina.notaCambio(c, "controllo in background");
         if (Officina.attiva(c)) {
-            Diag.line("officina.comune", "controllo automatico degli aggiornamenti sospeso · fino a "
-                    + Officina.dataLog(Officina.fine(c)));
+            Officina.rigaDelGiorno(c, "controllo in background sospeso");   // 0.4.8: al massimo una riga al giorno
+            Officina.programmaFine(c);
             clear(c);
             return;
         }

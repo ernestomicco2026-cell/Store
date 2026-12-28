@@ -161,10 +161,10 @@ public class Novita046Test {
         call(a, "showSettings");
         layout(a);
         View root = (View) get(a, "overlay");   // solo le impostazioni (la griglia resta dietro)
-        assertTrue("titolo del riquadro", hasText(root, "Modalità officina per tutte le app"));
+        assertTrue("titolo del riquadro", hasText(root, "Modalità officina (tutte le app MG4)"));
         assertTrue("scelta 7 giorni", hasText(root, "7 giorni"));
         assertTrue("Clima la segue", hasText(root, "MG4 Clima"));
-        assertTrue("Radio da attivare nell'app", hasText(root, "da attivare nell'app"));
+        assertTrue("Radio non la segue ancora", hasText(root, "non la segue ancora"));
         assertFalse("app di altri autori fuori dall'elenco", hasText(root, "MG4 360 Camera App"));
         shot(a, "officina-giorno.png");
 
@@ -172,7 +172,7 @@ public class Novita046Test {
         Method conf = StoreActivity.class.getDeclaredMethod("confirmOfficina", int.class);
         conf.setAccessible(true);
         conf.invoke(a, 3);
-        assertTrue("finestra di conferma", hasText(layout(a), "Attivare la modalità officina per tutte le app?"));
+        assertTrue("finestra di conferma", hasText(layout(a), "Attivare la modalità officina?"));
         call(a, "closeOverlay");
         long prima = System.currentTimeMillis();
         assertTrue(Officina.attiva(a, 3));
@@ -182,7 +182,7 @@ public class Novita046Test {
         Controlli.Esito e = Controlli.officina(a, new ArrayList<Item>());
         System.out.println("verifica.officina: " + e.mark() + " · " + e.detail);
         assertEquals(e.detail, Controlli.OK, e.state);
-        assertTrue(e.detail.contains("com.mg4.clima") && e.detail.contains("com.mg4.radio") && e.detail.startsWith("attiva"));
+        assertTrue(e.detail.contains("com.mg4.clima") && e.detail.contains("com.mg4.radio") && e.detail.contains("attiva fino al"));
         a.finish();
 
         StoreActivity b = open("SWI68", Theme.NIGHT, true);
@@ -211,10 +211,13 @@ public class Novita046Test {
         assertFalse(Officina.attiva(a, 1));
         set(a, "settingsSection", 2);
         call(a, "showSettings");
-        assertTrue(hasText(layout(a), "non ha il permesso"));
+        assertTrue(hasText(layout(a), "non può cambiarla"));
+        assertFalse("senza permesso niente Attiva", hasText(layout(a), "7 giorni"));
         Controlli.Esito e = Controlli.officina(a, new ArrayList<Item>());
         System.out.println("verifica.officina (senza permesso): " + e.mark() + " · " + e.detail);
-        assertEquals(Controlli.FAIL, e.state);
+        // 0.4.8: senza permesso non e' un errore (solo stato), ma si scrive nella verifica
+        assertEquals(e.detail, Controlli.OK, e.state);
+        assertTrue(e.detail.contains("permesso di scrivere no (solo stato)"));
         a.finish();
     }
 

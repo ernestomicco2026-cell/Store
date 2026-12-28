@@ -4,6 +4,15 @@
 
 ## Italiano
 
+#### 0.4.7
+Novità
+- «Salta questa versione» nella scheda di un'app con un aggiornamento: quella versione non viene più installata, nemmeno da «Aggiorna tutto», finché non ne esce una più nuova; «Annulla salto» la riporta. Gli aggiornamenti obbligatori non si possono saltare
+- «Altre versioni» nella scheda: si può installare una delle ultime cinque versioni di un'app (launcher compresi), con note e dimensione. Per tornare a una versione più vecchia serve l'auto ferma in P; se Android non permette di tenere i dati, lo store chiede prima di disinstallare. Per il launcher riattiva prima la home originale MG
+- Le versioni sconsigliate non compaiono mai
+
+Correzioni
+- Avvio: un controllo in più perché lo store non legga le sue impostazioni prima che l'auto abbia finito di avviarsi
+
 #### 0.4.6
 - **Modalità officina per tutte le app**: un tasto in Impostazioni → Sistema la attiva per 1, 3 o 7 giorni in tutte le
   app MG4 che la conoscono; sotto, l'elenco delle app installate dice quali la seguono e quali vanno messe in officina
@@ -101,6 +110,15 @@
 - 8 lingue, tema giorno e notte.
 
 ## English
+
+#### 0.4.7
+New
+- «Skip this version» in the details of an app with an update: that version is no longer installed, not even by «Update all», until a newer one comes out; «Undo skip» brings it back. Mandatory updates can't be skipped
+- «Other versions» in the details: you can install one of an app's last five versions (launchers included), with notes and size. Going back to an older version needs the car stopped in P; if Android doesn't allow keeping the data, the store asks before uninstalling. For the launcher it first turns the original MG home back on
+- Versions marked as not recommended never show up
+
+Fixes
+- Start-up: an extra check so the store doesn't read its settings before the car has finished starting up
 
 #### 0.4.6
 - **Workshop mode for all apps**: a button in Settings → System turns it on for 1, 3 or 7 days in all the MG4 apps

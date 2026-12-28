@@ -49,9 +49,39 @@ def chiave_versione(v):
     return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", v)]
 
 
+def pulisci_markdown(t):
+    """0.4.8: toglie i resti di markdown dalle note (link [testo](url) -> testo, `codice` -> codice, righe ---)."""
+    t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t or "")
+    t = t.replace("`", "")
+    t = re.sub(r"(^|\s)-{3,}(?=\s|$)", " ", t)
+    return t
+
+
 def note_brevi(t):
-    t = re.sub(r"\s+", " ", (t or "")).strip()
+    t = re.sub(r"\s+", " ", pulisci_markdown(t)).strip()
     return t[:600]
+
+
+# 0.4.8: testi di avvisi di versioni vecchie di fonti.json (rimasti nelle note dei cataloghi di prima): si tolgono
+AVVISI_VECCHI = [
+    "App di jamakr4, licenza GPL-3.0: non fa parte dell'ecosistema di ernestomicco2026-cell. Solo per auto con "
+    "telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la "
+    "telecamera originale può restare spenta.",
+]
+
+
+def note_con_avviso(note, avviso, vecchio=None):
+    """0.4.8: note della versione + avviso fisso dello Store, una volta sola. Prima toglie dalle note l'avviso di adesso,
+    quello scritto nel catalogo di prima (vecchio) e quelli di AVVISI_VECCHI, cosi' un avviso cambiato in fonti.json
+    non si somma a quello di prima (era successo con MG4 360 Camera App)."""
+    note = note or ""
+    for x in [avviso, vecchio] + AVVISI_VECCHI:
+        if x:
+            note = note.replace(x, " ")
+    note = re.sub(r"\s+", " ", note).strip()
+    if avviso:
+        note = (note + " " + avviso).strip()
+    return note
 
 
 def trova_aapt2():
@@ -190,9 +220,7 @@ def da_json(a):
     if a.get("chiave"):
         d = d[a["chiave"]]
     apk = d["apk"]
-    note = note_brevi(d.get("notes"))
-    if a.get("avviso"):   # avviso fisso dello Store, aggiunto alle note di ogni versione
-        note = (note + " " + a["avviso"]).strip()
+    note = note_brevi(d.get("notes"))   # 0.4.8: l'avviso fisso lo aggiunge main() con note_con_avviso, per tutti i tipi
     return {"versione": str(d["version"]), "nome_file": apk.split("/")[-1],
             "note": note,
             "scarica": lambda: contenuto(a["repo"], apk)}
@@ -284,6 +312,17 @@ def sconsigliata(versione, regole):
     return False
 
 
+def ancora_beta(a, versione):
+    """0.4.8: etichetta BETA. "beta": true in fonti.json la mette; con "beta_fino": "1.0.0" sparisce da sola quando esce
+    quella versione o una piu' nuova (per MG4 Games: la 1.0.0). Le versioni con un trattino (1.0.0-rc1) restano BETA."""
+    if not a.get("beta"):
+        return False
+    fino = str(a.get("beta_fino") or "").strip()
+    if not fino or "-" in str(versione):
+        return True
+    return sconsigliata(str(versione), ["<" + fino])
+
+
 def prefisso_file(nome_file, versione):
     """Parte del nome del file prima del numero di versione (es. "MG4Launcher-SWI69-"), o None."""
     i = nome_file.find(versione)
@@ -342,6 +381,8 @@ def elenco_versioni(a, voce, prima, cartella_rel):
     for ver, f in trovati:
         gia = noti.get((f["path"], f.get("sha")))
         if gia and os.path.exists(os.path.join(RADICE, gia["file"])):
+            gia = dict(gia)
+            gia["note"] = note_brevi(gia.get("note"))   # 0.4.8: anche le note gia' salvate senza resti di markdown
             out.append(gia)
             continue
         if stesso_repo:   # lo Store stesso: gli APK vecchi sono gia' in releases/ di questo repository
@@ -480,14 +521,14 @@ def main():
                 if not cert:
                     raise RuntimeError("app di un altro autore: certificato di firma non leggibile")
                 voce["certificato"] = cert
-            if a.get("avviso") and a["avviso"] not in (voce.get("note") or ""):   # (per il tipo json lo fa gia' da_json)
-                voce["note"] = ((voce.get("note") or "") + " " + a["avviso"]).strip()
+            # 0.4.8: note rifatte a ogni giro dalla fonte (anche a versione uguale) con l'avviso una volta sola
+            voce["note"] = note_con_avviso(info.get("note"), a.get("avviso"), (prima or {}).get("avviso"))
             # 0.4.5: l'avviso anche a parte, cosi' lo Store che lo mostra gia' tradotto non lo ripete nelle note
             if a.get("avviso"):
                 voce["avviso"] = a["avviso"]
             else:
                 voce.pop("avviso", None)
-            if a.get("beta"):
+            if ancora_beta(a, voce["versione"]):
                 voce["beta"] = True      # etichetta BETA nello Store
             else:
                 voce.pop("beta", None)

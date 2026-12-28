@@ -1,7 +1,7 @@
 {
-  "version": "0.4.7",
-  "apk": "releases/MG4Store-0.4.7.apk",
-  "size": 231265,
-  "sha256": "6d3dd60ee02d69cc8fea4e0da85a65c29085253662682c4c15b991cb5d85ece8",
-  "notes": "«Salta questa versione» nella scheda di ogni app; «Altre versioni» con le ultime cinque versioni (per tornare indietro serve l'auto ferma in P); versioni sconsigliate mai mostrate."
+  "version": "0.4.8",
+  "apk": "releases/MG4Store-0.4.8.apk",
+  "size": 239457,
+  "sha256": "b8559e587352a27fe5d164f1215a9d5f910e2efd510325cf745079ecf7b057d6",
+  "notes": "Modalità officina comune a tutte le app MG4 (si accende da qualunque app, lo Store mostra chi l'ha accesa e intanto non installa niente); con MG4 Launcher il tema giorno/notte cambia insieme al launcher."
 }

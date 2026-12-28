@@ -227,6 +227,8 @@ final class Diag {
                 == Configuration.UI_MODE_NIGHT_YES;
         sb.append("lingua: ").append(lang).append(" → ").append(L.resolve(lang))
                 .append(" · tema: ").append(theme).append(" → ").append(Theme.resolve(c, p).day ? "giorno" : "notte")
+                .append(" · fonte ").append(TemaRegole.nome(Theme.resolve(c, p).fonte)).append(" · mg4_tema «")
+                .append(Theme.chiave(c)).append("»")
                 .append(" (sistema ").append(sysNight ? "notte" : "giorno").append(")\n");
         sb.append("log: automatici ").append(LogSend.autoEnabled(c) ? "sì" : "no")
                 .append(" · ponte ").append(LogSend.configured() ? "configurato" : "NON configurato in questo APK").append('\n');

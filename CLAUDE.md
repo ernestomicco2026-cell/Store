@@ -40,6 +40,18 @@ Cloudflare «store»; il catalogo `apps.json` lo scrive l'azione «Aggiorna stor
 - Ogni novità o correzione ha la sua verifica nel Controllo funzioni (`Controlli.java`, riga `verifica.<nome>` nei
   log). Dalla 0.4.6 il copione di MG4 Collaudo non serve più (decisione di Ernesto).
 
+## Regole comuni con le altre app MG4 (0.4.8)
+- **Officina comune** (contratto uguale in tutte le app, non cambiarlo): Settings.Global `mg4_officina_fino` = fine in
+  ms UTC come testo (vuota, «0», non numerica o passata = spenta), `mg4_officina_da` = pacchetto di chi l'ha cambiata
+  per ultima (solo log e riquadro), meta-data `mg4.officina_comune` = 1. Qualunque app MG4 può accenderla e spegnerla.
+  In officina lo Store non installa e non propone niente (niente controllo automatico, notifiche, novità, «Aggiorna
+  tutto», Installa/Aggiorna). Regole in `OfficinaRegole.java`, Android in `Officina.java`, allarme `OfficinaFine.java`.
+- **Tema dal launcher**: se Settings.Global `mg4_tema` vale «giorno» o «notte» decide il launcher (osservatore dal
+  vivo, scelta del tema nascosta con la riga «Il tema segue MG4 Launcher», scelta salvata non cancellata); altrimenti
+  scelta dello Store o uiMode. Regole in `TemaRegole.java`.
+- I testi comuni (officina e tema) devono restare identici in tutte le app: stanno in `tools/i18n.py` e, per le altre
+  chat, in Occorrente (`testi-comuni-officina-tema.md`).
+
 ## README
 - Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente
   si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.

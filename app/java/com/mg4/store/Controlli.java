@@ -356,26 +356,33 @@ final class Controlli {
     }
 
     /**
-     * 0.4.6 verifica.officina: stato dell'officina comune (spenta / attiva fino a ...), permesso di scrivere la chiave,
-     * app MG4 che la seguono e quelle che non la conoscono ancora (solo nomi dei pacchetti). ✗ se manca il permesso o
-     * se la chiave contiene un'ora passata non pulita.
+     * 0.4.6 verifica.officina (0.4.8: regola officina comune): chiave letta, chi l'ha accesa, permesso di scrivere sì/no,
+     * osservatore registrato, stato attuale, cosa fa lo Store, app MG4 che la seguono e quelle che non la seguono ancora
+     * (solo nomi dei pacchetti). ✗ se la chiave contiene un'ora passata non pulita o se lo Store è aperto senza
+     * osservatore. Senza permesso non è un errore: lo Store mostra solo lo stato.
      */
     static Esito officina(Context c, List<Item> catalog) {
         String raw = Officina.grezzo(c);
         long now = System.currentTimeMillis();
         boolean perm = Officina.puoScrivere(c);
         boolean dirty = OfficinaRegole.daPulire(raw, now);
+        boolean on = OfficinaRegole.attiva(raw, now);
         StringBuilder segue = new StringBuilder(), no = new StringBuilder();
         for (Officina.App a : Officina.app(c, Officina.pacchettiDiErnesto(catalog))) {
             StringBuilder b = a.segue ? segue : no;
             if (b.length() > 0) b.append(", ");
             b.append(a.pkg);
         }
-        String stato = OfficinaRegole.attiva(raw, now) ? "attiva fino a " + Officina.dataLog(OfficinaRegole.leggi(raw))
-                : dirty ? "ora passata NON pulita (" + raw + ")" : "spenta";
-        String d = stato + " · permesso WRITE_SECURE_SETTINGS " + (perm ? "sì" : "NO") + " · la seguono: "
-                + (segue.length() == 0 ? "nessuna" : segue) + " · non la conoscono: " + (no.length() == 0 ? "nessuna" : no);
-        return new Esito("verifica.officina", R.string.chk_officina, perm && !dirty ? OK : FAIL, d);
+        String chi = Officina.da(c);
+        String stato = on ? "attiva fino al " + Officina.dataLog(OfficinaRegole.leggi(raw)) + (chi.isEmpty() ? "" : " · accesa da " + chi)
+                : dirty ? "ora passata NON pulita" : "spenta";
+        String fa = on ? "aggiornamenti automatici e notifiche sospesi, novità rimandate, installazioni dallo Store ferme, "
+                + "allarme alla scadenza" : "niente (regole normali)";
+        String d = "chiave «" + raw + "» · " + stato + " · permesso di scrivere " + (perm ? "sì" : "no (solo stato)")
+                + " · osservatore " + (Officina.osservatore ? "registrato" : "NON registrato") + " · lo Store: " + fa
+                + " · la seguono: " + (segue.length() == 0 ? "nessuna" : segue) + " · non la seguono ancora: "
+                + (no.length() == 0 ? "nessuna" : no);
+        return new Esito("verifica.officina", R.string.chk_officina, !dirty && Officina.osservatore ? OK : FAIL, d);
     }
 
     /**
@@ -436,16 +443,24 @@ final class Controlli {
         return new Esito("ritorno", R.string.chk_return, OK, n + " altre app aperte · " + d);
     }
 
-    /** Tema: quello applicato e' quello giusto per la scelta fatta (Come il launcher = giorno/notte del sistema). */
+    /**
+     * 0.4.8 verifica.tema (regola «tema dal launcher»): valore di «mg4_tema», uiMode del sistema, tema in uso, fonte,
+     * osservatore registrato. ✗ se il tema in uso non è quello che dicono chiave, scelta e sistema, o se lo Store è aperto
+     * senza osservatore sulla chiave.
+     */
     private static Esito theme(Context c, Theme applied, SharedPreferences p) {
         String mode = p.getString("theme", Theme.AUTO);
+        String key = Theme.chiave(c);
         boolean sysNight = (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
-        boolean wantDay = Theme.DAY.equals(mode) || (!Theme.NIGHT.equals(mode) && !sysNight);
-        boolean ok = applied != null && applied.day == wantDay;
-        String d = "scelta " + mode + " · sistema " + (sysNight ? "notte" : "giorno") + " · in uso "
-                + (applied == null ? "?" : applied.day ? "giorno" : "notte");
-        return new Esito("tema", R.string.chk_theme, ok ? OK : FAIL, d);
+        TemaRegole.Scelta want = TemaRegole.scegli(key, mode, !sysNight);
+        boolean ok = applied != null && applied.day == want.giorno && applied.fonte == want.fonte && Theme.osservatore;
+        String d = "mg4_tema «" + key + "» · uiMode " + (sysNight ? "notte" : "giorno") + " · scelta dello Store " + mode
+                + (want.fonte == TemaRegole.LAUNCHER ? " (nascosta, resta salvata)" : "") + " · in uso "
+                + (applied == null ? "?" : (applied.day ? "giorno" : "notte") + " · fonte " + TemaRegole.nome(applied.fonte))
+                + " · osservatore " + (Theme.osservatore ? "registrato" : "NON registrato")
+                + (Theme.ultimoCambio.isEmpty() ? "" : " · ultimo cambio: " + Theme.ultimoCambio);
+        return new Esito("verifica.tema", R.string.chk_theme, ok ? OK : FAIL, d);
     }
 
     /** Elenco della WebView per MG4 Browser: tutti i pezzi da 8 MB al massimo, somme e nomi coerenti. Solo l'elenco (2 KB). */

@@ -255,5 +255,29 @@ try:
 finally:
     shutil.rmtree(tmp3)
 
+# 0.4.8: avviso fisso una volta sola nelle note (anche se cambia in fonti.json) e note senza resti di markdown
+AVV = ("App di jamakr4, licenza GPL-3.0: non fa parte delle app di ernestomicco2026-cell. Solo per auto con "
+       "telecamere 360°. Prima di disinstallarla usa Parking → Restore OEM camera dentro l'app, altrimenti la "
+       "telecamera originale può restare spenta.")
+doppia = "- Wheels. " + aggiorna.AVVISI_VECCHI[0] + " " + AVV
+n1 = aggiorna.note_con_avviso(doppia, AVV, AVV)
+controlla("nota con l'avviso vecchio e quello nuovo: resta un avviso solo", n1.count("App di jamakr4") == 1 and n1.endswith(AVV), n1[-60:])
+n2 = aggiorna.note_con_avviso(aggiorna.note_con_avviso("note 0.8.14", AVV), AVV, AVV)
+controlla("avviso aggiunto due giri di fila: una volta sola", n2 == "note 0.8.14 " + AVV)
+controlla("avviso cambiato in fonti.json: quello del catalogo di prima si toglie",
+          aggiorna.note_con_avviso("note X vecchio avviso.", "nuovo avviso.", "vecchio avviso.") == "note X nuovo avviso.")
+controlla("senza avviso: note come sono", aggiorna.note_con_avviso("solo note", None, None) == "solo note")
+src2 = open(aggiorna.__file__, encoding="utf-8").read()
+controlla("note rifatte dalla fonte a ogni giro", 'voce["note"] = note_con_avviso(info.get("note"), a.get("avviso"), (prima or {}).get("avviso"))' in src2
+          and 'if a.get("avviso"):   # avviso fisso' not in src2)
+md = aggiorna.note_brevi("Correzioni. Vedi [CHANGELOG.md](CHANGELOG.md) --- `adb` acceso")
+controlla("note senza markdown (link, ---, apici inversi)", md == "Correzioni. Vedi CHANGELOG.md adb acceso", md)
+
+controlla("BETA fino alla 1.0.0 (MG4 Games)", aggiorna.ancora_beta({"beta": True, "beta_fino": "1.0.0"}, "0.7.6")
+          and not aggiorna.ancora_beta({"beta": True, "beta_fino": "1.0.0"}, "1.0.0")
+          and not aggiorna.ancora_beta({"beta": True, "beta_fino": "1.0.0"}, "1.2.0")
+          and aggiorna.ancora_beta({"beta": True, "beta_fino": "1.0.0"}, "1.0.0-rc1")
+          and aggiorna.ancora_beta({"beta": True}, "3.0.0") and not aggiorna.ancora_beta({}, "0.1.0"))
+
 print(f"prova_aggiorna: {casi} casi, {len(errori)} errori")
 sys.exit(1 if errori else 0)
