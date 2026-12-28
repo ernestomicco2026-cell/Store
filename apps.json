@@ -396,13 +396,13 @@
     },
     {
       "id": "games",
-      "versione": "0.7.6",
-      "file": "apk/games/MG4Games-0.7.6.apk",
-      "dimensione": 6438360,
-      "sha256": "e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
-      "note": "Solo ad auto ferma: su SWI69 e SWI132 marcia e velocità dal CarService; avviso chiaro se l'auto non dà dati. X e ingranaggio nel formato comune MG4, voce Licenza, icona chiara per il tema giorno.",
+      "versione": "1.0.0",
+      "file": "apk/games/MG4Games-1.0.0.apk",
+      "dimensione": 6600937,
+      "sha256": "3a35ebf7be2ed77a31b550791793aea9d9a989a0d4bd8097d59a9fd7f5f3aee4",
+      "note": "MG4 Games esce dalla beta. Impostazioni in cinque sezioni, record e «Continua a giocare», salvataggi negli emulatori, Sokoban e Reversi nel catalogo, pad e volante rifiniti, officina comune e tema dal launcher.",
       "pacchetto": "com.mg4.games",
-      "codice_versione": 40,
+      "codice_versione": 41,
       "nome": "MG4 Games",
       "per": [
         "SWI68",
@@ -412,13 +412,12 @@
       ],
       "repo": "",
       "autore": "ernestomicco2026-cell",
-      "beta": true,
       "icona": "icone/games.png",
-      "icona_da": "apk:e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
+      "icona_da": "apk:3a35ebf7be2ed77a31b550791793aea9d9a989a0d4bd8097d59a9fd7f5f3aee4",
       "icona_sha": "a940ac70cc790003",
       "icona_giorno": "icone/games-giorno.png",
       "icona_giorno_sha": "e4795abba8517660",
-      "icona_giorno_da": "apk:e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f"
+      "icona_giorno_da": "apk:3a35ebf7be2ed77a31b550791793aea9d9a989a0d4bd8097d59a9fd7f5f3aee4"
     },
     {
       "id": "browser",
