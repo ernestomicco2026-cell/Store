@@ -494,13 +494,13 @@
     },
     {
       "id": "energy",
-      "versione": "0.2.7",
-      "file": "apk/energy/MG4Energia-0.2.7.apk",
-      "dimensione": 415369,
-      "sha256": "c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88",
-      "note": "Viaggi: consumo, recupero e grafico di ogni viaggio (Statistiche → Viaggi). Statistiche più precise sulle MG4 MY23 e MY24. Modalità officina comune a tutte le app MG4. Il tema segue MG4 Launcher. Versione saltata in MG4 Store non più proposta.",
+      "versione": "0.2.8",
+      "file": "apk/energy/MG4Energia-0.2.8.apk",
+      "dimensione": 423561,
+      "sha256": "8601a5ff968fcbfa7126baa63bc5977f179e3c109d07616fc67dd016f2f345ef",
+      "note": "Nuova unità di consumo mi/kWh (Impostazioni → Aspetto e lingua), in Consumi, Statistiche e Viaggi. Avvio dell'auto più sicuro: nulla legge le impostazioni prima dello sblocco.",
       "pacchetto": "com.mg4.energia",
-      "codice_versione": 18,
+      "codice_versione": 19,
       "nome": "MG4 Energy",
       "per": [
         "SWI68",
@@ -511,6 +511,15 @@
       "repo": "ernestomicco2026-cell/MG4-Energy",
       "autore": "ernestomicco2026-cell",
       "versioni": [
+        {
+          "versione": "0.2.8",
+          "file": "apk/energy/versioni/MG4Energia-0.2.8.apk",
+          "dimensione": 423561,
+          "sha256": "8601a5ff968fcbfa7126baa63bc5977f179e3c109d07616fc67dd016f2f345ef",
+          "note": "Novità Nuova unità di consumo mi/kWh (Impostazioni → Aspetto e lingua): vale per Consumi, Statistiche e Viaggi, compreso il valore toccato nel grafico; km e miglia restano quelli dell'auto (issue #4) Correzioni Avvio dell'auto: prima dello sblocco del sistema nessuna parte dell'app apre file o impostazioni; quello che serve parte una volta sola allo sblocco Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4Energia-0.2.8.apk",
+          "blob": "40dcc1a02c97085c469412cbbc8bfb923af1165a"
+        },
         {
           "versione": "0.2.7",
           "file": "apk/energy/versioni/MG4Energia-0.2.7.apk",
@@ -546,23 +555,14 @@
           "note": "Consumi: su SWI69 e SWI132 i log raccolgono i numeri grezzi del consumo, per capire perché il consumo medio resta «--». La schermata non cambia. Statistiche: la curva salvata di una ricarica DC si chiude con la X piccola tonda, come gli altri pannelli. Impostazioni → Sistema: nuova voce «Licenza» (GNU GPL-3.0 o successive), con il testo completo della licenza.",
           "file_origine": "releases/MG4Energia-0.2.4.apk",
           "blob": "4b78d8d9343b7b7e0cfd3d445d9456c40ecc867c"
-        },
-        {
-          "versione": "0.2.3",
-          "file": "apk/energy/versioni/MG4Energia-0.2.3.apk",
-          "dimensione": 300551,
-          "sha256": "4bc6780b2137b1527c96f2326c05a6d6874d01118c2ead485cc514a1b21c38a9",
-          "note": "Consumi: il consumo medio resta sempre visibile anche in marcia; è la media degli ultimi valori, la stessa del grafico.",
-          "file_origine": "releases/MG4Energia-0.2.3.apk",
-          "blob": "4cbdb2293996cabed6e759d06bb349d9008f4926"
         }
       ],
       "icona": "icone/energy.png",
-      "icona_da": "apk:c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88",
+      "icona_da": "apk:8601a5ff968fcbfa7126baa63bc5977f179e3c109d07616fc67dd016f2f345ef",
       "icona_sha": "e843dfe57e7da2b7",
       "icona_giorno": "icone/energy-giorno.png",
       "icona_giorno_sha": "34a6b6fbfc6c93c8",
-      "icona_giorno_da": "apk:c27c6f289811e566231baba16e09724ffef824bf1f07be3766bc0d0dee1d5b88"
+      "icona_giorno_da": "apk:8601a5ff968fcbfa7126baa63bc5977f179e3c109d07616fc67dd016f2f345ef"
     },
     {
       "id": "radio",
