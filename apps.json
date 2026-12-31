@@ -3,13 +3,13 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "2.0.2",
-      "file": "apk/launcher-swi68/MG4Launcher-2.0.2.apk",
-      "dimensione": 3565315,
-      "sha256": "5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688",
-      "note": "Menu Guida: tasti «Abbaglianti automatici» e «Riconoscimento cartelli». Radio FM: tieni premuto ‹ o › per cercare la stazione. Menu Clima: «Solo parabrezza» e icone nuove del ricircolo. Modalità officina per tutte le app da MG4 Store. Nuove voci «Un solo player quando il grande è occupato» e «Al collegamento del telefono: Mappa». Correzioni: barra del consumo all'accensione, retrocamera e tasto Home all'avvio, temperature delle gomme in marcia, loghi delle radio, radio in pausa all'accensione, sedile del guidatore.",
+      "versione": "2.0.3",
+      "file": "apk/launcher-swi68/MG4Launcher-2.0.3.apk",
+      "dimensione": 3639043,
+      "sha256": "7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad",
+      "note": "Levetta del volante: ogni tasto scrive chi l'ha eseguito. Loghi delle radio più precisi. Collegamento con MG4 Radio. Grafico dei consumi (di rocchellid): scheda Consumi, nel riquadro dell'auto o nel pannello Media. Elenco dei brani della chiavetta USB. Nuova voce «Musica nella barra in basso». Modalità officina e tema comuni a tutte le app MG4. Correzioni: arresto all'accensione prima dello sblocco, arresto con la prova del tema di Halloween, tocchi vicini su volante e sedili riscaldati.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 202,
+      "codice_versione": 203,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
@@ -21,6 +21,15 @@
         "1.4.6"
       ],
       "versioni": [
+        {
+          "versione": "2.0.3",
+          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.3.apk",
+          "dimensione": 3639043,
+          "sha256": "7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad",
+          "note": "Novità Grafico dei consumi (Impostazioni › Home, spento di serie), a scelta: scheda «Consumi» accanto a Mappa e Media (grande, con il consumo di adesso e la media dall'accensione), nel riquadro dell'auto al posto della figura, oppure nel pannello Media sotto la musica. Scala fissa da −10 a 30 kWh/100 km, in verde l'energia recuperata, media dall'accensione; riparte da zero a ogni accensione. Idea e primo codice di rocchellid Chiavetta USB: l'elenco dei brani è nel pannello di destra, come le stazioni della radio. Tocca un brano per sentirlo MG4 Radio: se è installata (dalla 0.1.9), home e app ",
+          "file_origine": "releases/MG4Launcher-2.0.3.apk",
+          "blob": "f3e0e2fbe41e933d495fe444e90565b97ceb206a"
+        },
         {
           "versione": "2.0.2",
           "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.2.apk",
@@ -50,11 +59,11 @@
         }
       ],
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688",
+      "icona_da": "apk:7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi68-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:5280f6eef176c6e2134e77c8fa73c2c1cc3f488ec0e34f9f612248eccd218688"
+      "icona_giorno_da": "apk:7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad"
     },
     {
       "id": "launcher-swi69",
