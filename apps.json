@@ -257,13 +257,13 @@
     },
     {
       "id": "clima",
-      "versione": "2.0.3",
-      "file": "apk/clima/MG4Clima-2.0.3.apk",
-      "dimensione": 749324,
-      "sha256": "29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
-      "note": "Il tema segue MG4 Launcher anche quando cambia mentre Clima è aperto; modalità officina unica per tutte le app MG4, attivabile da Clima; rispetta «Salta questa versione» di MG4 Store.",
+      "versione": "2.0.4",
+      "file": "apk/clima/MG4Clima-2.0.4.apk",
+      "dimensione": 753420,
+      "sha256": "eb4f98fbe58c12a8bfb5001553293eb4e2b8728150a2a6092eaf3cce95fea93d",
+      "note": "Con Android Auto o CarPlay a tutto schermo un tocco in alto non apre più il clima (issue #22); avvio più sicuro all'accensione dell'auto (nessuna lettura della memoria normale prima dello sblocco).",
       "pacchetto": "com.mg4.clima",
-      "codice_versione": 203,
+      "codice_versione": 204,
       "nome": "MG4 Clima",
       "per": [
         "SWI68",
@@ -274,6 +274,15 @@
       "repo": "ernestomicco2026-cell/HVAC-Clima-MG4",
       "autore": "ernestomicco2026-cell",
       "versioni": [
+        {
+          "versione": "2.0.4",
+          "file": "apk/clima/versioni/MG4Clima-2.0.4.apk",
+          "dimensione": 753420,
+          "sha256": "eb4f98fbe58c12a8bfb5001553293eb4e2b8728150a2a6092eaf3cce95fea93d",
+          "note": "Correzioni Android Auto e CarPlay a tutto schermo (issue #22): quando la barra SAIC in alto non si vede (per esempio con MG4 Link), la zona invisibile che apre MG4 Clima si toglie e i tocchi arrivano ad Android Auto o CarPlay. Quando la barra torna, torna anche la zona. Accensione dell'auto: prima dello sblocco del sistema MG4 Clima non legge più le impostazioni e i file della memoria normale; aggiornamenti e controlli partono subito dopo lo sblocco. Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4Clima-2.0.4.apk",
+          "blob": "b1a43739e345c4dad35d615235fc33c090ccbe86"
+        },
         {
           "versione": "2.0.3",
           "file": "apk/clima/versioni/MG4Clima-2.0.3.apk",
@@ -312,11 +321,11 @@
         }
       ],
       "icona": "icone/clima.png",
-      "icona_da": "apk:29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
+      "icona_da": "apk:eb4f98fbe58c12a8bfb5001553293eb4e2b8728150a2a6092eaf3cce95fea93d",
       "icona_sha": "1847de41956aabac",
       "icona_giorno": "icone/clima-giorno.png",
       "icona_giorno_sha": "6051fd8f016cf2a5",
-      "icona_giorno_da": "apk:29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34"
+      "icona_giorno_da": "apk:eb4f98fbe58c12a8bfb5001553293eb4e2b8728150a2a6092eaf3cce95fea93d"
     },
     {
       "id": "voice",
