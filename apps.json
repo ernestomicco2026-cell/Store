@@ -89,7 +89,7 @@
           "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.4.apk",
           "dimensione": 3646743,
           "sha256": "03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271",
-          "note": "Correzioni I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme sulla figura dell'auto» attiva: l'auto segnala solo la luce di posizione, ora basta quella per disegnare i fari La temperatura delle gomme, se attivata, si aggiorna anche in marcia (ogni 10 secondi con la home davanti) Il grafico dei consumi non si interrompe più a bassa velocità: un punto si disegna da circa 2 km/h (prima solo sopra i 18 km/h). Corretto da rocchellid Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti («Çakıl Taşları» invece di «Çakýl Taþlarý», con ",
+          "note": "Correzioni I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme sulla figura dell'auto» attiva: l'auto segnala solo la luce di posizione, ora basta quella per disegnare i fari La temperatura delle gomme, se attivata, si aggiorna anche in marcia (ogni 10 secondi con la home davanti) Il grafico dei consumi non si interrompe più a bassa velocità: un punto si disegna da circa 2 km/h (prima solo sopra i 18 km/h). Corretto da rocchellid Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti («Çakıl Taşları» invece di «Çakýl Taþlarý», con",
           "file_origine": "releases/MG4Launcher-SWI69-1.0.4.apk",
           "blob": "0c6fc6030513293292fb88caf626601c4a20201b"
         },
