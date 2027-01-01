@@ -67,13 +67,13 @@
     },
     {
       "id": "launcher-swi69",
-      "versione": "1.0.3",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.3.apk",
-      "dimensione": 3642647,
-      "sha256": "218de6c083f177f58cee3dc2f8af0a1dcbf885556484a128c075f29092564105",
-      "note": "Levetta del volante di nuovo funzionante, collegamento con MG4 Radio, grafico dei consumi (scheda, riquadro dell'auto o pannello Media), elenco dei brani della chiavetta USB, barra in basso senza musica doppia, modalità officina comune a tutte le app MG4 e tema giorno/notte condiviso. Corretti i loghi DAB, i tocchi vicini nel menu Clima e un arresto con la prova del tema di Halloween.",
+      "versione": "1.0.4",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.4.apk",
+      "dimensione": 3646743,
+      "sha256": "03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271",
+      "note": "Fari accesi di nuovo visibili sulla figura dell'auto (con «Luci e gomme» attiva), temperatura delle gomme aggiornata anche in marcia, grafico dei consumi senza interruzioni a bassa velocità, copertine della musica USB quando l'auto le fornisce e titoli in turco corretti.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 103,
+      "codice_versione": 104,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
@@ -84,6 +84,15 @@
         "<1.0.0"
       ],
       "versioni": [
+        {
+          "versione": "1.0.4",
+          "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.4.apk",
+          "dimensione": 3646743,
+          "sha256": "03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271",
+          "note": "Correzioni I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme sulla figura dell'auto» attiva: l'auto segnala solo la luce di posizione, ora basta quella per disegnare i fari La temperatura delle gomme, se attivata, si aggiorna anche in marcia (ogni 10 secondi con la home davanti) Il grafico dei consumi non si interrompe più a bassa velocità: un punto si disegna da circa 2 km/h (prima solo sopra i 18 km/h). Corretto da rocchellid Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti («Çakıl Taşları» invece di «Çakýl Taþlarý», con ",
+          "file_origine": "releases/MG4Launcher-SWI69-1.0.4.apk",
+          "blob": "0c6fc6030513293292fb88caf626601c4a20201b"
+        },
         {
           "versione": "1.0.3",
           "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.3.apk",
@@ -122,21 +131,21 @@
         }
       ],
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:218de6c083f177f58cee3dc2f8af0a1dcbf885556484a128c075f29092564105",
+      "icona_da": "apk:03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi69-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:218de6c083f177f58cee3dc2f8af0a1dcbf885556484a128c075f29092564105"
+      "icona_giorno_da": "apk:03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271"
     },
     {
       "id": "launcher-swi132",
-      "versione": "1.0.3",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.3.apk",
-      "dimensione": 3687695,
-      "sha256": "2e2ba952609b1ee95f2c5c67bfc2685bd537e2966504f9c239219c18647e52b8",
-      "note": "Levetta del volante di nuovo funzionante con radio, USB, Bluetooth e app. Collegamento con MG4 Radio (stazioni, preferite e loghi). Grafico dei consumi (scheda Consumi, riquadro dell'auto o pannello Media). Elenco dei brani USB. Barra senza la musica doppia. Officina comune a tutte le app MG4. Correzioni: loghi radio, tocchi nel menu Clima, falsi errori nel Controllo funzioni, arresto con la prova del tema di Halloween.",
+      "versione": "1.0.4",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.4.apk",
+      "dimensione": 3695887,
+      "sha256": "79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5",
+      "note": "Versione correttiva. La rotella del volume non cambia più brano e le frecce del volante funzionano di nuovo. I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva. La temperatura delle gomme, se attivata, si aggiorna anche in marcia. Il grafico dei consumi non si interrompe più a bassa velocità. Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 103,
+      "codice_versione": 104,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
@@ -147,6 +156,15 @@
         "<1.0.0"
       ],
       "versioni": [
+        {
+          "versione": "1.0.4",
+          "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.4.apk",
+          "dimensione": 3695887,
+          "sha256": "79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5",
+          "note": "Correzioni Levetta destra del volante: la rotella del volume non cambia più stazione o brano, e le frecce avanti e indietro funzionano di nuovo (nella 1.0.3 i codici del volume erano letti come avanti e indietro). I codici del volume imparati per sbaglio nel Controllo funzioni si cancellano da soli I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva (l'auto segnala solo «luci accese», senza distinguere posizione e anabbaglianti) La temperatura delle gomme, se attivata, si aggiorna anche in marcia: ogni 10 secondi, solo con la home davanti, mai in retromar",
+          "file_origine": "releases/MG4Launcher-SWI132-1.0.4.apk",
+          "blob": "c88eee931db7071ba36b1e7591f9f5e39e3474a1"
+        },
         {
           "versione": "1.0.3",
           "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.3.apk",
@@ -185,21 +203,21 @@
         }
       ],
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:2e2ba952609b1ee95f2c5c67bfc2685bd537e2966504f9c239219c18647e52b8",
+      "icona_da": "apk:79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi132-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:2e2ba952609b1ee95f2c5c67bfc2685bd537e2966504f9c239219c18647e52b8"
+      "icona_giorno_da": "apk:79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5"
     },
     {
       "id": "launcher-swi133",
-      "versione": "1.0.3",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.3.apk",
-      "dimensione": 3643215,
-      "sha256": "4864550c1989ab9edd8231d382828ebe90dc748b4bf914a9ea406424bf79ad0d",
-      "note": "Grafico dei consumi a scelta (scheda Consumi, riquadro dell'auto o pannello Media), elenco dei brani USB, musica nella barra solo se non è già nella home, levetta del volante tra le preferite della radio, collegamento con MG4 Radio, officina comune a tutte le app MG4, loghi della radio più precisi e un arresto corretto con la prova del tema di Halloween.",
+      "versione": "1.0.4",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.4.apk",
+      "dimensione": 3655503,
+      "sha256": "e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096",
+      "note": "Versione correttiva. La rotella del volume non cambia più brano e le frecce del volante funzionano di nuovo. I fari accesi si vedono di nuovo sulla figura dell'auto, la temperatura delle gomme si aggiorna anche in marcia e il grafico dei consumi non si interrompe più a bassa velocità. Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 103,
+      "codice_versione": 104,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
@@ -211,6 +229,15 @@
         "0.6.5"
       ],
       "versioni": [
+        {
+          "versione": "1.0.4",
+          "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.4.apk",
+          "dimensione": 3655503,
+          "sha256": "e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096",
+          "note": "Correzioni La rotella del volume non cambia più brano e le frecce del volante funzionano di nuovo (i codici del volume erano presi per avanti e indietro). I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva. La temperatura delle gomme, se attivata, si aggiorna anche in marcia (ogni 10 secondi; in P ogni 5 come prima). Il grafico dei consumi non si interrompe più a bassa velocità. Corretto da rocchellid. Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti. Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4Launcher-SWI133-1.0.4.apk",
+          "blob": "bfccc43aa994d9a17cd986fd00cf11b452ae2ae7"
+        },
         {
           "versione": "1.0.3",
           "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.3.apk",
@@ -249,11 +276,11 @@
         }
       ],
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:4864550c1989ab9edd8231d382828ebe90dc748b4bf914a9ea406424bf79ad0d",
+      "icona_da": "apk:e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi133-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:4864550c1989ab9edd8231d382828ebe90dc748b4bf914a9ea406424bf79ad0d"
+      "icona_giorno_da": "apk:e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096"
     },
     {
       "id": "clima",
