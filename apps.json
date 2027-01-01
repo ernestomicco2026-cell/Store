@@ -3,13 +3,13 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "2.0.3",
-      "file": "apk/launcher-swi68/MG4Launcher-2.0.3.apk",
-      "dimensione": 3639043,
-      "sha256": "7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad",
-      "note": "Levetta del volante: ogni tasto scrive chi l'ha eseguito. Loghi delle radio più precisi. Collegamento con MG4 Radio. Grafico dei consumi (di rocchellid): scheda Consumi, nel riquadro dell'auto o nel pannello Media. Elenco dei brani della chiavetta USB. Nuova voce «Musica nella barra in basso». Modalità officina e tema comuni a tutte le app MG4. Correzioni: arresto all'accensione prima dello sblocco, arresto con la prova del tema di Halloween, tocchi vicini su volante e sedili riscaldati.",
+      "versione": "2.0.4",
+      "file": "apk/launcher-swi68/MG4Launcher-2.0.4.apk",
+      "dimensione": 3647235,
+      "sha256": "73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db",
+      "note": "Correzioni: i fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva. La temperatura delle gomme, se attivata, si aggiorna anche in marcia. Il grafico dei consumi non si interrompe più a bassa velocità (corretto da rocchellid). Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 203,
+      "codice_versione": 204,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
@@ -21,6 +21,15 @@
         "1.4.6"
       ],
       "versioni": [
+        {
+          "versione": "2.0.4",
+          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.4.apk",
+          "dimensione": 3647235,
+          "sha256": "73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db",
+          "note": "Correzioni I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva. L'auto non distingue luci di posizione e anabbaglianti, per questo con le luci accese la figura disegna sempre i fari; gli abbaglianti restano a parte (issue #92) Temperatura delle gomme, se attivata: si aggiorna anche in marcia (ogni 10 secondi, ogni 5 in P). In retromarcia e con la telecamera non si legge; se l'auto non risponde per 5 volte di fila si riprova dopo un minuto, e intanto resta l'ultimo valore valido Il grafico dei consumi non si interrompe più a bassa velocità (in coda, a pass",
+          "file_origine": "releases/MG4Launcher-2.0.4.apk",
+          "blob": "64e6edebb0562548a6be9bfb3f1fd904526a0385"
+        },
         {
           "versione": "2.0.3",
           "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.3.apk",
@@ -59,11 +68,11 @@
         }
       ],
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad",
+      "icona_da": "apk:73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi68-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:7e27ea64fc11fab3c26b6e36a6d5a5f2bdbd6de6a975f5a16991ece8590f67ad"
+      "icona_giorno_da": "apk:73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db"
     },
     {
       "id": "launcher-swi69",
