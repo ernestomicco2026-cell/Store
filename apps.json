@@ -76,13 +76,13 @@
     },
     {
       "id": "launcher-swi69",
-      "versione": "1.0.4",
-      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.4.apk",
-      "dimensione": 3646743,
-      "sha256": "03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271",
-      "note": "Fari accesi di nuovo visibili sulla figura dell'auto (con «Luci e gomme» attiva), temperatura delle gomme aggiornata anche in marcia, grafico dei consumi senza interruzioni a bassa velocità, copertine della musica USB quando l'auto le fornisce e titoli in turco corretti.",
+      "versione": "1.0.5",
+      "file": "apk/launcher-swi69/MG4Launcher-SWI69-1.0.5.apk",
+      "dimensione": 3667223,
+      "sha256": "64f687d03be2c527456b14afc9ade5183f8edc1e7cf6a960b837bdacf8843d7f",
+      "note": "Indicatori di direzione visibili sulla figura dell'auto anche in marcia (con «Luci e gomme» attiva), nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni, e tasto del riscaldamento nella Guida che non si disattiva più da solo. I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati personali.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 104,
+      "codice_versione": 105,
       "nome": "MG4 Launcher",
       "per": [
         "SWI69"
@@ -93,6 +93,15 @@
         "<1.0.0"
       ],
       "versioni": [
+        {
+          "versione": "1.0.5",
+          "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.5.apk",
+          "dimensione": 3667223,
+          "sha256": "64f687d03be2c527456b14afc9ade5183f8edc1e7cf6a960b837bdacf8843d7f",
+          "note": "Novità Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme sulla figura dell'auto» attiva Nuovo riquadro «Spegni la vettura» per la tendina dall'alto, spento di serie: si sceglie in Impostazioni → Gesti. Chiede sempre conferma e funziona solo in P I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati personali Correzioni Il tasto del riscaldamento della batteria nella Guida non si disattiva più da solo quando si cambiano gli altri tasti Le versioni precedenti sono in CHANGELOG.md.",
+          "file_origine": "releases/MG4Launcher-SWI69-1.0.5.apk",
+          "blob": "ab00a6354d193fb97f0a502f1ffc234008978627"
+        },
         {
           "versione": "1.0.4",
           "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.4.apk",
@@ -128,23 +137,14 @@
           "note": "Novità Icone col tema: le app MG4 mostrano di giorno la loro icona chiara e di notte quella scura, e cambiano subito al cambio di tema. Le icone delle app di altri autori restano come sono Margini ridotti: nuova opzione in Impostazioni › Aspetto e lingua, spenta di serie. La home riempie meglio lo schermo, senza riquadri tagliati o sovrapposti Menu Guida: scegli quali tasti mostrare e in che ordine in Impostazioni › Guida (di serie come prima) Radio: un tocco sul riquadro della musica, fuori dai pulsanti, apre MG4 Radio se è installata; stazione e sorgente non cambiano MG4 Energia: se sostitui",
           "file_origine": "releases/MG4Launcher-SWI69-1.0.1.apk",
           "blob": "2c4d894411def4258551044713eccbb667d2f6b7"
-        },
-        {
-          "versione": "1.0.0",
-          "file": "apk/launcher-swi69/versioni/MG4Launcher-SWI69-1.0.0.apk",
-          "dimensione": 3458187,
-          "sha256": "41c290883690686a042cc11d108b22d4b85d0846b749551d41247e950da631e3",
-          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
-          "file_origine": "releases/MG4Launcher-SWI69-1.0.0.apk",
-          "blob": "8e5b3f7bea9d627bbd2921e95f03b74829ea43c3"
         }
       ],
       "icona": "icone/launcher-swi69.png",
-      "icona_da": "apk:03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271",
+      "icona_da": "apk:64f687d03be2c527456b14afc9ade5183f8edc1e7cf6a960b837bdacf8843d7f",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi69-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:03d48e560550a67cb7ad241356e2ef7d330d058609926de7734e3805f55a9271"
+      "icona_giorno_da": "apk:64f687d03be2c527456b14afc9ade5183f8edc1e7cf6a960b837bdacf8843d7f"
     },
     {
       "id": "launcher-swi132",
