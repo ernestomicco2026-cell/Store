@@ -3,13 +3,13 @@
   "apps": [
     {
       "id": "launcher-swi68",
-      "versione": "2.0.4",
-      "file": "apk/launcher-swi68/MG4Launcher-2.0.4.apk",
-      "dimensione": 3647235,
-      "sha256": "73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db",
-      "note": "Correzioni: i fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva. La temperatura delle gomme, se attivata, si aggiorna anche in marcia. Il grafico dei consumi non si interrompe più a bassa velocità (corretto da rocchellid). Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti.",
+      "versione": "2.0.5",
+      "file": "apk/launcher-swi68/MG4Launcher-2.0.5.apk",
+      "dimensione": 3671811,
+      "sha256": "a2431641ae7701348eb9e47402033da2cbfdfd54e80a35b5cab5cf1e0dbffa22",
+      "note": "Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme» attiva. Nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni. Il tasto del riscaldamento nella Guida non si disattiva più da solo. I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati personali.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 204,
+      "codice_versione": 205,
       "nome": "MG4 Launcher",
       "per": [
         "SWI68"
@@ -21,6 +21,15 @@
         "1.4.6"
       ],
       "versioni": [
+        {
+          "versione": "2.0.5",
+          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.5.apk",
+          "dimensione": 3671811,
+          "sha256": "a2431641ae7701348eb9e47402033da2cbfdfd54e80a35b5cab5cf1e0dbffa22",
+          "note": "Novità Nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni (di serie non c'è). Il tocco non spegne: chiede la stessa conferma del Menu rapido, solo in P e da ferma Correzioni Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme» attiva, pure senza la telecamera delle frecce Il tasto del riscaldamento nella Guida non si disattiva più da solo quando si cambiano gli altri tasti (issue #92) Nei log gli arresti recenti dicono di quale app sono I log inviati contengono anche valori tecnici sul consumo dei dati dell'aut",
+          "file_origine": "releases/MG4Launcher-2.0.5.apk",
+          "blob": "db67ca1620f33fd688d3bb56d9b4d3ec797c456a"
+        },
         {
           "versione": "2.0.4",
           "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.4.apk",
@@ -56,23 +65,14 @@
           "note": "Novità Icone col tema: le app MG4 mostrano l'icona chiara con il tema chiaro e quella scura con il tema scuro (barra e elenco app). Le icone di Android Auto, CarPlay e delle altre app restano originali Barra in basso: le scorciatoie alle app hanno la misura dei tasti del clima; con la barra grande restano Radio e Impostazioni «Margini ridotti» in Aspetto e lingua (spento di serie): meno spazio intorno ai riquadri, la home riempie meglio lo schermo Radio: con la radio accesa, un tocco sul riquadro (fuori dai tasti) apre MG4 Radio se è installata; i preferiti scorrono con il dito senza far parti",
           "file_origine": "releases/MG4Launcher-2.0.1.apk",
           "blob": "ec5ef3804297f35f24a7abff2af0981d6a7ff65f"
-        },
-        {
-          "versione": "2.0.0",
-          "file": "apk/launcher-swi68/versioni/MG4Launcher-2.0.0.apk",
-          "dimensione": 3446396,
-          "sha256": "9dd58a6ff61d811dbdf368a67990e05ba33db959ee252e5005ca561285c0d372",
-          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
-          "file_origine": "releases/MG4Launcher-2.0.0.apk",
-          "blob": "84613f12e369f7154b32082032d23196e4031885"
         }
       ],
       "icona": "icone/launcher-swi68.png",
-      "icona_da": "apk:73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db",
+      "icona_da": "apk:a2431641ae7701348eb9e47402033da2cbfdfd54e80a35b5cab5cf1e0dbffa22",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi68-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:73d92d7244ffa9368ce342468663804bb0b39c27b09bd216671654f4d40641db"
+      "icona_giorno_da": "apk:a2431641ae7701348eb9e47402033da2cbfdfd54e80a35b5cab5cf1e0dbffa22"
     },
     {
       "id": "launcher-swi69",
@@ -148,13 +148,13 @@
     },
     {
       "id": "launcher-swi132",
-      "versione": "1.0.4",
-      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.4.apk",
-      "dimensione": 3695887,
-      "sha256": "79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5",
-      "note": "Versione correttiva. La rotella del volume non cambia più brano e le frecce del volante funzionano di nuovo. I fari accesi si vedono di nuovo sulla figura dell'auto, con la voce «Luci e gomme» attiva. La temperatura delle gomme, se attivata, si aggiorna anche in marcia. Il grafico dei consumi non si interrompe più a bassa velocità. Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti.",
+      "versione": "1.0.5",
+      "file": "apk/launcher-swi132/MG4Launcher-SWI132-1.0.5.apk",
+      "dimensione": 3716367,
+      "sha256": "cce65c364405e4a9b68f001e8f438c9e0cd582c7fac1d32785f005cd8ccbfd9a",
+      "note": "Versione correttiva. Con la radio, le frecce del volante passano alla stazione preferita successiva o precedente. Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme» attiva. Nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni. Il tasto del riscaldamento nella Guida non si disattiva più da solo. I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati personali.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 104,
+      "codice_versione": 105,
       "nome": "MG4 Launcher",
       "per": [
         "SWI132"
@@ -165,6 +165,15 @@
         "<1.0.0"
       ],
       "versioni": [
+        {
+          "versione": "1.0.5",
+          "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.5.apk",
+          "dimensione": 3716367,
+          "sha256": "cce65c364405e4a9b68f001e8f438c9e0cd582c7fac1d32785f005cd8ccbfd9a",
+          "note": "Novità e correzioni Con la radio, le frecce del volante passano alla stazione preferita successiva o precedente (nella 1.0.3 e nella 1.0.4, con almeno una preferita salvata, non cambiavano stazione) Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme» attiva Nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni: chiede sempre la conferma e funziona solo in P Il tasto del riscaldamento nella Guida non si disattiva più da solo I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati p",
+          "file_origine": "releases/MG4Launcher-SWI132-1.0.5.apk",
+          "blob": "07ee6991b73d3518d99cb0ade91720c86af06d0a"
+        },
         {
           "versione": "1.0.4",
           "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.4.apk",
@@ -200,33 +209,24 @@
           "note": "Novità Opzione «Margini ridotti» in Impostazioni › Aspetto e lingua, spenta di serie: meno spazio intorno ai riquadri, la home occupa meglio lo schermo Con la Radio attiva, un tocco sul riquadro multimediale (fuori dai tasti) apre MG4 Radio, se è installata. Stazione e sorgente non cambiano MG4 Energia si apre direttamente dal riquadro dell'auto e dall'elenco app quando sostituisce l'app Energia originale, senza la schermata SAIC che compariva per un attimo Voce «Licenza» in Impostazioni › Sistema: GNU GPL-3.0 o successive, indirizzo del codice sorgente, parti di terzi e testo completo della l",
           "file_origine": "releases/MG4Launcher-SWI132-1.0.1.apk",
           "blob": "9987fbdaea30ee7fe19cb26b4b2856612c3ccea4"
-        },
-        {
-          "versione": "1.0.0",
-          "file": "apk/launcher-swi132/versioni/MG4Launcher-SWI132-1.0.0.apk",
-          "dimensione": 3507411,
-          "sha256": "c9904bf78619f3a8bf16a795f36fac95ea0325f2ac30e8b525e0c678e192977c",
-          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
-          "file_origine": "releases/MG4Launcher-SWI132-1.0.0.apk",
-          "blob": "668e5a1b27a1b80d46d6fa8eade76d9b9d4e26a2"
         }
       ],
       "icona": "icone/launcher-swi132.png",
-      "icona_da": "apk:79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5",
+      "icona_da": "apk:cce65c364405e4a9b68f001e8f438c9e0cd582c7fac1d32785f005cd8ccbfd9a",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi132-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:79d24c8a40dc910929ca9fb7ca9b9673e9d5fae05e2ba7b3e2da4867525a0ef5"
+      "icona_giorno_da": "apk:cce65c364405e4a9b68f001e8f438c9e0cd582c7fac1d32785f005cd8ccbfd9a"
     },
     {
       "id": "launcher-swi133",
-      "versione": "1.0.4",
-      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.4.apk",
-      "dimensione": 3655503,
-      "sha256": "e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096",
-      "note": "Versione correttiva. La rotella del volume non cambia più brano e le frecce del volante funzionano di nuovo. I fari accesi si vedono di nuovo sulla figura dell'auto, la temperatura delle gomme si aggiorna anche in marcia e il grafico dei consumi non si interrompe più a bassa velocità. Musica USB: copertine dei brani, quando l'auto le fornisce, e titoli in turco corretti.",
+      "versione": "1.0.5",
+      "file": "apk/launcher-swi133/MG4Launcher-SWI133-1.0.5.apk",
+      "dimensione": 3671887,
+      "sha256": "40453e6b03a488afa53be790376d71a4f0932d36e644a30d494fb8bc53fcba76",
+      "note": "Versione correttiva. Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme» attiva. Nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni. Il tasto del riscaldamento nella Guida non si disattiva più da solo. I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati personali.",
       "pacchetto": "com.mg4.launcher",
-      "codice_versione": 104,
+      "codice_versione": 105,
       "nome": "MG4 Launcher",
       "per": [
         "SWI133"
@@ -238,6 +238,15 @@
         "0.6.5"
       ],
       "versioni": [
+        {
+          "versione": "1.0.5",
+          "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.5.apk",
+          "dimensione": 3671887,
+          "sha256": "40453e6b03a488afa53be790376d71a4f0932d36e644a30d494fb8bc53fcba76",
+          "note": "Correzioni Gli indicatori di direzione si vedono sulla figura dell'auto anche in marcia, con la voce «Luci e gomme» attiva. Nuovo riquadro «Spegni la vettura» per la tendina, da scegliere nelle impostazioni. Il tasto del riscaldamento nella Guida non si disattiva più da solo. I log inviati contengono anche valori tecnici sul consumo dei dati dell'auto, senza dati personali. Versioni precedenti: CHANGELOG.md.",
+          "file_origine": "releases/MG4Launcher-SWI133-1.0.5.apk",
+          "blob": "6458c85072261fa7b1cff2a1e802e1ce60d48ee5"
+        },
         {
           "versione": "1.0.4",
           "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.4.apk",
@@ -273,23 +282,14 @@
           "note": "Novità Icone col tema: con il tema chiaro le app MG4 mostrano la loro icona chiara (es. MG4 Clima), con il tema scuro quella scura; le icone di Android Auto, CarPlay e delle altre app restano originali Barra in basso: le scorciatoie alle app hanno la stessa misura degli altri tasti; con la barra grande resta anche la Radio Nuova opzione «Margini ridotti» in Impostazioni › Aspetto, spenta di serie: meno spazio intorno ai riquadri, la home riempie meglio lo schermo Radio: con la Radio attiva un tocco sul riquadro multimediale (fuori dai tasti) apre MG4 Radio, se è installata; i preferiti scorron",
           "file_origine": "releases/MG4Launcher-SWI133-1.0.1.apk",
           "blob": "b658db6897b728dd29c7fd3caee29f6b7af630d4"
-        },
-        {
-          "versione": "1.0.0",
-          "file": "apk/launcher-swi133/versioni/MG4Launcher-SWI133-1.0.0.apk",
-          "dimensione": 3454588,
-          "sha256": "f97297be4caf3f484cc69ff9c58f66dc66db304f6a9b81376307fb4db6ca847e",
-          "note": "Correzioni Avvio: tolta la schermata di attesa dei primi secondi. Derivava da MG4Dash e, con entrambe le app installate, può essere la causa del blocco sul logo MG segnalato da due auto. Nei primi secondi ora si vede la schermata di attesa di Android Altri launcher: se scegli un altro launcher come home, MG4 Launcher non si rimette al suo posto. Quando ne installi uno nuovo, la domanda di Android su quale usare resta a te. Per tornare a MG4 Launcher: Impostazioni › Sistema › *Usa come home predefinita* Accensione con la retromarcia inserita: se il launcher si apre prima che la marcia sia letta",
-          "file_origine": "releases/MG4Launcher-SWI133-1.0.0.apk",
-          "blob": "9cac2818a9f49fe4d70faac1822dca0c8b7e9aba"
         }
       ],
       "icona": "icone/launcher-swi133.png",
-      "icona_da": "apk:e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096",
+      "icona_da": "apk:40453e6b03a488afa53be790376d71a4f0932d36e644a30d494fb8bc53fcba76",
       "icona_sha": "5173c926da657ac4",
       "icona_giorno": "icone/launcher-swi133-giorno.png",
       "icona_giorno_sha": "6314839e5a06635e",
-      "icona_giorno_da": "apk:e9290beb12e4c3fbdbe78cbd9ba936aa4d1b6f624bcd2c54212dffe677682096"
+      "icona_giorno_da": "apk:40453e6b03a488afa53be790376d71a4f0932d36e644a30d494fb8bc53fcba76"
     },
     {
       "id": "clima",
